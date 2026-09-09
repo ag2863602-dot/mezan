@@ -869,7 +869,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false);});
       if(typeof renderJobs==='function')renderJobs();
     }catch(e){}
   });}
-  </script>  </script>(function(){
+(function(){
   function apply(user){
     var logged = !!user;
     document.querySelectorAll('.js-login').forEach(function(el){ el.style.display = logged ? 'none' : ''; });
@@ -895,6 +895,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false);});
     });
   } else { apply(null); }
 })();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn');
+  function sync(){b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙';}
+  b.onclick=function(){
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('mz_theme',document.documentElement.classList.contains('dark')?'dark':'light');
+    sync();
+  };
+  sync();
+})();
+
 </script>
 <!-- ===== الدارك مود (مجمع) ===== -->
 <style>
