@@ -673,8 +673,22 @@ function computeFinance(rows){
   $('#finTotal').innerHTML=`<tr><td><b>الإجمالي (${fmt(act.length)} اشتراك مفعّل)</b></td><td class="mono"><b>${fmt(Math.round(totalSales))}</b></td><td class="mono"><b>${fmt(Math.round(totalDue))} ج.م</b></td><td class="mono"><b>${fmt(Math.round(totalSales-totalDue))} ج.م</b></td><td></td></tr>`;
 }
 
+/* ---------- إيميلات التفعيل (EmailJS) ---------- */
+var EJ_SERVICE='service_bhdytfh', EJ_TEMPLATE='template_m6wot3f', EJ_PUBLIC='XrDBUph2yqp6daGIs';
+var EJ_ON = EJ_SERVICE.indexOf('service_bhdytfh')!==0;
+if(EJ_ON&&window.emailjs){emailjs.init({publicKey:EJ_PUBLIC});}
+function sendActivationEmail(o){
+  if(!EJ_ON||!window.emailjs||!o||!o.email)return;
+  emailjs.send(EJ_SERVICE,EJ_TEMPLATE,{
+    to_email:o.email,
+    to_name:String(o.email).split('@')[0],
+    course:o.course||''
+  }).then(function(){toast('📧 تم إرسال إيميل التفعيل للطالب');})
+    .catch(function(e){console.warn(e);toast('⚠ التفعيل تم لكن الإيميل مبعتش — راجع إعدادات EmailJS');});
+}
 /* ---------- الطلبات ---------- */
 function paintOrders(rows){
+  window._lastOrders=rows;
   $('#oEmpty').style.display=rows.length?'none':'block';
   $('#oTbody').innerHTML=rows.map(o=>`<tr>
     <td class="mono">${o.email||''}</td><td>${o.course||''}</td><td class="mono">${fmt(o.amount||0)}</td><td>${o.method||''}</td>
@@ -700,6 +714,10 @@ $('#oTbody').addEventListener('click',e=>{
   const st=b.dataset.act,lid=b.dataset.lid,fid=b.dataset.fid;
   if(lid){const l=getOrders();const o=l.find(x=>String(x.lid)===String(lid));if(o)o.status=st;setOrders(l);}
   if(fid&&window.MZ_DB){MZ_DB.collection('orders').doc(fid).update({status:st}).catch(()=>{});}
+  if(st==='active'){
+    const o=(window._lastOrders||[]).find(x=>String(x.lid)===String(lid));
+    sendActivationEmail(o);
+  }
   toast(st==='active'?'✔ تم التفعيل — الطالب يقدر يفتح الكورس دلوقتي':'✔ تم إلغاء الطلب');
   renderOrders();
 });
@@ -765,6 +783,7 @@ renderTable();updatePreview();renderLessons();renderBCourses();renderBTable();re
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="firebase-init.js"></script>
 <script>
 (function(){

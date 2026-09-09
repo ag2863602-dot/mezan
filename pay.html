@@ -306,8 +306,7 @@ document.getElementById('submitBtn').onclick=function(){
   if(window.MZ_DB){MZ_DB.collection('orders').add(order).catch(function(){});}
   document.getElementById('payForm').style.display='none';
   var sb=document.getElementById('successBox');sb.style.display='block';
-  sb.innerHTML='✔ وصلنا طلبك!<br><span style="font-size:14px;font-family:\'IBM Plex Sans Arabic\';font-weight:400">هيتم التحقق من التحويل وتفعيل اشتراكك خلال ساعات العمل.</span>';
-};
+  sb.innerHTML='✔ وصلنا طلبك!<br><span style="font-size:14px;font-family:\'IBM Plex Sans Arabic\';font-weight:400">هيتم تفعيل الاشتراك فور التحقق من التحويل — انتظر رسالة التفعيل على إيميلك 📧</span>';};
 
 /* حارس الدخول */
 var user=null;
