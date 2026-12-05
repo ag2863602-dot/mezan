@@ -194,7 +194,8 @@ if(!c){
     var nav=document.getElementById('lessonsNav'),vb=document.getElementById('videoBox'),
         lt=document.getElementById('lessonTitle'),lp=document.getElementById('lessonPrac'),
         li=document.getElementById('lessonInterview'),lr=document.getElementById('lessonResources');
-    if(c.interview){li.style.display='';li.onclick=function(){window.open(decLink(c.interview),'_blank');};}else{li.style.display='none';}
+    var ivLink=c.interview?decLink(c.interview):'https://ag2863602-dot.github.io/mezan/interview.html';
+    li.style.display='';li.onclick=function(){window.open(ivLink,'_blank');};
     if(c.resources){lr.style.display='';lr.onclick=function(){window.open(decLink(c.resources),'_blank');};}else{lr.style.display='none';}
     if(!lessons.length){
       nav.innerHTML='<div class="vlock" style="aspect-ratio:auto;padding:22px">لسه مفيش حصص — بتتضاف من لوحة الإدارة ✎</div>';
