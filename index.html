@@ -220,23 +220,6 @@ html.dark .bitem{background:#1B2C23}
 .entry-card .ehead{display:flex;justify-content:space-between;font-family:'IBM Plex Mono';font-size:12.5px;color:var(--ink2);border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
 .try-hint{margin-top:18px;font-size:13.5px;color:#B9C6BE;border-right:3px solid var(--gold);padding-right:12px}
 
-.path-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
-.path-sticky{position:sticky;top:110px}
-.path-sticky .big-num{font-family:'Changa';font-weight:800;font-size:clamp(90px,11vw,150px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--red);transition:.4s}
-.path-sticky h3{font-size:28px;font-weight:800;margin:8px 0 10px;min-height:40px}
-.path-sticky p{color:var(--ink2);max-width:34ch}
-.path-sticky .prog-note{margin-top:24px;font-family:'IBM Plex Mono';font-size:13px;color:var(--red)}
-.steps{position:relative;padding-inline-start:34px}
-.steps::before{content:'';position:absolute;right:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.steps .prog{position:absolute;right:8px;top:8px;width:2px;background:var(--red);height:0%;max-height:calc(100% - 16px);transition:height .2s linear}
-.step{position:relative;padding-bottom:52px}
-.step:last-child{padding-bottom:6px}
-.step::before{content:'';position:absolute;right:-33px;top:8px;width:14px;height:14px;border-radius:99px;background:var(--paper);border:2.5px solid var(--ink);transition:.3s}
-.step.act::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(198,64,46,.15)}
-.step .wk{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--red);font-weight:700}
-.step h4{font-family:'Changa';font-size:21px;font-weight:700;margin:4px 0 6px}
-.step p{color:var(--ink2);font-size:15px;max-width:52ch}
-.step .out{margin-top:10px;display:inline-block;background:var(--card);border:1.5px dashed var(--ink);padding:5px 14px;border-radius:6px;font-size:13px}
 
 .mentors{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
 .mentor{background:var(--card);border:1.5px solid var(--ink);padding:14px 14px 18px;position:relative;transition:transform .35s cubic-bezier(.2,.7,.3,1.2),box-shadow .35s;box-shadow:6px 8px 0 rgba(22,53,42,.1)}
@@ -271,14 +254,6 @@ html.dark .bitem{background:#1B2C23}
 .plan .btn{width:100%;background:var(--gold);color:var(--dark);box-shadow:4px 4px 0 rgba(0,0,0,.4);border-color:var(--gold)}
 .plan .btn:hover{box-shadow:7px 7px 0 rgba(0,0,0,.4)}
 
-.faq{max-width:820px;margin-inline:auto}
-.faq-item{border:1.5px solid var(--ink);border-radius:6px;background:var(--card);margin-bottom:14px;overflow:hidden;transition:box-shadow .3s}
-.faq-item.open{box-shadow:6px 6px 0 rgba(22,53,42,.12)}
-.faq-q{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:right;padding:18px 22px;font-family:'Changa';font-size:17.5px;font-weight:700;color:var(--ink)}
-.faq-ic{font-family:'IBM Plex Mono';font-size:22px;color:var(--red);transition:transform .35s;flex:0 0 auto}
-.faq-item.open .faq-ic{transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.faq-a p{padding:0 22px 20px;color:var(--ink2);font-size:15px}
 
 footer.site-foot{background:var(--dark);color:#C7D2CB;padding:64px 0 0;border-top:2px solid var(--ink)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px;padding-bottom:48px}
@@ -314,9 +289,8 @@ footer.site-foot{background:var(--dark);color:#C7D2CB;padding:64px 0 0;border-to
 .toast{background:var(--ink);color:var(--paper);padding:12px 24px;border-radius:6px;box-shadow:5px 5px 0 var(--gold);font-size:14.5px;animation:fadeUp .35s both;max-width:90vw;text-align:center}
 
 @media(max-width:1024px){
-  .hero-grid,.try-grid,.path-grid,.price-grid{grid-template-columns:1fr}
+  .hero-grid,.try-grid,.price-grid{grid-template-columns:1fr}
   .mentors{grid-template-columns:repeat(2,1fr)}
-  .path-sticky{position:static;margin-bottom:34px}
   .foot-grid{grid-template-columns:1fr 1fr}
   .margin-line{display:none}
 }
@@ -337,7 +311,6 @@ footer.site-foot{background:var(--dark);color:#C7D2CB;padding:64px 0 0;border-to
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.15s!important}
   .rv,.lm>span{opacity:1!important;transform:none!important}
-  .steps .prog{height:100%!important}
 }
 /* ===== الدارك مود ===== */
 html.dark{--paper:#0F1713;--card:#15221B;--ink:#EAE5D7;--ink2:#9FB0A5;--line:rgba(234,229,215,.16);--shadow:8px 8px 0 rgba(0,0,0,.4)}
@@ -381,7 +354,6 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
         <li><a href="#courses">الكورسات</a></li>
         <li><a href="ifrs.html">مسار IFRS</a></li>
         <li><a href="#try">جرّب قيد</a></li>
-        <li><a href="#path">المسار الوظيفي</a></li>
         <li><a href="#jobs">الوظائف</a></li>
         <li><a href="interview.html">مقابلة مجانية</a></li>
         <li><a href="admin.html" class="admin-link">⚙ لوحة الإدارة</a></li>
@@ -443,7 +415,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
 <section class="sec" id="courses">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num rv">بند ٠٢ — مكتبة الكورسات</div>
+      <div class="sec-num rv">بند ٠١ — مكتبة الكورسات</div>
       <h2 class="lm rv"><span>اختار مادتك من الدفتر</span></h2>
       <p class="sub rv">كل كورس مبني على دورة محاسبية كاملة لشركة حقيقية: مستندات، قيود، تقارير، وإقفال شهري.</p>
     </div>
@@ -461,7 +433,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
 <section class="sec" id="ifrs">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num rv">بند ٠٢ب — مسار المعايير</div>
+      <div class="sec-num rv">بند ٠١ب — مسار المعايير</div>
       <h2 class="lm rv"><span>مسار IFRS</span></h2>
       <p class="sub rv">مسار مستقل لمعايير التقارير الدولية: أربعة وعشرين معيار في خمس مستويات، كل معيار شرح مختصر وتمرين عملي على برنامج المحاسبة وكويز تلات أسئلة موقفية.</p>
     </div>
@@ -480,7 +452,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
 <section class="sec try" id="try">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num rv" style="color:var(--gold)">بند ٠٣ — تدريب سريع</div>
+      <div class="sec-num rv" style="color:var(--gold)">بند ٠٢ — تدريب سريع</div>
       <h2 class="lm rv"><span>جرّب تمسك قيد بنفسك</span></h2>
       <p class="sub rv">اختار عملية تجارية وشوف القيد بيتسجّل إزاي في ثانية — دي بالظبط طريقة شرحنا داخل الكورسات.</p>
     </div>
@@ -499,36 +471,12 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
   </div>
 </section>
 
-<section class="sec" id="path">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num rv">بند ٠٤ — الطريق الكامل</div>
-      <h2 class="lm rv"><span>من الصفر للاحتراف في ٦ محطات</span></h2>
-    </div>
-    <div class="path-grid">
-      <div class="path-sticky rv">
-        <div class="big-num" id="pathNum">٠١</div>
-        <h3 id="pathTitle">الأساس: القيد المزدوج</h3>
-        <p id="pathDesc">افهم فلسفة الدَين والدَين عليك، وابنِ شجرة حساباتك الأولى.</p>
-        <div class="prog-note" id="pathProg">المحطة ١ من ٦</div>
-      </div>
-      <div class="steps" id="stepsBox">
-        <div class="prog" id="stepsProg"></div>
-        <div class="step" data-num="٠١" data-title="الأساس: القيد المزدوج" data-desc="افهم فلسفة الدَين والدَين عليك، وابنِ شجرة حساباتك الأولى."><span class="wk">الأسابيع ١ – ٣</span><h4>الأساسيات وشجرة الحسابات</h4><p>القيود اليومية، الترحيل لدفتر الأستاذ، ميزان المراجعة، وتصحيح الأخطاء الشائعة.</p><span class="out">المخرج: ٥٠ قيدًا عمليًا موثّقًا</span></div>
-        <div class="step" data-num="٠٢" data-title="المحاسبة المالية" data-desc="من قيد اليومية لقائمة الدخل: دورة الشهر الكاملة."><span class="wk">الأسابيع ٤ – ٧</span><h4>المالية المتقدمة ودورة الإيراد</h4><p>المخزون، الاستهلاك، الرواتب، والعمليات البنكية مع تسويات حقيقية.</p><span class="out">المخرج: دورة محاسبية شهرية كاملة</span></div>
-        <div class="step" data-num="٠٣" data-title="التقارير والقوائم" data-desc="تجهّز ميزانية عمومية وقائمة دخل يوقّع عليها المدير."><span class="wk">الأسابيع ٨ – ١٠</span><h4>القوائم الختامية والإقفالات</h4><p>التسويات الجردية، إقفال السنة، وبناء القوائم الأربع بمعايير IFRS المبسطة.</p><span class="out">المخرج: حزمة تقارير سنوية جاهزة</span></div>
-        <div class="step" data-num="٠٤" data-title="الضرائب والالتزامات" data-desc="قيمة مضافة، دخل، ومرتبات — قدّم إقرارك وأنت مطمّن."><span class="wk">الأسابيع ١١ – ١٣</span><h4>الضرائب عمليًا</h4><p>ضريبة القيمة المضافة والدخل والمرتبات، والفوترة الإلكترونية من الألف للياء.</p><span class="out">المخرج: إقرار ضريبي مقدَّم فعليًا</span></div>
-        <div class="step" data-num="٠٥" data-title="المراجعة والرقابة" data-desc="عين المدقق: اكتشف الأخطاء قبل ما يكتشفها غيرك."><span class="wk">الأسبوعان ١٤ – ٥</span><h4>المراجعة الداخلية</h4><p>إجراءات الرقابة الداخلية، عينات المراجعة، وتقرير المراجع النهائي.</p><span class="out">المخرج: تقرير مراجعة مصغّر</span></div>
-        <div class="step" data-num="٠٦" data-title="الاحتراف والمشروع الختامي" data-desc="Excel متقدّم + ERP + مشروع تخرج بتقييم لجنة من المحاسبين."><span class="wk">الأسابيع ١٦ – ٩</span><h4>ERP والمشروع الختامي</h4><p>إدارة دفاتر حقيقية على Odoo، لوحات Excel، ومشروع تخرج يُقيَّم أمام لجنة من المحاسبين.</p><span class="out">المخرج: بورتفوليو مشروع تخرج كامل</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <section class="sec jobs-sec" id="jobs">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num rv">بند ٠٥ — وظائف متاحة</div>
+      <div class="sec-num rv">بند ٠٣ — وظائف متاحة</div>
       <h2 class="lm rv"><span>وظايف بتستنى محاسبين شاطرين</span></h2>
       <p class="sub rv">وظايف محاسبة متاحة دلوقتي من شركات ومكاتب — كل وظيفة بلينك تقديم شغال، والقايمة بتتراجع كل يوم.</p>
       <a href="jobs.html" class="btn sm jobs-all">كل الوظايف ←</a>
@@ -539,19 +487,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
   </div>
   <div class="wrap"><p class="jobs-upd" id="jobsUpd"></p></div>
 </section>
-<section class="sec" id="faq" style="padding-top:20px">
-  <div class="wrap">
-    <div class="sec-head" style="text-align:center;margin-inline:auto">
-      <div class="sec-num rv" style="justify-content:center">بند ٠٦ — تسوية الاستفسارات</div>
-      <h2 class="lm rv"><span>أسئلة بتتكرر في كل دفعة</span></h2>
-    </div>
-    <div class="faq rv">
-      <div class="faq-item"><button class="faq-q">هل الكورسات مسجلة ولا بث مباشر؟<span class="faq-ic">+</span></button><div class="faq-a"><p>الاتنين معًا: المادة الأساسية مسجلة تشاهدها وقتما تشاء، ومع كل وحدة جلسة أسبوعية لايف للأسئلة والتطبيقات، وتسجيلاتها تُضاف لحسابك أيضًا.</p></div></div>
-      <div class="faq-item"><button class="faq-q">كيف يتم تقييم مستواي بعد كل كورس؟<span class="faq-ic">+</span></button><div class="faq-a"><p>في نهاية كل كورس مشروع تطبيقي واختبار قصير، وبتجاوزهما بنسبة ٧٠٪ فأعلى ينتقل سجلك تلقائيًا للمرحلة التالية في المسار.</p></div></div>
-      <div class="faq-item"><button class="faq-q">ليس لدي خلفية محاسبية، هل أبدأ من هنا؟<span class="faq-ic">+</span></button><div class="faq-a"><p>بالتأكيد. مسار «الأساسيات» مصمم من الصفر المطلق، ويبدأ بفكرة القيد المزدوج نفسها بأمثلة من الحياة اليومية قبل أي مصطلح أكاديمي.</p></div></div>
-    </div>
-  </div>
-</section>
+
 
 </main>
 
@@ -567,8 +503,8 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
         <a href="#" id="socYt" target="_blank" rel="noopener" aria-label="يوتيوب">yt</a>
       </div>
     </div>
-    <div class="foot-col"><h5>المنصة</h5><ul><li><a href="#courses">جميع الكورسات</a></li><li><a href="#path">المسارات الوظيفية</a></li><li><a href="#mentors">المدرّبون</a></li></ul></div>
-    <div class="foot-col"><h5>الدعم</h5><ul><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#">سياسة الاسترداد</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">اتصل بنا</a></li></ul></div>
+    <div class="foot-col"><h5>المنصة</h5><ul><li><a href="#courses">جميع الكورسات</a></li><li><a href="#mentors">المدرّبون</a></li></ul></div>
+    <div class="foot-col"><h5>الدعم</h5><ul><li><a href="#">سياسة الاسترداد</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">اتصل بنا</a></li></ul></div>
     <div class="foot-col"><h5>تواصل مباشر</h5><ul class="mono" style="font-size:13px"><li>✉ ag2863602@gmail.com</li><li>☏ 01093660701</li><li>واتساب: متاح يوميًا ٩ص – ١١م</li><li><a href="admin.html" style="color:var(--gold)">⚙ لوحة الإدارة</a></li></ul></div>
   </div>
   <div class="foot-bottom"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%"><span>© ٢٠٢٦ منصة مِيزان — جميع الحقوق محفوظة</span><span>صُنع بحُب… ودقّة محاسبية ✓</span></div></div>
@@ -974,30 +910,6 @@ function showTrx(i){
 }
 document.querySelectorAll('.trx').forEach(b=>b.onclick=()=>{document.querySelectorAll('.trx').forEach(x=>x.classList.remove('on'));b.classList.add('on');showTrx(+b.dataset.i);});
 showTrx(0);
-
-/* ---------- المسار اللاصق ---------- */
-const stepIO=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const d=e.target.dataset;
-  $('#pathNum').textContent=d.num;$('#pathTitle').textContent=d.title;$('#pathDesc').textContent=d.desc;
-  $('#pathProg').textContent=`المحطة ${d.num} من ٠٦`;
-  document.querySelectorAll('.step').forEach(s=>s.classList.toggle('act',s===e.target));
-}),{rootMargin:'-42% 0px -48% 0px'});
-document.querySelectorAll('.step').forEach(s=>stepIO.observe(s));
-addEventListener('scroll',()=>{
-  const box=$('#stepsBox');if(!box)return;const r=box.getBoundingClientRect();
-  const p=Math.max(0,Math.min(1,(innerHeight*.5-r.top)/r.height));
-  $('#stepsProg').style.height=(RM?1:p)*100+'%';
-},{passive:true});
-
-/* ---------- الأسئلة الشائعة ---------- */
-document.querySelectorAll('.faq-item').forEach(item=>{
-  item.querySelector('.faq-q').onclick=()=>{
-    const open=item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight=null;});
-    if(!open){item.classList.add('open');const a=item.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px';}
-  };
-});
 
 /* ---------- القائمة ---------- */
 $('#burger').onclick=()=>$('#mainNav').classList.toggle('open');
