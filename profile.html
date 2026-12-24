@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حسابي — مِيزان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F0E4;--card:#FFFDF6;--ink:#16352A;--ink2:#4A6157;--red:#C6402E;--green:#1E7A50;--gold:#C9A227;--dark:#0E2A21;--line:rgba(22,53,42,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;min-height:100vh;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(22,53,42,.065) 34px 35px)}
+h1,h2,h3{font-family:'Changa';line-height:1.3}
+.mono{font-family:'IBM Plex Mono',monospace;font-feature-settings:'tnum'}
+img{display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin-inline:auto;padding-inline:18px}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.05;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.topbar{background:var(--dark);color:var(--paper);padding:14px 0;border-bottom:2px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:14px}
+.topbar .logo{font-family:'Changa';font-weight:800;font-size:22px}
+.topbar a{color:var(--gold);font-size:14px;margin-inline-start:auto}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 rgba(22,53,42,.13);padding:22px;margin:18px 0}
+.page-h{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:30px 0 6px}
+.page-h h1{font-size:clamp(26px,4vw,34px)}
+.page-h .tag{font-family:'IBM Plex Mono';font-size:12px;color:var(--red);border:1px solid var(--red);border-radius:99px;padding:1px 9px}
+.sub{color:var(--ink2);font-size:14px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Changa';font-weight:700;font-size:15px;
+ padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red);border-radius:4px;transition:.2s}
+.btn:hover{transform:translate(-2px,-3px);box-shadow:7px 7px 0 var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 rgba(22,53,42,.25)}
+.btn.gold{background:var(--gold);color:var(--dark);box-shadow:4px 4px 0 rgba(22,53,42,.35)}
+.btn.sm{padding:7px 14px;font-size:13.5px;box-shadow:3px 3px 0 rgba(22,53,42,.22)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.hide{display:none!important}
+/* كارت الهوية */
+.idcard{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);display:grid;place-items:center;
+ font-family:'Changa';font-weight:800;font-size:28px;color:var(--dark);box-shadow:3px 3px 0 rgba(22,53,42,.25)}
+.idcard h2{font-size:23px}
+.idcard .mono{font-size:12.5px;color:var(--ink2);word-break:break-all}
+.idcard .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* مؤشرات */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:14px;box-shadow:4px 4px 0 rgba(22,53,42,.10)}
+.kpi b{display:block;font-family:'Changa';font-size:26px;line-height:1.2}
+.kpi span{font-size:12.5px;color:var(--ink2)}
+/* الجاهزية */
+.ready{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin-inline:auto;
+ background:conic-gradient(var(--rc) calc(var(--p)*1%), rgba(22,53,42,.10) 0);position:relative}
+.ring::after{content:'';position:absolute;inset:13px;background:var(--card);border-radius:50%}
+.ring b{position:relative;z-index:1;font-family:'Changa';font-size:33px}
+.ring b i{font-style:normal;font-size:16px}
+.band{display:inline-block;font-family:'Changa';font-weight:700;font-size:14px;color:#fff;background:var(--rc,#1E7A50);padding:2px 12px;border-radius:99px}
+.bars{display:grid;gap:9px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:118px 1fr 118px;gap:10px;align-items:center;font-size:13px}
+.bar{height:11px;border:1.5px solid var(--ink);border-radius:99px;background:#F1E9D6;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.bar-row .mono{font-size:11px;color:var(--ink2);text-align:left;line-height:1.35}
+/* الكورسات */
+.crow{border-top:1.5px dashed var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.crow:first-of-type{border-top:0;padding-top:2px}
+.crow h3{font-size:16.5px}
+.crow .meta{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--ink2);display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
+.pbar{height:9px;border:1.5px solid var(--ink);border-radius:99px;background:#F1E9D6;overflow:hidden;margin-top:8px;max-width:420px}
+.pbar i{display:block;height:100%;background:var(--gold)}
+.crow.done .pbar i{background:var(--green)}
+.crow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-family:'IBM Plex Mono';font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--ink2)}
+.chip.ok{border-color:var(--green);color:var(--green)}
+.chip.gold{border-color:var(--gold);color:#8a6d10}
+/* المسار العملي */
+.tr-grid{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tr-cell{width:38px;height:38px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;display:grid;place-items:center;font-family:'IBM Plex Mono';font-size:13px}
+.tr-cell.on{background:var(--green);color:#fff;border-color:var(--green)}
+.tr-cell:hover{transform:translateY(-2px)}
+/* مقابلات */
+.iv{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;border-top:1.5px dashed var(--line);padding:10px 0}
+.iv:first-child{border-top:0}
+.iv .sc{font-family:'Changa';font-weight:800;font-size:19px;text-align:center;border-radius:6px;padding:4px 0;color:#fff}
+.empty{color:var(--ink2);font-size:14px;border:1.5px dashed var(--line);border-radius:6px;padding:16px;text-align:center}
+.toasts{position:fixed;bottom:20px;right:50%;transform:translateX(50%);z-index:120;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:6px;box-shadow:5px 5px 0 var(--gold);font-size:14px;animation:fu .3s both}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.theme-btn{position:fixed;bottom:18px;left:18px;z-index:110;width:48px;height:48px;border-radius:99px;border:2px solid var(--ink);background:var(--card);font-size:20px;box-shadow:4px 4px 0 rgba(0,0,0,.3)}
+html.dark{--paper:#0F1713;--card:#15221B;--ink:#EAE5D7;--ink2:#9FB0A5;--line:rgba(234,229,215,.16)}
+html.dark body{background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(234,229,215,.05) 34px 35px)}
+html.dark .bar,html.dark .pbar{background:#1B2C23}
+html.dark .tr-cell{background:#1B2C23}
+html.dark .ring::after{background:var(--card)}
+@media(max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .ready{grid-template-columns:1fr;gap:14px}
+  .idcard{grid-template-columns:auto 1fr;gap:12px}
+  .idcard .row2{grid-column:1/-1}
+  .crow{grid-template-columns:1fr}
+  .crow .acts{justify-content:flex-start}
+  .bar-row{grid-template-columns:84px 1fr;grid-template-areas:'l b' 'd d';row-gap:4px;font-size:12px}
+  .bar-row>span:first-child{grid-area:l}
+  .bar-row>.bar{grid-area:b}
+  .bar-row>.mono{grid-area:d;text-align:right}
+  .panel{padding:16px;box-shadow:5px 5px 0 rgba(22,53,42,.13)}
+}
+</style>
+</head>
+<body>
+<script>if(localStorage.getItem('mz_theme')==='dark')document.documentElement.classList.add('dark');</script>
+<div class="noise"></div>
+<header class="topbar"><div class="wrap"><span class="logo">⚖ مِيزَان</span><a href="index.html">↩ العودة للمنصة</a></div></header>
+
+<main class="wrap">
+  <div class="page-h">
+    <h1>حسابي</h1>
+    <span class="tag" id="stateTag">…</span>
+  </div>
+  <p class="sub" id="pageSub">تقدمك في كل كورس، نتايج الكويزات، المسار العملي، وتقارير المقابلات — كله في مكان واحد.</p>
+
+  <div class="panel" id="loading" style="text-align:center;color:var(--ink2)">⏳ بنجهز حسابك…</div>
+
+  <!-- ===== مش مسجّل دخول ===== -->
+  <section id="signedOut" class="hide">
+    <div class="panel">
+      <h2 style="font-size:21px">سجّل دخولك عشان تقدمك يتحفظ ويتنقل معاك</h2>
+      <p class="sub" style="margin-top:6px">من غير حساب، تقدمك بيتحفظ على الجهاز ده بس. بحساب، حصصك ونتايج كويزاتك وشهاداتك بتفضل معاك على أي جهاز.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn" href="login.html" id="goLogin">تسجيل الدخول / إنشاء حساب ←</a>
+        <a class="btn ghost" href="index.html#courses">اتفرج على الكورسات</a>
+      </div>
+    </div>
+    <div class="panel" id="localPreview"></div>
+  </section>
+
+  <!-- ===== مسجّل دخول ===== -->
+  <section id="signedIn" class="hide">
+    <div class="panel idcard">
+      <div class="avatar" id="avatar">؟</div>
+      <div>
+        <h2 id="pName">—</h2>
+        <div class="mono" id="pEmail">—</div>
+        <div class="row2">
+          <span class="chip" id="pSince">—</span>
+          <span class="chip" id="pDevice" title="الحساب مربوط بجهاز واحد">🔒 جهاز واحد</span>
+        </div>
+      </div>
+      <div class="row2" style="justify-content:flex-end">
+        <button class="btn ghost sm" id="editName">✎ غيّر الاسم</button>
+        <button class="btn ghost sm" id="signOut">⎋ خروج</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="kLessons">0</b><span>حصة خلصتها</span></div>
+      <div class="kpi"><b id="kQuizzes">0</b><span>كويز نجحت فيه</span></div>
+      <div class="kpi"><b id="kAvg">0%</b><span>متوسط الكويزات</span></div>
+      <div class="kpi"><b id="kIv">0</b><span>مقابلة AI</span></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 style="font-size:21px">تقرير الجاهزية</h2>
+        <a class="btn ghost sm" href="certificate.html?readiness=1">افتح التقرير كامل ←</a>
+      </div>
+      <div class="ready" id="readyBox"></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:21px">الكورسات</h2>
+      <div id="courseList" style="margin-top:8px"></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:21px">المسار العملي</h2>
+      <p class="sub" style="margin-top:4px">حصص المستوى الأول من مسار التدريب العملي. اضغط على الحصة اللي خلصتها في برنامج Mr.Accountant.</p>
+      <div class="tr-grid" id="trGrid"></div>
+      <div class="mono" id="trNote" style="font-size:12px;color:var(--ink2)"></div>
+      <a class="btn ghost sm" style="margin-top:10px" href="https://ag2863602-dot.github.io/Mr.Accountant/" target="_blank" rel="noopener">افتح برنامج Mr.Accountant ↗</a>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:21px">مقابلات AI</h2>
+      <div id="ivList" style="margin-top:6px"></div>
+    </div>
+
+    <div class="panel">
+      <h2 style="font-size:21px">شهاداتي</h2>
+      <div id="certList" style="margin-top:6px"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts"></div>
+<button class="theme-btn" id="themeBtn" aria-label="تبديل الوضع">🌙</button>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="mz-progress.js"></script>
+<script>
+(function(){
+  'use strict';
+  var fmt=function(n){return Number(n||0).toLocaleString('ar-EG');};
+  function $(id){return document.getElementById(id);}
+  function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;$('toasts').appendChild(t);setTimeout(function(){t.remove();},3000);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function colorFor(p){return p>=80?'#12805c':p>=60?'#b7791f':p>=40?'#c0392b':'#8a8f8b';}
+  function dateAr(ts){ if(!ts)return '—'; var d=new Date(ts); try{return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d.toISOString().slice(0,10);} }
+
+  function courses(){return (window.MZP&&MZP.courses())||[];}
+
+  function hideLoading(){ var l=$('loading'); if(l) l.style.display='none'; }
+  function renderSignedOut(){
+    hideLoading();
+    $('signedOut').classList.remove('hide');
+    $('signedIn').classList.add('hide');
+    $('stateTag').textContent='بدون حساب';
+    var list=courses(), rows='';
+    list.forEach(function(c){
+      var st=MZP.courseStats(c.id,MZP.lessonCount(c),c.title);
+      if(!st.started)return;
+      rows+='<div class="crow"><div><h3>'+esc(c.title)+'</h3>'+
+        '<div class="meta"><span>'+fmt(st.watched)+' من '+fmt(st.total)+' حصة</span><span>كويز: '+fmt(st.passed)+'/'+fmt(st.quizCount)+'</span></div></div>'+
+        '<div class="acts"><a class="btn ghost sm" href="course.html?id='+encodeURIComponent(c.id)+'">كمّل ←</a></div></div>';
+    });
+    $('localPreview').innerHTML=rows
+      ? '<h2 style="font-size:19px">تقدمك على الجهاز ده</h2><p class="sub">مش محفوظ في حساب — سجّل الدخول وبيترفع تلقائيًا.</p>'+rows
+      : '<h2 style="font-size:19px">مفيش تقدم محفوظ لسه</h2><p class="sub">ابدأ بأول كورس، وأول ما تسجّل دخول كل حاجة بتتحفظ في حسابك.</p><a class="btn ghost sm" style="margin-top:10px" href="index.html#courses">اختار كورس ←</a>';
+  }
+
+  function renderSignedIn(){
+    hideLoading();
+    $('signedIn').classList.remove('hide');
+    $('signedOut').classList.add('hide');
+    var pf=MZP.profile(), u=MZP.user()||{};
+    $('stateTag').textContent='مسجّل دخول';
+    $('pName').textContent=pf.name||'طالب ميزان';
+    $('avatar').textContent=(pf.name||'؟').trim().charAt(0);
+    $('pEmail').textContent=pf.email||u.email||'';
+    $('pSince').textContent=pf.createdAt?('معانا من '+dateAr(pf.createdAt)):'حساب جديد';
+
+    var R=MZP.readiness();
+    $('kLessons').textContent=fmt(R.lessonsDone);
+    $('kQuizzes').textContent=fmt(R.quizzesPassed);
+    $('kAvg').innerHTML='<bdi>'+fmt(R.parts[0].pct)+'٪</bdi>';
+    $('kIv').textContent=fmt(R.interviews);
+
+    $('readyBox').innerHTML=
+      '<div><div class="ring" style="--p:'+R.score+';--rc:'+colorFor(R.score)+'"><b><bdi>'+fmt(R.score)+'٪</bdi></b></div>'+
+      '<div style="text-align:center;margin-top:10px"><span class="band" style="--rc:'+colorFor(R.score)+'">'+esc(R.band)+'</span></div></div>'+
+      '<div><p style="font-size:14px;color:var(--ink2)">'+esc(R.note)+'</p><div class="bars">'+
+      R.parts.map(function(p){
+        return '<div class="bar-row"><span>'+esc(p.label)+'</span><span class="bar"><i style="width:'+Math.max(0,Math.min(100,p.pct))+'%"></i></span><span class="mono"><bdi>'+fmt(p.pct)+'٪</bdi> · '+esc(p.detail)+'</span></div>';
+      }).join('')+'</div></div>';
+
+    var list=courses(), rows='';
+    list.forEach(function(c){
+      var st=MZP.courseStats(c.id,MZP.lessonCount(c),c.title);
+      if(!st.total)return;
+      var acts='<a class="btn ghost sm" href="course.html?id='+encodeURIComponent(c.id)+(st.nextLesson?'&lesson='+st.nextLesson:'')+'">'+(st.started?'كمّل ←':'ابدأ ←')+'</a>';
+      if(st.complete){acts='<a class="btn gold sm" href="certificate.html?course='+encodeURIComponent(c.id)+'">🎓 الشهادة</a>'+acts;}
+      rows+='<div class="crow'+(st.complete?' done':'')+'"><div>'+
+        '<h3>'+esc(c.title)+(st.complete?' <span class="chip ok">✓ خلصت</span>':'')+'</h3>'+
+        '<div class="pbar"><i style="width:'+st.pct+'%"></i></div>'+
+        '<div class="meta"><span>'+fmt(st.watched)+' من '+fmt(st.total)+' حصة</span>'+
+        '<span>كويز: '+fmt(st.passed)+' من '+fmt(st.quizCount)+(st.totSum?' · متوسط <bdi dir="ltr">'+fmt(Math.round(st.quizAvg*100)/100)+'</bdi> من '+fmt(k0(st)):'')+'</span>'+ 
+        '</div></div><div class="acts">'+acts+'</div></div>';
+    });
+    $('courseList').innerHTML=rows||'<div class="empty">مفيش كورسات في المتجر لسه.</div>';
+
+    /* المسار العملي */
+    var tr=MZP.progress().training||{}, g='';
+    for(var i=1;i<=6;i++){
+      var key=MZP.trainingKey(1,i), on=!!(tr[key]&&tr[key].done);
+      g+='<button class="tr-cell'+(on?' on':'')+'" data-tr="'+key+'" title="حصة '+i+' من المستوى الأول">'+(on?'✓':i)+'</button>';
+    }
+    $('trGrid').innerHTML=g;
+    $('trGrid').querySelectorAll('[data-tr]').forEach(function(b){
+      b.onclick=function(){
+        var k=b.dataset.tr, on=!!(tr[k]&&tr[k].done);
+        MZP.markTraining(k,!on,0);
+        toast(on?'اتشالت: '+k.replace('-',' / '):'اتسجلت: '+k.replace('-',' / '));
+      };
+    });
+    var trs=MZP.trainingStats();
+    $('trNote').textContent='خلصت '+trs.done+' من '+trs.total+' حصص في المسار العملي';
+
+    /* المقابلات */
+    var ivs=MZP.progress().interviews||[];
+    $('ivList').innerHTML=ivs.length?ivs.map(function(r){
+      var c=colorFor(r.score);
+      return '<div class="iv"><span class="sc" style="background:'+c+'"><bdi>'+fmt(r.score)+'٪</bdi></span>'+
+        '<div><b style="font-size:14.5px">'+esc(r.verdict||'تقرير مقابلة')+'</b>'+
+        '<div class="mono" style="font-size:11.5px;color:var(--ink2)">'+esc(r.spec||'')+(r.level?' · '+esc(r.level):'')+' · '+dateAr(r.at)+'</div></div>'+
+        '<a class="btn ghost sm" href="interview.html">مقابلة تانية ↗</a></div>';
+    }).join(''):'<div class="empty">لسه مفيش مقابلة محفوظة. اعمل مقابلة AI والتقرير بيتحفظ هنا تلقائيًا. <br><br><a class="btn ghost sm" href="interview.html">🎤 ابدأ مقابلة</a></div>';
+
+    /* الشهادات */
+    var certs=MZP.progress().certs||{}, rowsC='';
+    Object.keys(certs).forEach(function(cid){
+      var r=certs[cid]||{}, c=list.filter(function(x){return String(x.id)===String(cid);})[0];
+      rowsC+='<div class="crow"><div><h3>'+esc((c&&c.title)||r.title||('كورس '+cid))+'</h3>'+
+        '<div class="meta"><span>'+esc(r.code)+'</span><span>'+dateAr(r.at)+'</span></div></div>'+
+        '<div class="acts"><a class="btn ghost sm" href="certificate.html?course='+encodeURIComponent(cid)+'">افتح ←</a></div></div>';
+    });
+    $('certList').innerHTML=rowsC||'<div class="empty">شهادتك بتتفتح أول ما تخلص حصص الكورس وتنجح في كويزاته.</div>';
+  }
+
+  /* متوسط نتيجة كويز الحصة (مقام) */
+  function k0(st){var c=MZP.course(st.id);var k, t=0;
+    for(k in (c&&c.quiz)||{}) t=Math.max(t,Number(c.quiz[k].total)||0);
+    return t||3;}
+
+  function render(){
+    if(MZP.user()) renderSignedIn(); else renderSignedOut();
+  }
+
+  function safeRender(){ try{ render(); }catch(e){ console.error('render failed:',e); } }
+  MZP.onAuth(function(){ safeRender(); });
+  MZP.onProgress(function(){ if(MZP.user()){ try{ renderSignedIn(); }catch(e){ console.error('renderSignedIn failed:',e); } } });
+
+  /* تغيير الاسم */
+  $('editName').onclick=function(){
+    var cur=MZP.displayName();
+    var v=prompt('الاسم اللي يظهر على الشهادة:',cur);
+    if(v===null)return;
+    v=String(v).trim();
+    if(!v){toast('الاسم فاضي — مش هيتغير');return;}
+    MZP.setName(v); toast('✓ الاسم اتحدث'); render();
+  };
+  $('signOut').onclick=function(){
+    if(!confirm('تسجيل الخروج؟ تقدمك محفوظ في حسابك وهيرجع أول ما تدخل تاني.'))return;
+    MZP.signOut().then(function(){location.href='index.html';});
+  };
+  $('goLogin').onclick=function(){ try{sessionStorage.setItem('mz_next','profile.html');}catch(e){} };
+
+  /* الثيم */
+  var b=$('themeBtn');
+  function syncTheme(){b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙';}
+  b.onclick=function(){document.documentElement.classList.toggle('dark');
+    localStorage.setItem('mz_theme',document.documentElement.classList.contains('dark')?'dark':'light');syncTheme();};
+  syncTheme();
+
+  if(window.mzSync){window.mzSync(function(changed){ if(changed) render(); });}
+})();
+</script>
+</body>
+</html>

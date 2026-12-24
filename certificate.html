@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشهادة وتقرير الجاهزية — مِيزان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F0E4;--card:#FFFDF6;--ink:#16352A;--ink2:#4A6157;--red:#C6402E;--green:#1E7A50;--gold:#C9A227;--dark:#0E2A21;--line:rgba(22,53,42,.16)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(22,53,42,.065) 34px 35px)}
+h1,h2,h3{font-family:'Changa';line-height:1.25}
+.mono{font-family:'IBM Plex Mono',monospace;font-feature-settings:'tnum'}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1060px;margin-inline:auto;padding-inline:14px}
+.topbar{background:var(--dark);color:var(--paper);padding:12px 0;border-bottom:2px solid var(--ink)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar .logo{font-family:'Changa';font-weight:800;font-size:21px}
+.topbar .sp{margin-inline-start:auto}
+.topbar a{color:var(--gold);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:'Changa';font-weight:700;font-size:14.5px;
+ padding:9px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red);border-radius:4px;transition:.2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 rgba(22,53,42,.25)}
+.btn.gold{background:var(--gold);color:var(--dark);box-shadow:4px 4px 0 rgba(22,53,42,.3)}
+.btn.sm{padding:6px 12px;font-size:13px;box-shadow:3px 3px 0 rgba(22,53,42,.2)}
+.topbar .btn.ghost{color:var(--paper);border-color:var(--paper);box-shadow:3px 3px 0 rgba(255,253,246,.22)}
+.topbar .btn.ghost:hover{box-shadow:5px 5px 0 rgba(255,253,246,.22)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.note{font-size:13px;color:var(--ink2)}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 rgba(22,53,42,.13);padding:16px;margin:12px 0}
+.hide{display:none!important}
+/* ===== الورقة ===== */
+.sheet{position:relative;background:#FFFDF6;border:2px solid var(--ink);border-radius:4px;margin:14px auto;padding:0;
+ width:min(100%,1000px);aspect-ratio:297/210;font-size:clamp(8.5px,1.28vw,13px);overflow:hidden;
+ box-shadow:10px 10px 0 rgba(22,53,42,.15);color:var(--ink)}
+.sheet.portrait{width:min(100%,780px);aspect-ratio:210/297}
+.sheet .inner{position:absolute;inset:0;padding:2.6em 3em;display:flex;flex-direction:column}
+.sheet .frame{position:absolute;inset:.85em;border:.16em solid var(--ink);border-radius:.2em;pointer-events:none}
+.sheet .frame::after{content:'';position:absolute;inset:.34em;border:.06em solid rgba(198,64,46,.55)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:1em;border-bottom:.1em solid var(--ink);padding-bottom:.6em}
+.hd .brand{font-family:'Changa';font-weight:800;font-size:1.9em;line-height:1.1}
+.hd .brand small{display:block;font-family:'IBM Plex Mono';font-size:.42em;color:var(--red);letter-spacing:.04em}
+.hd .cid{font-family:'IBM Plex Mono';font-size:.55em;text-align:left;color:var(--ink2);line-height:1.6}
+.cert-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5em 0}
+.ctitle{font-family:'Changa';font-weight:800;font-size:2.5em;letter-spacing:.01em;margin-bottom:.1em}
+.ctitle span{color:var(--red)}
+.lead{font-size:.78em;color:var(--ink2);margin-bottom:.9em}
+.cname{font-family:'Changa';font-weight:800;font-size:2.9em;line-height:1.2;border-bottom:.09em dashed var(--gold);padding:0 .3em .05em;margin-bottom:.45em}
+.ctext{font-size:.92em;max-width:34em;line-height:1.85}
+.ctext b{color:var(--green)}
+.cfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;border-top:.08em solid var(--line);padding-top:.7em;font-size:.62em;color:var(--ink2)}
+.cfoot .sig{text-align:center}
+.cfoot .sig b{display:block;font-family:'Changa';font-size:1.5em;color:var(--ink);line-height:1.1}
+.cfoot .sig i{display:block;font-style:normal;border-top:.08em solid var(--ink);padding-top:.25em;margin-top:.2em;font-family:'IBM Plex Mono';font-size:.9em}
+.qtable{width:100%;border-collapse:collapse;font-size:.68em;margin-top:.9em}
+.qtable th,.qtable td{border:.07em solid var(--line);padding:.28em .5em;text-align:right}
+.qtable th{background:rgba(22,53,42,.06);font-family:'IBM Plex Mono';font-weight:500;font-size:.95em}
+.qtable td.ok{color:var(--green);font-weight:700}
+.qtable td.no{color:var(--red);font-weight:700}
+.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.wm b{font-family:'Changa';font-size:7em;color:rgba(198,64,46,.13);transform:rotate(-18deg);letter-spacing:.1em}
+/* تقرير الجاهزية */
+.rep-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:.12em solid var(--ink);padding-bottom:.5em}
+.rep-head h1{font-size:1.9em}
+.rep-head .mono{font-size:.55em;color:var(--ink2);text-align:left}
+.rep-score{display:flex;align-items:center;gap:1.4em;margin:1em 0 .4em}
+.rep-ring{width:6.4em;height:6.4em;border-radius:50%;display:grid;place-items:center;flex:none;
+ background:conic-gradient(var(--rc) calc(var(--p)*1%), rgba(22,53,42,.10) 0);position:relative}
+.rep-ring::after{content:'';position:absolute;inset:.5em;background:#FFFDF6;border-radius:50%}
+.rep-ring b{position:relative;z-index:1;font-family:'Changa';font-size:1.5em}
+.rep-band{display:inline-block;font-family:'Changa';font-weight:700;font-size:.8em;color:#fff;background:var(--rc);padding:.05em .7em;border-radius:99px}
+.rep-bars{display:grid;gap:.5em;margin:.6em 0}
+.rb{display:grid;grid-template-columns:9em 1fr 7.5em;gap:.6em;align-items:center;font-size:.7em}
+.rb .track{height:.75em;border:.08em solid var(--ink);border-radius:99px;background:#F1E9D6;overflow:hidden}
+.rb .track i{display:block;height:100%;background:var(--green)}
+.rb .mono{color:var(--ink2);font-size:.9em;text-align:left}
+.rep-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;margin-top:.6em;font-size:.7em}
+.rep-cols h3{font-size:1.25em;border-bottom:.1em solid var(--line);padding-bottom:.2em;margin-bottom:.35em}
+.rep-cols ul{list-style:none}
+.rep-cols li{padding:.14em 0;border-bottom:.05em dashed var(--line);display:flex;justify-content:space-between;gap:.6em}
+.rep-cols li span:last-child{font-family:'IBM Plex Mono';color:var(--ink2);white-space:nowrap}
+.rep-foot{margin-top:auto;border-top:.08em solid var(--line);padding-top:.5em;display:flex;justify-content:space-between;font-size:.6em;color:var(--ink2)}
+/* شاشة */
+.sharebox{display:grid;gap:8px}
+.sharebox textarea{width:100%;min-height:230px;border:1.5px solid var(--ink);border-radius:6px;padding:10px;font-family:'IBM Plex Mono';font-size:12.5px;line-height:1.7;background:#fff;color:var(--ink);resize:vertical}
+.toasts{position:fixed;bottom:18px;right:50%;transform:translateX(50%);z-index:120;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:6px;box-shadow:5px 5px 0 var(--gold);font-size:14px}
+.theme-btn{position:fixed;bottom:16px;left:16px;z-index:110;width:46px;height:46px;border-radius:99px;border:2px solid var(--ink);background:var(--card);font-size:19px;box-shadow:4px 4px 0 rgba(0,0,0,.3)}
+@media(max-width:700px){
+  .sheet{font-size:9px;aspect-ratio:auto;padding-bottom:6px}
+  .sheet.portrait{aspect-ratio:auto}
+  .sheet .inner{position:static;padding:2.2em 1.4em}
+  .sheet .frame{display:none}
+  .cname{font-size:2.2em}
+  .rep-cols{grid-template-columns:1fr}
+  .rb{grid-template-columns:7em 1fr 6em;font-size:.9em}
+}
+/* ===== الطباعة ===== */
+@media print{
+  html,body{width:100%;height:100%;background:#fff;background-image:none;margin:0;padding:0}
+  .no-print,.topbar,.theme-btn,.toasts,#notReady,#shareWrap,#signedOutNote{display:none!important}
+  .wrap{max-width:none;padding:0;margin:0}
+  .sheet{margin:0;box-shadow:none;border:0;border-radius:0;aspect-ratio:auto;font-size:12pt;overflow:hidden}
+  .sheet.landscape{width:297mm;height:210mm}
+  .sheet.portrait{width:210mm;height:297mm}
+  .sheet .inner{position:absolute;inset:0;padding:12mm 15mm}
+  .sheet .frame{display:block}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<script>if(localStorage.getItem('mz_theme')==='dark')document.documentElement.classList.add('dark');</script>
+<header class="topbar no-print">
+  <div class="wrap">
+    <span class="logo">⚖ مِيزَان</span>
+    <span class="sp"></span>
+    <button class="btn gold sm" id="printBtn">🖨 اطبع / احفظ PDF</button>
+    <a class="btn ghost sm" href="profile.html">↩ حسابي</a>
+    <a class="btn ghost sm" href="index.html">المنصة</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="signedOutNote" class="panel no-print hide">
+    <b>انت مش مسجّل دخول.</b> الشهادة دي مبنية على تقدمك على الجهاز ده بس. <a href="login.html" id="loginLink" style="color:var(--red);font-weight:700">سجّل الدخول</a> عشان تتحفظ في حسابك وتفضل معاك على أي جهاز.
+  </div>
+
+  <div id="notReady" class="panel no-print hide"></div>
+
+  <div id="shareWrap" class="panel no-print hide">
+    <h3 style="font-size:17px;margin-bottom:6px">السطر اللي تحطه على لينكدإن</h3>
+    <div class="sharebox">
+      <textarea id="shareText" readonly rows="9" dir="rtl"></textarea>
+      <div class="bar" style="margin:0">
+        <button class="btn sm" id="copyBtn">نسخ النص</button>
+        <a class="btn ghost sm" id="liBtn" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">افتح لينكدإن ↗</a>
+        <a class="btn ghost sm" href="profile.html">كل شهاداتي</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="certWrap" class="hide">
+    <div class="sheet landscape" id="certSheet"></div>
+  </section>
+
+  <section id="repWrap" class="hide">
+    <div class="sheet portrait" id="repSheet"></div>
+  </section>
+</main>
+
+<div class="toasts" id="toasts"></div>
+<button class="theme-btn no-print" id="themeBtn" aria-label="تبديل الوضع">🌙</button>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="mz-progress.js"></script>
+<script>
+/* نفس قايمة كورسات المنصة عشان الأرقام تطابق صفحة حسابي */
+if(window.mzSync){window.mzSync(function(changed){ if(changed){ try{ paint(); }catch(e){} } });}
+</script>
+<script>
+(function(){
+  'use strict';
+  var fmt=function(n){return Number(n||0).toLocaleString('ar-EG');};
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function colorFor(p){return p>=80?'#12805c':p>=60?'#b7791f':p>=40?'#c0392b':'#8a8f8b';}
+  function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;$('toasts').appendChild(t);setTimeout(function(){t.remove();},2800);}
+  function dateAr(ts){var d=new Date(ts||Date.now());try{return d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d.toISOString().slice(0,10);}}
+  /* الأرقام والنسب لازم تتعزل LTR وإلا بتتقلب في السياق العربي */
+  function pct(n){return '<bdi>'+fmt(n)+'٪</bdi>';}
+  function num(n){return '<bdi dir="ltr">'+fmt(n)+'</bdi>';}
+  function iso(s){return '\u2066'+s+'\u2069';}
+
+  var qs=new URLSearchParams(location.search);
+  var courseId=qs.get('course');
+  var mode=courseId?'course':'readiness';
+
+  /* ورقة مقاس A4 حسب النوع */
+  (function(){
+    var st=document.createElement('style');
+    st.textContent='@page{size:A4 '+(mode==='course'?'landscape':'portrait')+';margin:0}';
+    document.head.appendChild(st);
+  })();
+
+  function certHTML(d){
+    var rows='';
+    Object.keys(d.quiz||{}).sort(function(a,b){return a-b;}).forEach(function(k){
+      var q=d.quiz[k];
+      rows+='<tr><td>الحصة '+fmt(k)+'</td><td class="mono">'+fmt(q.best)+' من '+fmt(q.total)+'</td><td class="'+(q.passed?'ok':'no')+'">'+(q.passed?'ناجح ✓':'لسه')+'</td></tr>';
+    });
+    return '<div class="frame"></div>'+
+      (d.draft?'<div class="wm"><b>مسودة</b></div>':'')+
+      '<div class="inner">'+
+        '<div class="hd"><div class="brand">⚖ مِيزَان<small>أكاديمية المحاسبة — منصة ميزان</small></div>'+
+          '<div class="cid">شهادة رقم<br><b>'+esc(d.code)+'</b><br>'+esc(d.dateStr)+'</div></div>'+
+        '<div class="cert-body">'+
+          '<div class="ctitle">شهادة <span>إتمام</span></div>'+
+          '<div class="lead">تشهد منصة ميزان بأن</div>'+
+          '<div class="cname">'+esc(d.name)+'</div>'+
+          '<div class="ctext">أتم بنجاح كورس <b>«'+esc(d.title)+'»</b> — '+fmt(d.total)+' حصص عملية على برنامج Mr.Accountant'+
+            (d.quizCount?'، ونجح في كويزات الحصص بمتوسط '+num(Math.round(d.avgScore*10)/10)+' من '+num(d.den):'')+'.</div>'+
+          (rows?'<table class="qtable"><thead><tr><th>الحصة</th><th>أفضل نتيجة</th><th>الحالة</th></tr></thead><tbody>'+rows+'</tbody></table>':'')+
+        '</div>'+
+        '<div class="cfoot">'+
+          '<div>الجاهزية العامة على المنصة<br><b style="font-family:Changa;font-size:1.4em;color:'+colorFor(d.readiness)+'">'+pct(d.readiness)+'</b> · '+esc(d.band)+'</div>'+
+          '<div class="sig"><b>منصة ميزان</b><i>أكاديمية المحاسبة</i></div>'+
+          '<div style="text-align:left">اتصدرت في<br>'+esc(d.dateStr)+'</div>'+
+        '</div>'+
+      '</div>';
+  }
+
+  function reportHTML(d){
+    var bars=d.parts.map(function(p){
+      return '<div class="rb"><span>'+esc(p.label)+'</span><span class="track"><i style="width:'+Math.max(0,Math.min(100,p.pct))+'%"></i></span><span class="mono">'+pct(p.pct)+' · '+esc(p.detail)+'</span></div>';
+    }).join('');
+    var courseRows=d.courses.map(function(c){
+      return '<li><span>'+esc(c.title)+'</span><span>'+fmt(c.watched)+' من '+fmt(c.total)+' حصة · كويز '+fmt(c.passed)+' من '+fmt(c.quizCount)+'</span></li>';
+    }).join('')||'<li><span>لسه مفيش كورسات متسجلة</span><span>—</span></li>';
+    var ivRows=(d.interviews||[]).map(function(r){
+      return '<li><span>'+esc(r.spec||'مقابلة')+(r.level?' · '+esc(r.level):'')+'</span><span>'+pct(r.score)+' · '+esc(r.verdict||'')+'</span></li>';
+    }).join('')||'<li><span>مفيش مقابلات محفوظة</span><span>—</span></li>';
+    return '<div class="frame"></div>'+
+      '<div class="inner">'+
+        '<div class="rep-head"><div><h1>تقرير الجاهزية للسوق</h1>'+
+          '<div style="font-family:Changa;font-size:1.15em;margin-top:.2em">'+esc(d.name)+'</div></div>'+
+          '<div class="mono">'+esc(d.dateStr)+'<br>كود التقرير<br><b>'+esc(d.code)+'</b></div></div>'+
+        '<div class="rep-score"><div class="rep-ring" style="--p:'+d.score+';--rc:'+colorFor(d.score)+'"><b>'+pct(d.score)+'</b></div>'+
+          '<div><span class="rep-band" style="--rc:'+colorFor(d.score)+'">'+esc(d.band)+'</span>'+
+          '<p style="font-size:.72em;color:var(--ink2);margin-top:.4em;max-width:22em">'+esc(d.note)+'</p></div></div>'+
+        '<div class="rep-bars">'+bars+'</div>'+
+        '<div class="rep-cols">'+
+          '<div><h3>الكورسات</h3><ul>'+courseRows+'</ul></div>'+
+          '<div><h3>مقابلات AI</h3><ul>'+ivRows+'</ul></div>'+
+        '</div>'+
+        '<div class="rep-foot"><span>منصة ميزان — أكاديمية المحاسبة · mezan</span><span>'+esc(d.dateStr)+'</span></div>'+
+      '</div>';
+  }
+
+  function shareLine(d){
+    var URL='https://ag2863602-dot.github.io/mezan/';
+    if(mode==='course'){
+      return '✅ خلصت كورس «'+d.title+'» على منصة ميزان — '+fmt(d.total)+' حصص عملية ونجحت في كويزاتها.\n'+
+        'تقرير جاهزيتي على المنصة: '+iso(fmt(d.readiness)+'٪')+' ('+d.band+').\n'+
+        'شهادة رقم: '+iso(d.code)+'\n'+
+        'منصة ميزان: '+iso(URL)+'\n'+
+        '#محاسبة #ميزان #تدريب_محاسبين';
+    }
+    return '📊 تقرير جاهزيتي للسوق على منصة ميزان: '+iso(fmt(d.score)+'٪')+' ('+d.band+').\n'+
+      'حصص: '+fmt(d.lessonsDone)+' من '+fmt(d.lessonsTotal)+' · كويزات ناجحة: '+fmt(d.quizzesPassed)+' من '+fmt(d.quizCount)+
+      ' · مسار عملي: '+fmt(d.training.done)+' من '+fmt(d.training.total)+' · أفضل مقابلة: '+iso(fmt(Math.round(d.bestInterview))+'٪')+'.\n'+
+      'منصة ميزان: '+iso(URL)+'\n'+
+      '#محاسبة #ميزان';
+  }
+
+  function paint(){
+   try{
+    var signed=!!MZP.user();
+    var R=MZP.readiness();
+    /* إعادة ضبط التنبيهات في كل رسمة (وإلا تنبيه «مسودة» بيفضل ظاهر بعد ما الشهادة تكتمل) */
+    $('notReady').classList.add('hide'); $('notReady').innerHTML='';
+    if(!signed){
+      $('signedOutNote').classList.remove('hide');
+      $('loginLink').onclick=function(){try{sessionStorage.setItem('mz_next',location.pathname.split('/').pop()+location.search);}catch(e){}};
+    } else {
+      $('signedOutNote').classList.add('hide');
+    }
+    var d;
+
+    if(mode==='course'){
+      var list=MZP.courses();
+      var c=list.filter(function(x){return String(x.id)===String(courseId);})[0];
+      var title=(c&&c.title)||(MZP.course(courseId)||{}).title||('كورس '+courseId);
+      var total=MZP.lessonCount(c)||((MZP.course(courseId)||{}).lessonsTotal)||0;
+      var st=MZP.courseStats(courseId,total,title);
+      var cp=MZP.course(courseId)||{};
+      var den=3; Object.keys(cp.quiz||{}).forEach(function(k){den=Math.max(den,Number(cp.quiz[k].total)||0);});
+      var rec=signed?MZP.issueCert(courseId,title):{code:MZP.certCode(courseId),at:Date.now()};
+      d={code:rec.code,dateStr:dateAr(rec.at||Date.now()),name:MZP.displayName(),title:title,total:st.total,
+         quiz:cp.quiz||{},quizCount:st.quizCount,quizAvg:st.quizAvg,den:den,
+         avgScore:st.quizCount?(st.bestSum/st.quizCount):0,
+         readiness:R.score,band:R.band,draft:!st.complete};
+      $('certSheet').innerHTML=certHTML(d);
+      $('certWrap').classList.remove('hide');
+      if(!st.complete){
+        var missing=[];
+        if(st.watched<st.total) missing.push('لسه '+fmt(st.total-st.watched)+' حصة ما اتفتحتش');
+        if(st.passed<st.quizCount) missing.push('لسه '+(st.quizCount-st.passed)+' كويز ما نجحتش فيه');
+        $('notReady').innerHTML='<b>الشهادة دي مسودة.</b> عشان تبقى شهادة إتمام، لازم تخلص كل حصص الكورس وتنجح في كويزاتها (2 من 3).<br>'+
+          (missing.length?('الناقص: '+missing.join(' · ')):'')+
+          '<div class="bar"><a class="btn sm" href="course.html?id='+encodeURIComponent(courseId)+'">ارجع للكورس ←</a>'+
+          '<a class="btn ghost sm" href="certificate.html?readiness=1">تقرير الجاهزية</a></div>';
+        $('notReady').classList.remove('hide');
+      }
+    }else{
+      d={name:MZP.displayName(),dateStr:dateAr(Date.now()),
+         code:'MZ-R-'+String((MZP.user()&&MZP.user().uid)||'local').slice(-4).toUpperCase()+'-'+R.score,
+         score:R.score,band:R.band,note:R.note,parts:R.parts,
+         lessonsDone:R.lessonsDone,lessonsTotal:R.lessonsTotal,quizzesPassed:R.quizzesPassed,quizCount:R.quizCount,
+         training:R.training,bestInterview:R.bestInterview,interviews:(MZP.progress().interviews||[]),
+         courses:MZP.courses().map(function(c){return MZP.courseStats(c.id,MZP.lessonCount(c),c.title);}).filter(function(s){return s.total>0;})};
+      $('repSheet').innerHTML=reportHTML(d);
+      $('repWrap').classList.remove('hide');
+      if(!R.lessonsTotal){ $('notReady').innerHTML='<b>لسه مفيش بيانات كفاية.</b> ابدأ كورس وحصة عشان التقرير يبقى ليه معنى.'; $('notReady').classList.remove('hide'); }
+    }
+
+    $('shareText').value=shareLine(d);
+    $('shareWrap').classList.remove('hide');
+   }catch(err){ console.error('paint failed:',err&&err.message,err&&err.stack); }
+  }
+
+  window.paint=function(){ paint(); };
+  $('printBtn').onclick=function(){window.print();};
+  $('copyBtn').onclick=function(){
+    var t=$('shareText');
+    function done(){toast('✓ النص اتنسخ — الصقه في بوست لينكدإن');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});}
+    else{t.select();document.execCommand('copy');done();}
+  };
+
+  MZP.onAuth(function(){paint();});
+  MZP.onProgress(function(){paint();});
+  /* رسم فوري من البيانات المحلية، وبعدين يتحدث لما الحساب يوصل */
+  try{ paint(); }catch(e){ console.error('first paint:',e); }
+
+  var b=$('themeBtn');
+  function syncTheme(){b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙';}
+  b.onclick=function(){document.documentElement.classList.toggle('dark');
+    localStorage.setItem('mz_theme',document.documentElement.classList.contains('dark')?'dark':'light');syncTheme();};
+  syncTheme();
+})();
+</script>
+</body>
+</html>

@@ -909,5 +909,34 @@ setMuted(isMuted());
 setGender('m'); setState('idle');
 window.__mezan={state:function(){return {speaking:AV.speaking,open:AV.open,asked:S&&S.asked};}, sel:sel};
 </script>
+<!-- ===== حفظ تقرير الجاهزية في حساب الطالب ===== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="mz-progress.js"></script>
+<script>
+(function(){
+  if(typeof window.renderReport!=='function'||!window.MZP)return;
+  var orig=window.renderReport;
+  window.renderReport=function(R){
+    orig(R);
+    try{
+      if(!MZP.user()||!R)return;
+      var s=(typeof sel!=='undefined'&&sel)||{};
+      MZP.saveInterview({
+        spec:(typeof SPEC!=='undefined'&&SPEC[s.spec])||s.spec||'',
+        level:(typeof LEVEL!=='undefined'&&LEVEL[s.level])||'',
+        score:R.overall, verdict:R.verdict
+      });
+      var note=document.createElement('p');
+      note.className='note noprint';
+      note.style.marginTop='10px';
+      note.textContent='✓ التقرير ده اتحفظ في حسابك على ميزان — هتلاقيه في صفحة حسابي.';
+      var root=document.getElementById('report'); if(root) root.appendChild(note);
+    }catch(e){}
+  };
+})();
+</script>
 </body>
 </html>

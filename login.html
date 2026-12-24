@@ -101,12 +101,19 @@ html.dark .lstamp{background:rgba(21,34,27,.85)}
   if(!window.MZ_AUTH) return;
 
   function saveProfile(u){
-    return MZ_DB.collection('users').doc(u.uid).set({
-      name: u.displayName || u.email.split('@')[0],
-      email: u.email,
-      role: u.email.toLowerCase()===window.ADMIN_EMAIL ? 'admin' : 'student',
-      lastLogin: Date.now()
-    },{merge:true}).catch(function(e){console.warn(e);});
+    /* الاسم بيتكتب أول مرة بس — بعد كده الطالب هو اللي بيغيّره من صفحة حسابي */
+    var ref=MZ_DB.collection('users').doc(u.uid);
+    return ref.get().then(function(s){
+      var d=s.exists?s.data():{};
+      var patch={
+        email: u.email,
+        role: u.email.toLowerCase()===window.ADMIN_EMAIL ? 'admin' : 'student',
+        lastLogin: Date.now()
+      };
+      if(!d.name) patch.name = u.displayName || u.email.split('@')[0];
+      if(!d.createdAt) patch.createdAt = Date.now();
+      return ref.set(patch,{merge:true});
+    }).catch(function(e){console.warn(e);});
   }
 
   MZ_AUTH.onAuthStateChanged(function(user){
@@ -122,6 +129,8 @@ html.dark .lstamp{background:rgba(21,34,27,.85)}
         var pend=null; try{ pend=JSON.parse(sessionStorage.getItem('mz_pending')||'null'); }catch(e){}
            /* تحديد الوجهة حسب الدور */
            function route(){
+        var next=null;try{next=sessionStorage.getItem('mz_next');}catch(e){}
+        if(next){sessionStorage.removeItem('mz_next');location.replace(next);return;}
         var pend=null;try{pend=JSON.parse(sessionStorage.getItem('mz_pending')||'null');}catch(e){}
         if(pend&&(pend.type==='pay'||pend.type==='bundle')){
           sessionStorage.removeItem('mz_pending');

@@ -151,6 +151,15 @@ section{scroll-margin-top:90px}
 .cmeta{display:flex;justify-content:space-between;font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2)}
 .cmeta .cat{color:var(--red);font-weight:700}
 .ccard h3{font-size:19px;font-weight:700;line-height:1.4}
+.cprog{margin-top:2px}
+.cprog .pbar{height:9px;border:1.5px solid var(--ink);border-radius:99px;background:#F1E9D6;overflow:hidden}
+.cprog .pbar i{display:block;height:100%;background:var(--gold)}
+.cprog.done .pbar i{background:var(--green)}
+.cprog-t{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--ink2);margin-top:5px}
+.btn.gold{background:var(--gold);color:var(--dark);box-shadow:4px 4px 0 rgba(22,53,42,.3)}
+.btn.gold:hover{box-shadow:7px 7px 0 rgba(22,53,42,.3)}
+.ccard .btn.gold{width:auto;align-self:flex-start;padding:6px 14px;font-size:13.5px;margin-top:2px}
+html.dark .cprog .pbar{background:#1B2C23}
 .cinfo{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 14px}
 .crate{font-size:14px;color:var(--gold)}
 .crate b{color:var(--ink);font-family:'IBM Plex Mono'}
@@ -365,12 +374,13 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
         <li><a href="#jobs">الوظائف</a></li>
         <li><a href="interview.html">مقابلة مجانية</a></li>
         <li><a href="admin.html" class="admin-link">⚙ لوحة الإدارة</a></li>
+        <li class="js-account" style="display:none"><a href="profile.html">حسابي</a></li>
         <li class="js-login"><a href="login.html">تسجيل الدخول</a></li>
       </ul>
     </nav>
     <div class="head-actions">
       <a href="login.html" class="btn sm head-cta js-login">تسجيل الدخول</a>
-      <span class="user-chip" id="userChip" style="display:none"><b id="userEmail"></b><button id="logoutBtn" title="تسجيل الخروج">⎋</button></span>
+      <a href="profile.html" class="user-chip" id="userChip" style="display:none"><b id="userEmail"></b><button id="logoutBtn" title="تسجيل الخروج">⎋</button></a>
       <button class="burger" id="burger" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -626,6 +636,16 @@ function chips(el,items,key){
   el.innerHTML='<span class="chips-label">'+(key==='cat'?'التخصص:':'المستوى:')+'</span>'+items.map(c=>`<button class="chip ${state[key]===c?'on':''}" data-v="${c}">${c}</button>`).join('');
   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{state[key]=b.dataset.v;chips($('#catChips'),CATS,'cat');chips($('#lvlChips'),LVLS,'lvl');render();});
 }
+function mzCardProg(c){
+  if(!window.MZP||!MZP.user())return '';
+  var st=MZP.courseStats(c.id,lessonCount(c),c.title);
+  if(!st.total||!st.started)return '';
+  var h='<div class="cprog'+(st.complete?' done':'')+'"><div class="pbar"><i style="width:'+st.pct+'%"></i></div>'+
+    '<div class="cprog-t">خلصت '+fmt(st.watched)+' من '+fmt(st.total)+' حصة'+
+    (st.quizCount?' · كويز '+fmt(st.passed)+' من '+fmt(st.quizCount):'')+'</div></div>';
+  if(st.complete)h+='<a class="btn gold" href="certificate.html?course='+c.id+'">🎓 شهادتك جاهزة</a>';
+  return h;
+}
 function cardHTML(c,i){
   const rate = c.reviews>0
     ? `<div class="crate">★★★★★ <b>${c.rating}</b> <span>(${fmt(c.reviews)} تقييم)</span></div>`
@@ -639,6 +659,7 @@ function cardHTML(c,i){
       <h3>${c.title}</h3>
       <div class="cinfo"><span>⏱ ${fmt(c.hours)} ساعة</span><span>✎ ${fmt(lessonCount(c))} درسًا</span><span>◉ ${fmt(c.students||0)} متدرب</span></div>
       ${rate}
+      ${mzCardProg(c)}
       <div class="cfoot"><div class="cprice"><b>مجاني ✦</b> ${c.old?`<s>${fmt(c.old)} ج.م</s>`:''}</div></div>
       <div class="cinst">المدرّب: ${c.inst}</div>
     </div></article>`;
@@ -958,6 +979,7 @@ document.querySelectorAll('.main-nav a').forEach(a=>a.onclick=()=>$('#mainNav').
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-init.js"></script>
+<script src="mz-progress.js"></script>
 <script>
   if(window.mzSync){window.mzSync(function(changed){
     if(!changed)return;
@@ -971,6 +993,7 @@ document.querySelectorAll('.main-nav a').forEach(a=>a.onclick=()=>$('#mainNav').
   function apply(user){
     var logged = !!user;
     document.querySelectorAll('.js-login').forEach(function(el){ el.style.display = logged ? 'none' : ''; });
+    document.querySelectorAll('.js-account').forEach(function(el){ el.style.display = logged ? '' : 'none'; });
     var chip = document.getElementById('userChip');
     if (chip) chip.style.display = logged ? 'inline-flex' : 'none';
     if (logged) document.getElementById('userEmail').textContent = user.email;
@@ -986,9 +1009,14 @@ document.querySelectorAll('.main-nav a').forEach(a=>a.onclick=()=>$('#mainNav').
       });
     }
   }
+  if (window.MZP){
+    MZP.onAuth(function(u){ if(u){ var el=document.getElementById('userEmail'); if(el) el.textContent=MZP.displayName(); } if(typeof render==='function') render(); });
+    MZP.onProgress(function(){ if(typeof render==='function') render(); });
+  }
   if (window.MZ_AUTH){
     MZ_AUTH.onAuthStateChanged(apply);
-    document.getElementById('logoutBtn').addEventListener('click', function(){
+    document.getElementById('logoutBtn').addEventListener('click', function(ev){
+      ev.preventDefault(); ev.stopPropagation();
       MZ_AUTH.signOut().then(function(){ location.reload(); });
     });
   } else { apply(null); }
@@ -997,6 +1025,7 @@ document.querySelectorAll('.main-nav a').forEach(a=>a.onclick=()=>$('#mainNav').
 <script>
 (function(){
   var b=document.getElementById('themeBtn');
+  if(!b)return;
   function sync(){b.textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙';}
   b.onclick=function(){
     document.documentElement.classList.toggle('dark');
