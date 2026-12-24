@@ -302,7 +302,7 @@ if(window.mzSync){window.mzSync(function(changed){ if(changed){ try{ paint(); }c
       }
     }else{
       d={name:MZP.displayName(),dateStr:dateAr(Date.now()),
-         code:'MZ-R-'+String((MZP.user()&&MZP.user().uid)||'local').slice(-4).toUpperCase()+'-'+R.score,
+         code:'MZ-R-'+((MZP.user()&&MZP.user().uid)?String(MZP.user().uid).slice(-4).toUpperCase():'LOCAL')+'-'+R.score,
          score:R.score,band:R.band,note:R.note,parts:R.parts,
          lessonsDone:R.lessonsDone,lessonsTotal:R.lessonsTotal,quizzesPassed:R.quizzesPassed,quizCount:R.quizCount,
          training:R.training,bestInterview:R.bestInterview,interviews:(MZP.progress().interviews||[]),
