@@ -43,12 +43,6 @@ button{font-family:inherit;cursor:pointer}
 @keyframes tickA{to{transform:translateX(50%)}}
 @keyframes wiggle{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-9deg)}}
 
-.ticker{background:var(--dark);color:#EFE7D3;overflow:hidden;border-bottom:2px solid var(--ink);position:relative;z-index:40}
-.ticker-track{display:flex;width:max-content;animation:tickA 46s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
-.ticker span{font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:8px 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
-.ticker b{color:var(--gold);font-weight:500}
-.ticker i{font-style:normal;color:var(--red);opacity:.9}
 
 .site-head{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
 .head-in{display:flex;align-items:center;gap:26px;padding:14px 0}
@@ -173,9 +167,10 @@ section{scroll-margin-top:90px}
 .blist{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}
 .bitem{font-size:13.5px;background:#F1E9D6;border:1.5px dashed var(--ink);padding:4px 12px;border-radius:6px}
 .jobs-sec{overflow:hidden}
-.jobs-marquee{overflow:hidden}
-.jobs-track{display:flex;gap:26px;width:max-content;animation:tickA 55s linear infinite;padding:10px 26px 26px}
-.jobs-marquee:hover .jobs-track{animation-play-state:paused}
+.jobs-marquee{overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.jobs-track{display:flex;gap:26px;width:max-content;padding:10px 26px 26px}
+.jobs-marquee.grabbing{cursor:grabbing}
+.jobs-marquee.grabbing .jcard{pointer-events:none}
 .jobs-all{margin-top:12px}
 .jobs-upd{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2);padding:0 26px 18px}
 .jcard .jco{font-size:13px;color:var(--ink2);margin-bottom:8px}
@@ -276,14 +271,6 @@ html.dark .bitem{background:#1B2C23}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
 .faq-a p{padding:0 22px 20px;color:var(--ink2);font-size:15px}
 
-.news{background:var(--red);color:#FFF6EC;border-block:2px solid var(--ink);padding:56px 0}
-.news-in{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
-.news h3{font-size:clamp(24px,3vw,34px);font-weight:800}
-.news p{opacity:.9;font-size:15px}
-.news form{display:flex;gap:10px;flex:1;min-width:300px;max-width:520px;margin-inline-start:auto}
-.news input{flex:1;border:2px solid var(--dark);border-radius:5px;padding:12px 16px;font-family:inherit;font-size:15px;background:#FFF6EC;color:var(--ink)}
-.news .btn{background:var(--dark);box-shadow:4px 4px 0 rgba(0,0,0,.3);white-space:nowrap}
-.news-ok{display:none;font-family:'Changa';font-size:20px}
 footer.site-foot{background:var(--dark);color:#C7D2CB;padding:64px 0 0;border-top:2px solid var(--ink)}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px;padding-bottom:48px}
 .site-foot .logo{color:var(--paper)}
@@ -340,7 +327,6 @@ footer.site-foot{background:var(--dark);color:#C7D2CB;padding:64px 0 0;border-to
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.15s!important}
-  .ticker-track{animation:none!important;width:auto}
   .rv,.lm>span{opacity:1!important;transform:none!important}
   .steps .prog{height:100%!important}
 }
@@ -364,16 +350,6 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
 <div class="noise" aria-hidden="true"></div>
 <div class="margin-line" aria-hidden="true"></div>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tickerTrack">
-    <span>قيد ٠٤٢١: من ح/ الصندوق <b>٥٬٠٠٠</b> إلى ح/ المبيعات <i>◆</i></span>
-    <span>عاجل: خصم ٢٠٪ على باقة الضرائب حتى الأحد <i>◆</i></span>
-    <span>قيد ٠٤٢٢: من ح/ مصروف الإيجار <b>٩٬٠٠٠</b> إلى ح/ البنك <i>◆</i></span>
-    <span>٢٬٣٤٠ متدرب انضموا هذا الموسم <i>◆</i></span>
-    <span>قيد ٠٤٢٣: من ح/ العملاء <b>١٢٬٤٠٠</b> إلى ح/ المبيعات الآجلة <i>◆</i></span>
-    <span>ورشة لايف: تجهيز ميزانية ٢٠٢٧ — السبت ٨ مساءً <i>◆</i></span>
-  </div>
-</div>
 
 <header class="site-head">
   <div class="wrap head-in">
@@ -388,13 +364,11 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
         <li><a href="#path">المسار الوظيفي</a></li>
         <li><a href="#jobs">الوظائف</a></li>
         <li><a href="interview.html">مقابلة مجانية</a></li>
-        <li><a href="#bundles">الباقات</a></li>
         <li><a href="admin.html" class="admin-link">⚙ لوحة الإدارة</a></li>
         <li class="js-login"><a href="login.html">تسجيل الدخول</a></li>
       </ul>
     </nav>
     <div class="head-actions">
-      <button class="cart-btn" id="cartOpen" aria-label="سلة المشتريات">🧺<span class="cart-count" id="cartCount">٠</span></button>
       <a href="login.html" class="btn sm head-cta js-login">تسجيل الدخول</a>
       <span class="user-chip" id="userChip" style="display:none"><b id="userEmail"></b><button id="logoutBtn" title="تسجيل الخروج">⎋</button></span>
       <button class="burger" id="burger" aria-label="القائمة">☰</button>
@@ -525,46 +499,20 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
   </div>
   <div class="wrap"><p class="jobs-upd" id="jobsUpd"></p></div>
 </section>
-<section class="sec" id="bundles">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-num rv">بند ٠٦ — الاشتراك المجمع</div>
-      <h2 class="lm rv"><span>باقة واحدة… تفتح لك كذا كورس</span></h2>
-      <p class="sub rv">الباقات بتتحدد من الإدارة — اختار الباقة اللي بتجمع الكورسات اللي محتاجها وادفع مرة واحدة.</p>
-    </div>
-    <div class="grid" id="bundleGrid"></div>
-    <div class="empty" id="bundleEmpty"><b>لسه مفيش باقات مجمعة</b>الإدارة تقدر تضيف باقات من لوحة التحكم.</div>
-  </div>
-</section>
 <section class="sec" id="faq" style="padding-top:20px">
   <div class="wrap">
     <div class="sec-head" style="text-align:center;margin-inline:auto">
-      <div class="sec-num rv" style="justify-content:center">بند ٠٧ — تسوية الاستفسارات</div>
+      <div class="sec-num rv" style="justify-content:center">بند ٠٦ — تسوية الاستفسارات</div>
       <h2 class="lm rv"><span>أسئلة بتتكرر في كل دفعة</span></h2>
     </div>
     <div class="faq rv">
       <div class="faq-item"><button class="faq-q">هل الكورسات مسجلة ولا بث مباشر؟<span class="faq-ic">+</span></button><div class="faq-a"><p>الاتنين معًا: المادة الأساسية مسجلة تشاهدها وقتما تشاء، ومع كل وحدة جلسة أسبوعية لايف للأسئلة والتطبيقات، وتسجيلاتها تُضاف لحسابك أيضًا.</p></div></div>
       <div class="faq-item"><button class="faq-q">كيف يتم تقييم مستواي بعد كل كورس؟<span class="faq-ic">+</span></button><div class="faq-a"><p>في نهاية كل كورس مشروع تطبيقي واختبار قصير، وبتجاوزهما بنسبة ٧٠٪ فأعلى ينتقل سجلك تلقائيًا للمرحلة التالية في المسار.</p></div></div>
       <div class="faq-item"><button class="faq-q">ليس لدي خلفية محاسبية، هل أبدأ من هنا؟<span class="faq-ic">+</span></button><div class="faq-a"><p>بالتأكيد. مسار «الأساسيات» مصمم من الصفر المطلق، ويبدأ بفكرة القيد المزدوج نفسها بأمثلة من الحياة اليومية قبل أي مصطلح أكاديمي.</p></div></div>
-      <div class="faq-item"><button class="faq-q">ما طرق الدفع المتاحة؟<span class="faq-ic">+</span></button><div class="faq-a"><p>البطاقات البنكية، المحافظ الإلكترونية (فودافون كاش وغيرها)، والتحويل البنكي — مع إمكانية التقسيط على ٦ أشهر للباقات السنوية.</p></div></div>
-      <div class="faq-item"><button class="faq-q">ماذا لو لم يعجبني الكورس؟<span class="faq-ic">+</span></button><div class="faq-a"><p>لديك ١٤ يومًا لاسترداد كامل المبلغ دون أي أسئلة — فقط أرسل طلبًا من لوحة حسابك ويُرد المبلغ خلال ٣ أيام عمل.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="news">
-  <div class="wrap news-in">
-    <div>
-      <h3>النشرة الضريبية — كل خميس ✉</h3>
-      <p>٥ دقائق قراءة تخلّيك جاهز قبل المواعيد الرسمية للإقرارات.</p>
-    </div>
-    <form id="newsForm">
-      <input type="email" id="newsEmail" placeholder="بريدك الإلكتروني" required>
-      <button class="btn" type="submit">اشترك</button>
-    </form>
-    <div class="news-ok" id="newsOk">✔ تم الاشتراك — أول نشرة هتوصلك الخميس الجاي</div>
-  </div>
-</section>
 </main>
 
 <footer class="site-foot">
@@ -579,22 +527,13 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
         <a href="#" id="socYt" target="_blank" rel="noopener" aria-label="يوتيوب">yt</a>
       </div>
     </div>
-    <div class="foot-col"><h5>المنصة</h5><ul><li><a href="#courses">جميع الكورسات</a></li><li><a href="#path">المسارات الوظيفية</a></li><li><a href="#pricing">الباقات والأسعار</a></li><li><a href="#mentors">المدرّبون</a></li></ul></div>
+    <div class="foot-col"><h5>المنصة</h5><ul><li><a href="#courses">جميع الكورسات</a></li><li><a href="#path">المسارات الوظيفية</a></li><li><a href="#mentors">المدرّبون</a></li></ul></div>
     <div class="foot-col"><h5>الدعم</h5><ul><li><a href="#faq">الأسئلة الشائعة</a></li><li><a href="#">سياسة الاسترداد</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">اتصل بنا</a></li></ul></div>
     <div class="foot-col"><h5>تواصل مباشر</h5><ul class="mono" style="font-size:13px"><li>✉ ag2863602@gmail.com</li><li>☏ 01093660701</li><li>واتساب: متاح يوميًا ٩ص – ١١م</li><li><a href="admin.html" style="color:var(--gold)">⚙ لوحة الإدارة</a></li></ul></div>
   </div>
   <div class="foot-bottom"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%"><span>© ٢٠٢٦ منصة مِيزان — جميع الحقوق محفوظة</span><span>صُنع بحُب… ودقّة محاسبية ✓</span></div></div>
 </footer>
 
-<div class="overlay" id="overlay"></div>
-<aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
-  <div class="cart-head"><h3>🧺 سلة الكورسات</h3><button class="cart-close" id="cartClose" aria-label="إغلاق">✕</button></div>
-  <div class="cart-list" id="cartList"></div>
-  <div class="cart-foot">
-    <div class="cart-total"><span>الإجمالي</span><span class="mono" id="cartTotal">٠ ج.م</span></div>
-    <button class="btn" style="width:100%" id="checkoutBtn">إتمام التسجيل ←</button>
-  </div>
-</aside>
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -627,8 +566,6 @@ if(localStorage.getItem(KEY)===null){localStorage.setItem(KEY,JSON.stringify(DEF
 let COURSES = getStore();
 addEventListener('storage',e=>{ if(e.key===KEY){ COURSES=getStore(); render(); } });
 
-/* ---------- الشريط المتحرك ---------- */
-const tk = $('#tickerTrack'); tk.innerHTML += tk.innerHTML;
 
 /* ---------- فك تشفير العنوان ---------- */
 function scramble(el){
@@ -702,8 +639,7 @@ function cardHTML(c,i){
       <h3>${c.title}</h3>
       <div class="cinfo"><span>⏱ ${fmt(c.hours)} ساعة</span><span>✎ ${fmt(lessonCount(c))} درسًا</span><span>◉ ${fmt(c.students||0)} متدرب</span></div>
       ${rate}
-      <div class="cfoot"><div class="cprice"><b>${+c.price>0?fmt(c.price)+' ج.م':'مجاني ✦'}</b> ${c.old?`<s>${fmt(c.old)} ج.م</s>`:''}</div></div>
-      <button class="btn sm btn-sub" data-id="${c.id}">اشتراك ←</button>
+      <div class="cfoot"><div class="cprice"><b>مجاني ✦</b> ${c.old?`<s>${fmt(c.old)} ج.م</s>`:''}</div></div>
       <div class="cinst">المدرّب: ${c.inst}</div>
     </div></article>`;
 }
@@ -715,37 +651,6 @@ function render(){
 }
 chips($('#catChips'),CATS,'cat');chips($('#lvlChips'),LVLS,'lvl');render();
 $('#searchInput').addEventListener('input',e=>{state.q=e.target.value.trim();render();});
-/* ---------- الباقات المجمعة ---------- */
-const BKEY='meezan_bundles_v1';
-const DEFAULT_BUNDLES=[{id:1,title:'باقة الميزان المجمعة — أساسيات المحاسبة',price:1499,old:2146,courseIds:[1,2,6,10]}];
-function getBundles(){
-  const raw=localStorage.getItem(BKEY);
-  if(raw===null){localStorage.setItem(BKEY,JSON.stringify(DEFAULT_BUNDLES));return [...DEFAULT_BUNDLES];}
-  try{return JSON.parse(raw)||[];}catch(e){return[];}
-}
-function bundleHTML(b,i){
-  const names=(b.courseIds||[]).map(cid=>{const c=COURSES.find(x=>x.id==cid);return c?c.title:null;}).filter(Boolean);
-  return `<article class="ccard" style="--d:${RM?0:i*60}ms">
-    <div class="cbody">
-      <div class="cmeta"><span class="cat">باقة مجمعة</span><span>${fmt(names.length)} كورسات</span></div>
-      <h3>${b.title}</h3>
-      <div class="blist">${names.map(n=>`<span class="bitem">✓ ${n}</span>`).join('')}</div>
-      <div class="cfoot"><div class="cprice"><b>${fmt(b.price)} ج.م</b> ${b.old?`<s>${fmt(b.old)} ج.م</s>`:''}</div></div>
-      <button class="btn sm btn-bundle" data-bid="${b.id}">اشترك في الباقة ←</button>
-    </div></article>`;
-}
-function renderBundles(){
-  const list=getBundles();
-  $('#bundleGrid').innerHTML=list.map(bundleHTML).join('');
-  $('#bundleEmpty').classList.toggle('show',!list.length);
-}
-$('#bundleGrid').addEventListener('click',e=>{
-  const b=e.target.closest('.btn-bundle');if(!b)return;
-  const user=window.MZ_AUTH?MZ_AUTH.currentUser:null;
-  if(!user){sessionStorage.setItem('mz_pending',JSON.stringify({type:'bundle',id:b.dataset.bid}));toast('سجّل الدخول أولًا ✎');setTimeout(()=>{location.href='login.html';},600);return;}
-  location.href='pay.html?type=bundle&id='+b.dataset.bid;
-});
-renderBundles();
 /* ---------- الوظائف المتاحة ---------- */
 const JKEY='meezan_jobs_v1';
 const DEFAULT_JOBS=[
@@ -926,7 +831,6 @@ function jobList(){
 function renderJobs(){
   const list=jobList();
   $('#jobsTrack').innerHTML=list.length ? list.map(jobHTML).join('') : '<article class="jcard" style="width:auto;padding:30px">مفيش وظائف معروضة حاليًا — القايمة بتتحدث يوميًا.</article>';
-  if(list.length) $('#jobsTrack').innerHTML += $('#jobsTrack').innerHTML; /* نسخ للشريط المتحرك */
 }
 renderJobs();
 /* القايمة الحقيقية بتتقرأ من شيت بيتحدث كل يوم — من غير ما حد يرفع ملفات */
@@ -959,6 +863,37 @@ renderJobs();
     })
     .catch(()=>{});
 })();
+/* ---------- الوظائف: تمرير يدوي بالسحب (بدون تشغيل تلقائي) ---------- */
+(function(){
+  const box=document.querySelector('.jobs-marquee');
+  if(!box)return;
+  let down=false,startX=0,startScroll=0,moved=false;
+  box.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    down=true;moved=false;startX=e.clientX;startScroll=box.scrollLeft;
+    box.classList.add('grabbing');
+    try{box.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  box.addEventListener('pointermove',function(e){
+    if(!down)return;
+    const dx=e.clientX-startX;
+    if(Math.abs(dx)>4)moved=true;
+    box.scrollLeft=startScroll-dx;
+    if(e.cancelable)e.preventDefault();
+  });
+  function end(e){
+    if(!down)return;
+    down=false;box.classList.remove('grabbing');
+    try{box.releasePointerCapture(e.pointerId);}catch(err){}
+  }
+  box.addEventListener('pointerup',end);
+  box.addEventListener('pointercancel',end);
+  box.addEventListener('click',function(e){
+    if(!moved)return;
+    e.preventDefault();e.stopPropagation();moved=false;
+  },true);
+})();
+
 /* ---------- ربط أيقونات السوشيال ---------- */
 (function(){
   let s={};try{s=JSON.parse(localStorage.getItem('meezan_social_v1')||'{}');}catch(e){}
@@ -969,38 +904,8 @@ renderJobs();
   });
 })();
 
-/* ---------- السلة ---------- */
-const cart=new Map();
+/* ---------- التوست ---------- */
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3200);}
-function renderCart(){
-  const list=$('#cartList');
-  if(!cart.size){list.innerHTML='<div class="cart-empty"><b>الدفتر فاضي ✎</b>أضف أول كورس وابدأ المشوار.</div>';}
-  else list.innerHTML=[...cart.values()].map(c=>`<div class="cart-item"><img src="${c.img}" alt=""><div><h6>${c.title}</h6><span class="cp">${fmt(c.price)} ج.م</span></div><button data-rm="${c.id}" aria-label="حذف">✕</button></div>`).join('');
-  const total=[...cart.values()].reduce((s,c)=>s+ +c.price,0);
-  $('#cartTotal').textContent=fmt(total)+' ج.م';
-  const cc=$('#cartCount');cc.textContent=fmt(cart.size);
-  cc.classList.remove('bump');void cc.offsetWidth;cc.classList.add('bump');
-}
-document.getElementById('courseGrid').addEventListener('click',e=>{
-  const b=e.target.closest('.btn-sub');if(!b)return;
-  const id=b.dataset.id;
-  const user=window.MZ_AUTH?MZ_AUTH.currentUser:null;
-  if(!user){
-    sessionStorage.setItem('mz_pending',JSON.stringify({type:'pay',id:id}));
-    toast('سجّل الدخول أولًا ✎');
-    setTimeout(()=>{location.href='login.html';},600);
-    return;
-  }
-  location.href='pay.html?id='+id;
-});
-$('#cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart.delete(+b.dataset.rm);renderCart();}});
-function openCart(o){$('#cartDrawer').classList.toggle('open',o);$('#overlay').classList.toggle('show',o);document.body.style.overflow=o?'hidden':'';}
-$('#cartOpen').onclick=()=>openCart(true);
-$('#cartClose').onclick=()=>openCart(false);
-$('#overlay').onclick=()=>openCart(false);
-$('#checkoutBtn').onclick=()=>{if(!cart.size){toast('السلة فاضية — أضف كورسًا أولًا');return;}toast('✔ تم تسجيل طلبك بنجاح! سنتواصل معك خلال ساعات');cart.clear();renderCart();openCart(false);};
-document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>toast(`✔ طلبت الباقة ال${b.dataset.plan} — أكمل بياناتك من البريد`));
-renderCart();
 
 /* ---------- محاكي القيود ---------- */
 const TRX=[
@@ -1043,16 +948,9 @@ document.querySelectorAll('.faq-item').forEach(item=>{
   };
 });
 
-/* ---------- النشرة + القائمة ---------- */
-$('#newsForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const v=$('#newsEmail').value.trim();
-  if(!v.includes('@')){toast('اكتب بريدًا إلكترونيًا صحيحًا ✎');return;}
-  e.target.style.display='none';$('#newsOk').style.display='block';toast('✔ تم الاشتراك في النشرة الضريبية');
-});
+/* ---------- القائمة ---------- */
 $('#burger').onclick=()=>$('#mainNav').classList.toggle('open');
 document.querySelectorAll('.main-nav a').forEach(a=>a.onclick=()=>$('#mainNav').classList.remove('open'));
-addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false);});
 </script>
 
 <!-- Firebase + حالة تسجيل الدخول -->
@@ -1066,7 +964,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')openCart(false);});
     try{
       if(typeof COURSES!=='undefined'&&typeof getStore==='function'){COURSES=getStore();}
       if(typeof render==='function')render();
-      if(typeof renderBundles==='function')renderBundles();
       if(typeof renderJobs==='function')renderJobs();
     }catch(e){}
   });}
