@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وظايف محاسبة متاحة — مِيزَان</title>
+<meta name="description" content="وظايف محاسبة متاحة في مصر والسعودية، بلينكات تقديم متأكد إنها شغالة، والقايمة بتتراجع كل يوم — منصة مِيزَان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F0E4; --card:#FFFDF6; --ink:#16352A; --ink2:#4A6157;
+  --red:#C6402E; --green:#1E7A50; --gold:#C9A227; --dark:#0E2A21;
+  --line:rgba(22,53,42,.16); --shadow:8px 8px 0 rgba(22,53,42,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(22,53,42,.065) 34px 35px);
+  line-height:1.7;overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Changa',sans-serif;line-height:1.25}
+.mono{font-family:'IBM Plex Mono',monospace;font-feature-settings:'tnum'}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--gold);color:var(--dark)}
+.wrap{max-width:1150px;margin-inline:auto;padding-inline:22px}
+html.dark{--paper:#0F1713;--card:#15221B;--ink:#EAE5D7;--ink2:#9FB0A5;--line:rgba(234,229,215,.16);--shadow:8px 8px 0 rgba(0,0,0,.4)}
+html.dark body{background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(234,229,215,.05) 34px 35px)}
+
+.site-head{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+.head-in{display:flex;align-items:center;gap:24px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Changa';font-weight:800;font-size:25px}
+.logo svg{width:32px;height:32px;color:var(--ink)}
+.logo small{display:block;font-family:'IBM Plex Mono';font-size:10px;color:var(--red);margin-top:-6px}
+.main-nav{margin-inline-start:auto}
+.main-nav ul{display:flex;gap:22px;list-style:none}
+.main-nav a{font-weight:500;font-size:15px;position:relative;padding:4px 0}
+.main-nav a::after{content:'';position:absolute;bottom:-2px;right:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.main-nav a:hover::after,.main-nav a.on::after{transform:scaleX(1)}
+.main-nav a.on{color:var(--red);font-weight:700}
+.theme-btn{position:fixed;bottom:20px;left:20px;z-index:110;width:48px;height:48px;border-radius:99px;border:2px solid var(--ink);background:var(--card);font-size:20px;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Changa';font-weight:700;font-size:16px;
+  padding:10px 24px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red);
+  transition:transform .2s,box-shadow .2s;border-radius:4px;text-align:center}
+.btn:hover{transform:translate(-2px,-3px);box-shadow:7px 7px 0 var(--red)}
+.btn.sm{padding:8px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 rgba(22,53,42,.25)}
+.btn.ghost:hover{box-shadow:7px 7px 0 rgba(22,53,42,.25)}
+
+.hero{padding:44px 0 26px;border-bottom:2px dashed var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono';font-size:12.5px;color:var(--red);border:1.5px solid var(--red);border-radius:99px;padding:3px 14px;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.lead{max-width:640px;color:var(--ink2);font-size:16.5px}
+.statline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;font-family:'IBM Plex Mono';font-size:13px;color:var(--ink2)}
+.statline b{color:var(--ink);font-size:15px}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--green);display:inline-block;margin-inline-end:6px;box-shadow:0 0 0 4px rgba(30,122,80,.15)}
+
+.filters{padding:20px 0 4px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font-family:'Changa';font-weight:700;font-size:15px;padding:8px 20px;border:2px solid var(--ink);background:var(--card);border-radius:6px;color:var(--ink);transition:.2s}
+.tab .n{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2);margin-inline-start:6px}
+.tab.on{background:var(--ink);color:var(--paper)}
+.tab.on .n{color:var(--gold)}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:13.5px;padding:5px 14px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;color:var(--ink);transition:.2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip-label{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2);margin-inline-end:2px}
+.search input{width:100%;max-width:420px;padding:10px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink);font-size:15px;font-family:inherit}
+.search input::placeholder{color:var(--ink2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding:24px 0 10px}
+.jc{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:4px 4px 0 rgba(22,53,42,.10);transition:transform .25s,box-shadow .25s}
+.jc:hover{transform:translateY(-4px);box-shadow:8px 8px 0 rgba(22,53,42,.16)}
+.jchead{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.role{font-family:'Changa';font-weight:700;font-size:13.5px;color:var(--red);background:rgba(198,64,46,.09);border:1.5px dashed rgba(198,64,46,.45);padding:2px 10px;border-radius:99px}
+.new{font-family:'IBM Plex Mono';font-size:11px;background:var(--gold);color:var(--dark);padding:2px 9px;border-radius:99px;font-weight:700}
+.jc h3{font-size:18px;margin-top:2px}
+.co{font-weight:700;font-size:15px}
+.loc{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--ink2)}
+.bds{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.bd{font-size:12px;font-family:'IBM Plex Mono';border:1.5px solid var(--line);border-radius:6px;padding:2px 9px;color:var(--ink2)}
+.bd.gold{border-color:rgba(201,162,39,.6);color:var(--gold)}
+.jc .note{font-size:13.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.jcfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px}
+.dt{font-family:'IBM Plex Mono';font-size:11.5px;color:var(--ink2);line-height:1.5}
+.empty{display:none;text-align:center;padding:60px 20px;border:2px dashed var(--line);border-radius:8px;color:var(--ink2);margin:20px 0}
+.empty.show{display:block}
+.empty b{font-family:'Changa';font-size:22px;display:block;color:var(--ink);margin-bottom:6px}
+.howto{margin:26px 0 50px;border:2px solid var(--ink);border-radius:8px;background:var(--card);padding:18px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.howto p{font-size:14px;color:var(--ink2);max-width:640px}
+.howto b{font-family:'Changa';font-size:17px;display:block;margin-bottom:2px}
+.warn{display:none;margin:16px 0 0;border:1.5px dashed var(--red);border-radius:8px;padding:10px 14px;font-size:13.5px;color:var(--red)}
+.warn.show{display:block}
+.site-foot{border-top:2px solid var(--ink);background:var(--dark);color:#EFE7D3;padding:22px 0;margin-top:20px}
+.foot-in{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13.5px}
+.site-foot a{color:var(--gold)}
+@media(max-width:720px){
+  .head-in{flex-wrap:wrap;gap:6px;padding:10px 0}
+  .main-nav{width:100%;margin:0}
+  .main-nav ul{gap:14px;font-size:13.5px;flex-wrap:wrap;justify-content:flex-start}
+  .grid{grid-template-columns:1fr}
+  .hero{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a href="index.html" class="logo" aria-label="ميزان">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 5v28M8 12h24M20 5c-2 0-3-1.5 0-3M8 12l-4 9a4.5 4.5 0 0 0 8 0l-4-9ZM32 12l-4 9a4.5 4.5 0 0 0 8 0l-4-9ZM12 33h16"/></svg>
+      <span>مِيزَان<small>أكاديمية المحاسبة</small></span>
+    </a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html#courses">الكورسات</a></li>
+        <li><a href="index.html#path">المسار الوظيفي</a></li>
+        <li><a href="jobs.html" class="on">الوظايف</a></li>
+        <li><a href="interview.html">مقابلة مجانية</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">بند الوظايف — بيتحدث كل يوم</span>
+      <h1>وظايف محاسبة <em>متاحة دلوقتي</em></h1>
+      <p class="lead">وظايف حقيقية من شركات ومكاتب في مصر والسعودية. كل لينك هنا اتفتح واتأكد إنه شغال، والقايمة بتتراجع يوميًا: الوظيفة اللي بتتقفل بتتشال.</p>
+      <div class="statline">
+        <span><span class="dot"></span><b id="statTotal">…</b> وظيفة في القسم ده</span>
+        <span>آخر تحديث: <b id="lastUpd">…</b></span>
+        <span id="srcNote">المصادر: صفحات التوظيف الرسمية للشركات + ووظف + بيت.كوم</span>
+      </div>
+      <div class="warn" id="warn">القايمة دي معروضة من آخر نسخة محفوظة عندنا — التحديث المباشر مش متاح دلوقتي.</div>
+    </div>
+  </section>
+
+  <section class="wrap filters">
+    <div class="tabs" id="countryTabs"></div>
+    <div class="chiprow" id="cityChips"></div>
+    <div class="chiprow" id="wpChips"></div>
+    <div class="search"><input id="q" type="search" placeholder="دوّر باسم الوظيفة أو الشركة…" aria-label="بحث في الوظايف"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><b>مفيش وظايف مطابقة للفلتر ده</b>جرّب تشيل الفلتر أو تدوّر باسم تاني.</div>
+
+    <div class="howto">
+      <div>
+        <b>القايمة بتتحدث لوحدها</b>
+        <p>كل وظيفة بنفتح لينكها ونتأكد إنها لسه مفتوحة قبل ما تنزل هنا، وبنشيل اللي بيتقفل. آخر مراجعة مكتوبة فوق.</p>
+      </div>
+      <a class="btn ghost sm" href="interview.html">🎤 جرّب مقابلة عمل مجانية</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>© ٢٠٢٦ منصة مِيزَان</span>
+    <span><a href="index.html">الرئيسية</a> · <a href="index.html#courses">الكورسات</a> · <a href="interview.html">مقابلة مجانية</a></span>
+  </div>
+</footer>
+
+<button class="theme-btn" id="themeBtn" aria-label="الوضع الليلي">☾</button>
+
+<script>
+'use strict';
+var SHEET_ID='1Qg593LNUrQAjkIALeiYhJRESOhoDDtI65jp3DL0xOwU';
+var COLS=['id','title','title_ar','company','city','country','workplace','salary','exp','posted','deadline','source','apply_url','verified','status','note'];
+var EMBEDDED=[
+ {
+  "id": "bupa-financial-accountant",
+  "title": "Financial Accountant",
+  "title_ar": "محاسب مالي",
+  "company": "Bupa Global",
+  "city": "القاهرة الجديدة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-19",
+  "deadline": "2027-01-01",
+  "source": "Bupa Careers",
+  "apply_url": "https://bupa.wd3.myworkdayjobs.com/en-US/EXT_CAREER/job/Financial-Accountant_R1503523",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "تأمين صحي دولي — تقارير مالية وضرائب وإقفال شهري، والفوترة الإلكترونية جزء من الشغل."
+ },
+ {
+  "id": "genpact-i2c",
+  "title": "Sr. Associate - F&A - I2C",
+  "title_ar": "محاسب حسابات عملاء (I2C)",
+  "company": "Genpact",
+  "city": "القاهرة الجديدة",
+  "country": "EG",
+  "workplace": "hybrid",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-18",
+  "deadline": "",
+  "source": "Genpact Careers",
+  "apply_url": "https://genpact.wd108.myworkdayjobs.com/en-US/External_Careers/job/Sr-Associate---F-A---I2C-5B_JR10041971",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "حسابات العملاء والتحصيل (Invoice-to-Cash) — مدخل قوي لشركة خدمات مالية عالمية."
+ },
+ {
+  "id": "mondelez-internal-controls",
+  "title": "Senior Analyst, Internal Controls",
+  "title_ar": "محلل رقابة داخلية",
+  "company": "Mondelēz International",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-14",
+  "deadline": "",
+  "source": "Mondelēz Careers",
+  "apply_url": "https://mdlz.wd3.myworkdayjobs.com/en-US/External/job/Senior-Analyst--Internal-Controls---Egypt_R-183950-1",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "رقابة داخلية في شركة أغذية عالمية — مناسب لخلفية مراجعة/محاسبة."
+ },
+ {
+  "id": "mars-finance-ops",
+  "title": "Senior Finance Operation Specialist",
+  "title_ar": "أخصائي عمليات مالية أول",
+  "company": "Mars",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "hybrid",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-06",
+  "deadline": "",
+  "source": "Mars Careers",
+  "apply_url": "https://mars.wd3.myworkdayjobs.com/en-US/External/job/Senior-Finance-Operation-Specialist_R174081-1",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "عمليات مالية (RTR/إقفال) في مركز خدمات مشترك."
+ },
+ {
+  "id": "signify-cost-controller",
+  "title": "Cost Controller Lead (Manufacturing)",
+  "title_ar": "مراقب تكاليف (تصنيع)",
+  "company": "Signify",
+  "city": "العاشر من رمضان",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-17",
+  "deadline": "",
+  "source": "Signify Careers",
+  "apply_url": "https://lighting.wd3.myworkdayjobs.com/en-US/jobs-and-careers/job/Cost-Controller-Lead--Manufacturing-_367466",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "محاسبة تكاليف في مصنع — مناسب للي بيحب التصنيع والانحرافات."
+ },
+ {
+  "id": "trufla-accounting-assistant",
+  "title": "Accounting Assistant",
+  "title_ar": "مساعد محاسبة",
+  "company": "Trufla",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "remote",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-08",
+  "deadline": "2027-03-27",
+  "source": "Bayt",
+  "apply_url": "https://www.bayt.com/en/egypt/jobs/accounting-assistant-75515412/",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "عن بُعد — شركة تأمين كندية، مناسب كأول خطوة."
+ },
+ {
+  "id": "scatec-project-cost-controller",
+  "title": "Project Cost Controller",
+  "title_ar": "مراقب تكاليف مشاريع",
+  "company": "Scatec",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-15",
+  "deadline": "2027-04-01",
+  "source": "Bayt",
+  "apply_url": "https://www.bayt.com/en/egypt/jobs/project-cost-controller-75536798/",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "عقد ١٢ شهر — طاقة متجددة، متابعة تكاليف مشاريع."
+ },
+ {
+  "id": "futuregroup-fpa",
+  "title": "Senior FP&A Specialist",
+  "title_ar": "أخصائي تخطيط وتحليل مالي",
+  "company": "Future Group (Jadeer)",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-19",
+  "deadline": "2027-03-29",
+  "source": "Bayt",
+  "apply_url": "https://www.bayt.com/en/egypt/jobs/senior-fp-a-specialist-75525080/",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "تخطيط وتحليل مالي لعميل في الأغذية والمشروبات — Excel ونماذج مالية."
+ },
+ {
+  "id": "alrabat-accountant",
+  "title": "Accountant",
+  "title_ar": "محاسب عام",
+  "company": "Al Rabat",
+  "city": "القاهرة الجديدة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/rveo7mhwt9uu-accountant-al-rabat-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "قيود يومية وحسابات مدينة ودائنة وتقارير."
+ },
+ {
+  "id": "lenyes-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام",
+  "company": "Lenyes",
+  "city": "مدينة نصر",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٣–٥ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/s7osyzhlld8g-general-accountant-lenyes-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "قيود ودفتر أستاذ عام."
+ },
+ {
+  "id": "wconsultancy-bookkeeping",
+  "title": "Accountant – Bookkeeping",
+  "title_ar": "محاسب مسك دفاتر",
+  "company": "W.Consultancy",
+  "city": "المعادي",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "سنتان+",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/h7ogkttc7gln-accountant-bookkeeping-w-consultancy-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "مسك دفاتر وحسابات دائنة ومدينة ومخزون وتكويد أصول."
+ },
+ {
+  "id": "technobit-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام (بيئة تصنيع)",
+  "company": "TechnoBit Group",
+  "city": "شبرا",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٣–٤ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/4skxtx11id9s-general-accountant-technobit-group-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "استيراد وتصدير وعملات أجنبية وERP — ميزة لو اشتغلت على نظام محاسبي."
+ },
+ {
+  "id": "elmostakbal-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام (مبتدئ)",
+  "company": "El Mostakbal Co.",
+  "city": "مدينة نصر",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٠–٢ سنة",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/8yagbag17sdw-general-accountant-el-mostakbal-co-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "مستوى مبتدئ — مناسب للخريج الجديد."
+ },
+ {
+  "id": "doctorm-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام",
+  "company": "Doctor M Pharmacies",
+  "city": "مدينة نصر",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٣–٥ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/ctwtqmhoizsm-general-accountant-doctor-m-pharmacies-sydlyat-dktor-am-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "سلسلة صيدليات — محاسبة تجارية سريعة الحركة."
+ },
+ {
+  "id": "kayan-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام",
+  "company": "Kayan للاستيراد والتصدير",
+  "city": "مصر الجديدة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٥+ سنوات",
+  "posted": "2026-11-24",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/pdeaztt3qa3h-general-accountant-kayan-for-import-and-export-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "قيود وترحيل ومستندات — خبرة ٥ سنوات أو أكتر."
+ },
+ {
+  "id": "basharsoft-senior-accountant",
+  "title": "Senior Accountant",
+  "title_ar": "محاسب أول",
+  "company": "BasharSoft",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "hybrid",
+  "salary": "",
+  "exp": "٤–٦ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/cxjf7og8m8h4-senior-accountant-basharsoft-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "الشركة اللي ورا Wuzzuf وForasna — إقفال شهري والفاتورة الإلكترونية."
+ },
+ {
+  "id": "ghalioungui-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام (خريج جديد)",
+  "company": "Ghalioungui",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٠–٢ سنة",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/rpgnimnbtlke-general-accountant-ghalioungui-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "الخريجين الجدد مرحّب بيهم — SAP ميزة، وإنجليزي مطلوب."
+ },
+ {
+  "id": "futuregroup-r2r",
+  "title": "Record to Report (R2R) Specialist",
+  "title_ar": "أخصائي إقفال وتقارير (R2R)",
+  "company": "Future Group",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٢–٤ سنوات",
+  "posted": "2026-11-26",
+  "deadline": "",
+  "source": "SmartRecruiters",
+  "apply_url": "https://jobs.smartrecruiters.com/futuregroup1/744000163894364",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "إقفال وتقارير في بيئة فروع متعددة — ERP مطلوب."
+ },
+ {
+  "id": "webbeds-saudi-vat",
+  "title": "Saudi VAT Invoice Collection & QC Specialist",
+  "title_ar": "أخصائي فواتير ضريبة القيمة المضافة (السوق السعودي)",
+  "company": "WebBeds",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "hybrid",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-14",
+  "deadline": "",
+  "source": "WebBeds Careers",
+  "apply_url": "https://webtravelgroup.wd103.myworkdayjobs.com/en-US/WebBeds_Jobs/job/Saudi-VAT-Invoice-Collection-and-Quality-Control-Specialist_JR00000410",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "شغل على السوق السعودي من القاهرة — مفيد لو بتمشي في مسار السعودية."
+ },
+ {
+  "id": "gm-treasury-analyst",
+  "title": "Treasury Analyst",
+  "title_ar": "محلل خزينة",
+  "company": "General Motors",
+  "city": "الجيزة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-10",
+  "deadline": "",
+  "source": "GM Careers",
+  "apply_url": "https://generalmotors.wd5.myworkdayjobs.com/en-US/Careers_GM/job/Treasury-Analyst_JR-202625294",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "خزينة في شركة سيارات عالمية — مناسب لمسار محاسب الخزينة."
+ },
+ {
+  "id": "burjline-remote-accountant",
+  "title": "Accountant (remote)",
+  "title_ar": "محاسب (عن بُعد)",
+  "company": "Burjline Builders / Nexus Analytica",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "remote",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-21",
+  "deadline": "2027-02-01",
+  "source": "Bayt",
+  "apply_url": "https://www.bayt.com/en/egypt/jobs/accountant-remote-75259508/",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "عن بُعد — إدارة الحسابات اليومية لشركة استشارات طاقة."
+ },
+ {
+  "id": "almarai-senior-accounting-officer",
+  "title": "Senior Accounting Officer",
+  "title_ar": "مسؤول حسابات أول",
+  "company": "Almarai",
+  "city": "الرياض",
+  "country": "SA",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "بدون خبرة مطلوبة",
+  "posted": "2026-12-19",
+  "deadline": "2027-04-15",
+  "source": "Bayt",
+  "apply_url": "https://www.bayt.com/en/saudi-arabia/jobs/senior-accounting-officer-75679572/",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "تصنيع وتكاليف وتحليل انحرافات — إعلان داخلي في أكبر شركة ألبان في المنطقة."
+ },
+ {
+  "id": "ess-junior-accountant",
+  "title": "Junior Accountant",
+  "title_ar": "محاسب مبتدئ",
+  "company": "ELECTRON SAUDI SERVICES (ESS)",
+  "city": "الرياض",
+  "country": "SA",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٢–٦ سنوات",
+  "posted": "2026-11-25",
+  "deadline": "2027-01-23",
+  "source": "Bayt",
+  "apply_url": "https://www.bayt.com/en/saudi-arabia/jobs/junior-accountant-5513298/",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "مساعد محاسبة — أرشيف ومستندات وتقارير."
+ },
+ {
+  "id": "nexis-financial-accountant",
+  "title": "Financial Accountant",
+  "title_ar": "محاسب مالي",
+  "company": "Nexis",
+  "city": "القصيم",
+  "country": "SA",
+  "workplace": "on-site",
+  "salary": "٥٬٦٢٥–٧٬٥٠٠ ريال",
+  "exp": "سنتان",
+  "posted": "2026-12-04",
+  "deadline": "2027-01-01",
+  "source": "Bayt",
+  "apply_url": "https://www.bayt.com/en/saudi-arabia/jobs/%D9%85%D8%AD%D8%A7%D8%B3%D8%A8-%D9%85%D8%A7%D9%84%D9%8A-5514552/",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "٣ وظائف متاحة — تصنيع إلكترونيات، الراتب معلن."
+ }
+];
+var WP={'on-site':'من المكتب','hybrid':'هايبرد','remote':'عن بُعد'};
+var JOBS=[], LIVE=false;
+
+function fmt(n){return Number(n||0).toLocaleString('ar-EG');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+function cellVal(c){
+  if(!c) return '';
+  if(typeof c.v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(c.v)) return c.v;
+  if(c.f!=null) return String(c.f);
+  if(c.v==null) return '';
+  return String(c.v);
+}
+function parseGviz(txt){
+  var a=txt.indexOf('{'), b=txt.lastIndexOf('}');
+  if(a<0||b<0) throw new Error('bad payload');
+  var obj=JSON.parse(txt.slice(a,b+1));
+  var rows=(obj.table&&obj.table.rows)||[];
+  var out=[];
+  rows.forEach(function(r){
+    var cells=(r.c||[]).map(cellVal);
+    var o={}; COLS.forEach(function(k,i){ o[k]=cells[i]===undefined?'':cells[i]; });
+    out.push(o);
+  });
+  return out.filter(function(o){ return /^https?:\/\//.test(o.apply_url||'') && String(o.status||'').toLowerCase()!=='closed'; });
+}
+function norm(list){
+  return list.map(function(j){
+    var o={};
+    COLS.forEach(function(k){ o[k]=j[k]===undefined||j[k]===null?'':String(j[k]).trim(); });
+    if(!o.country) o.country='EG';
+    if(!o.status) o.status='active';
+    return o;
+  }).filter(function(j){
+    if(!/^https?:\/\//.test(j.apply_url)) return false;
+    if(j.status.toLowerCase()==='closed') return false;
+    if(/^\d{4}-\d{2}-\d{2}$/.test(j.deadline)){
+      var t=new Date(j.deadline+'T23:59:59').getTime();
+      if(t<Date.now()) return false;
+    }
+    return true;
+  });
+}
+function arDate(iso){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||'')) return '';
+  var d=new Date(iso+'T00:00:00');
+  try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long'}).format(d);}catch(e){return iso;}
+}
+function daysAgo(iso){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||'')) return 999;
+  return Math.floor((Date.now()-new Date(iso+'T00:00:00').getTime())/86400000);
+}
+
+var state={country:'EG',city:'الكل',wp:'الكل',q:''};
+var grid=document.getElementById('grid'), empty=document.getElementById('empty');
+
+function countries(){return [{k:'EG',t:'مصر'},{k:'SA',t:'السعودية'}];}
+function renderTabs(){
+  var box=document.getElementById('countryTabs');
+  box.innerHTML=countries().map(function(c){
+    var n=JOBS.filter(function(j){return j.country===c.k;}).length;
+    return '<button class="tab'+(state.country===c.k?' on':'')+'" data-c="'+c.k+'">'+c.t+'<span class="n">'+fmt(n)+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('.tab'),function(b){
+    b.onclick=function(){ state.country=b.dataset.c; state.city='الكل'; renderTabs(); renderCities(); render(); };
+  });
+}
+function renderCities(){
+  var box=document.getElementById('cityChips');
+  var seen={}, arr=[];
+  JOBS.filter(function(j){return j.country===state.country;}).forEach(function(j){
+    if(!j.city) return;
+    if(!seen[j.city]){seen[j.city]=1;arr.push(j.city);}
+  });
+  if(arr.length<2){box.innerHTML='';return;}
+  var html='<span class="chip-label">المدينة:</span><button class="chip'+(state.city==='الكل'?' on':'')+'" data-c="الكل">الكل</button>';
+  html+=arr.map(function(c){return '<button class="chip'+(state.city===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
+  box.innerHTML=html;
+  Array.prototype.forEach.call(box.querySelectorAll('.chip'),function(b){
+    b.onclick=function(){ state.city=b.dataset.c; renderCities(); render(); };
+  });
+}
+function renderWp(){
+  var box=document.getElementById('wpChips');
+  var keys=['الكل','on-site','hybrid','remote'];
+  box.innerHTML='<span class="chip-label">نوع العمل:</span>'+keys.map(function(k){
+    var label=k==='الكل'?'الكل':WP[k];
+    return '<button class="chip'+(state.wp===k?' on':'')+'" data-k="'+k+'">'+label+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('.chip'),function(b){
+    b.onclick=function(){ state.wp=b.dataset.k; renderWp(); render(); };
+  });
+}
+function cardHTML(j){
+  var bds=[];
+  if(WP[j.workplace]) bds.push('<span class="bd">'+WP[j.workplace]+'</span>');
+  if(j.exp) bds.push('<span class="bd">💼 '+esc(j.exp)+'</span>');
+  if(j.salary) bds.push('<span class="bd gold">💰 '+esc(j.salary)+'</span>');
+  var where=esc(j.city||'')+(j.country==='SA'?' — السعودية':'');
+  var posted=arDate(j.posted);
+  var dl=arDate(j.deadline);
+  return '<article class="jc">'+
+    '<div class="jchead"><span class="role">'+esc(j.title_ar||j.title)+'</span>'+
+      (daysAgo(j.posted)<=2?'<span class="new">جديد</span>':'')+'</div>'+
+    '<h3>'+esc(j.title)+'</h3>'+
+    '<div class="co">'+esc(j.company)+'</div>'+
+    '<div class="loc">📍 '+where+'</div>'+
+    (bds.length?'<div class="bds">'+bds.join('')+'</div>':'')+
+    (j.note?'<p class="note">'+esc(j.note)+'</p>':'')+
+    '<div class="jcfoot">'+
+      '<span class="dt">'+(posted?'نُشر '+posted:'')+(dl?'<br>التقديم لحد '+dl:'')+'</span>'+
+      '<a class="btn sm" href="'+esc(j.apply_url)+'" target="_blank" rel="noopener">قدّم ←</a>'+
+    '</div>'+
+  '</article>';
+}
+function visible(){
+  var q=state.q.trim().toLowerCase();
+  return JOBS.filter(function(j){
+    if(state.country && j.country!==state.country) return false;
+    if(state.city!=='الكل' && j.city!==state.city) return false;
+    if(state.wp!=='الكل' && (j.workplace||'')!==state.wp) return false;
+    if(q){
+      var hay=((j.title||'')+' '+(j.title_ar||'')+' '+(j.company||'')+' '+(j.city||'')).toLowerCase();
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  }).sort(function(a,b){ return (b.posted||'').localeCompare(a.posted||''); });
+}
+function render(){
+  var list=visible();
+  grid.innerHTML=list.map(cardHTML).join('');
+  empty.classList.toggle('show',!list.length);
+  document.getElementById('statTotal').textContent=fmt(list.length);
+}
+function stamp(){
+  var v=JOBS.map(function(j){return j.verified;}).filter(function(x){return /^\d{4}-\d{2}-\d{2}$/.test(x);}).sort().pop();
+  var el=document.getElementById('lastUpd');
+  el.textContent=v?arDate(v)+' — '+(daysAgo(v)<=0?'النهاردة':(daysAgo(v)===1?'امبارح':'من '+fmt(daysAgo(v))+' يوم')):'—';
+}
+function boot(list,live){
+  JOBS=norm(list||[]);
+  LIVE=!!live;
+  document.getElementById('warn').classList.toggle('show',!LIVE);
+  renderTabs(); renderCities(); renderWp(); stamp(); render();
+}
+function loadSheet(){
+  if(!SHEET_ID || SHEET_ID.indexOf('__')===0){ boot(EMBEDDED,false); return; }
+  var url='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&sheet=Jobs&_='+Date.now();
+  fetch(url,{cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('http '+r.status);
+    return r.text();
+  }).then(function(txt){
+    var rows=parseGviz(txt);
+    if(!rows.length) throw new Error('empty');
+    boot(rows,true);
+  }).catch(function(){
+    boot(EMBEDDED,false);
+  });
+}
+document.getElementById('q').addEventListener('input',function(e){ state.q=e.target.value; render(); });
+(function(){
+  var b=document.getElementById('themeBtn');
+  if(localStorage.getItem('mz_theme')==='dark') document.documentElement.classList.add('dark');
+  function paint(){ b.textContent=document.documentElement.classList.contains('dark')?'☀︎':'☾'; }
+  paint();
+  b.onclick=function(){
+    var d=document.documentElement.classList.toggle('dark');
+    localStorage.setItem('mz_theme',d?'dark':'light');
+    paint();
+  };
+})();
+boot(EMBEDDED,false);
+loadSheet();
+</script>
+</body>
+</html>

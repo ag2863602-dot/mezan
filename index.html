@@ -176,6 +176,15 @@ section{scroll-margin-top:90px}
 .jobs-marquee{overflow:hidden}
 .jobs-track{display:flex;gap:26px;width:max-content;animation:tickA 55s linear infinite;padding:10px 26px 26px}
 .jobs-marquee:hover .jobs-track{animation-play-state:paused}
+.jobs-all{margin-top:12px}
+.jobs-upd{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2);padding:0 26px 18px}
+.jcard .jco{font-size:13px;color:var(--ink2);margin-bottom:8px}
+.jcard .jen{font-size:12px;color:var(--ink2);font-family:'IBM Plex Mono'}
+.promo-free{background:var(--dark);color:#EFE7D3;border-block:2px solid var(--ink);padding:15px 0}
+.promo-in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.promo-in b{font-family:'Changa';font-size:19px;color:var(--gold);display:block}
+.promo-in span{font-size:14.5px;opacity:.92}
+.promo-free .btn{background:var(--gold);color:var(--dark);border-color:var(--gold);box-shadow:4px 4px 0 var(--red)}
 .jcard{width:300px;flex:0 0 auto;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .jcard:hover{transform:translateY(-7px);box-shadow:10px 10px 0 rgba(22,53,42,.15)}
 .jcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:1.5px solid var(--ink);filter:sepia(.12)}
@@ -378,6 +387,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
         <li><a href="#try">جرّب قيد</a></li>
         <li><a href="#path">المسار الوظيفي</a></li>
         <li><a href="#jobs">الوظائف</a></li>
+        <li><a href="interview.html">مقابلة مجانية</a></li>
         <li><a href="#bundles">الباقات</a></li>
         <li><a href="admin.html" class="admin-link">⚙ لوحة الإدارة</a></li>
         <li class="js-login"><a href="login.html">تسجيل الدخول</a></li>
@@ -424,6 +434,16 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
   </div>
 </section>
 
+
+<section class="promo-free">
+  <div class="wrap promo-in">
+    <div>
+      <b>🎤 مقابلة عمل تجريبية مجانية</b>
+      <span>جرّب مقابلة محاسب بالذكاء الاصطناعي واعرف نقاط ضعفك قبل ما تقابل شركة حقيقية.</span>
+    </div>
+    <a href="interview.html" class="btn sm">ابدأ المقابلة ←</a>
+  </div>
+</section>
 
 <section class="sec" id="courses">
   <div class="wrap">
@@ -496,12 +516,14 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
     <div class="sec-head">
       <div class="sec-num rv">بند ٠٥ — وظائف متاحة</div>
       <h2 class="lm rv"><span>وظايف بتستنى محاسبين شاطرين</span></h2>
-      <p class="sub rv">فرص شغل حقيقية من شركاؤنا — دوس «تواصل وقدّم» وهتوصلك التفاصيل فورًا.</p>
+      <p class="sub rv">وظايف محاسبة متاحة دلوقتي من شركات ومكاتب — كل وظيفة بلينك تقديم شغال، والقايمة بتتراجع كل يوم.</p>
+      <a href="jobs.html" class="btn sm jobs-all">كل الوظايف ←</a>
     </div>
   </div>
   <div class="jobs-marquee">
     <div class="jobs-track" id="jobsTrack"></div>
   </div>
+  <div class="wrap"><p class="jobs-upd" id="jobsUpd"></p></div>
 </section>
 <section class="sec" id="bundles">
   <div class="wrap">
@@ -579,6 +601,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
 'use strict';
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = n => n.toLocaleString('ar-EG');
+const lessonCount = c => { const L = c && c.lessons; if (Array.isArray(L)) return L.length; const n = +L; return isFinite(n) ? n : 0; };
 const $ = s => document.querySelector(s);
 
 /* ---------- مخزن الكورسات (مشترك مع صفحة الأدمن) ---------- */
@@ -677,7 +700,7 @@ function cardHTML(c,i){
     <div class="cbody">
       <div class="cmeta"><span class="cat">${c.cat}</span><span>المستوى: ${c.lvl}</span></div>
       <h3>${c.title}</h3>
-      <div class="cinfo"><span>⏱ ${fmt(c.hours)} ساعة</span><span>✎ ${fmt(c.lessons)} درسًا</span><span>◉ ${fmt(c.students||0)} متدرب</span></div>
+      <div class="cinfo"><span>⏱ ${fmt(c.hours)} ساعة</span><span>✎ ${fmt(lessonCount(c))} درسًا</span><span>◉ ${fmt(c.students||0)} متدرب</span></div>
       ${rate}
       <div class="cfoot"><div class="cprice"><b>${+c.price>0?fmt(c.price)+' ج.م':'مجاني ✦'}</b> ${c.old?`<s>${fmt(c.old)} ج.م</s>`:''}</div></div>
       <button class="btn sm btn-sub" data-id="${c.id}">اشتراك ←</button>
@@ -726,10 +749,150 @@ renderBundles();
 /* ---------- الوظائف المتاحة ---------- */
 const JKEY='meezan_jobs_v1';
 const DEFAULT_JOBS=[
- {id:1,title:'محاسب مالي — شركة مقاولات',loc:'القاهرة',type:'دوام كامل',salary:'٨٬٠٠٠ – ١٢٬٠٠٠ ج.م',img:'https://picsum.photos/seed/job-accountant-construction/600/380',contact:'https://wa.me/201000000000'},
- {id:2,title:'محاسب ضرائب — مكتب استشارات',loc:'الجيزة',type:'دوام كامل',salary:'١٠٠٠٠ – ١٥٬٠٠٠ ج.م',img:'https://picsum.photos/seed/job-tax-accountant/600/380',contact:'https://wa.me/201000000001'},
- {id:3,title:'محاسب تكاليف — مصنع أغذية',loc:'العاشر من رمضان',type:'دوام كامل',salary:'حسب الخبرة',img:'https://picsum.photos/seed/job-cost-accountant/600/380',contact:'https://wa.me/201000000002'},
- {id:4,title:'محاسب نظام Oracle — شركة تجارية',loc:'مدينة نصر',type:'هايبرد',salary:'١٢٬٠٠٠ – ١٨٬٠٠٠ ج.م',img:'https://picsum.photos/seed/job-oracle-accountant/600/380',contact:'https://wa.me/201000000003'}
+ {
+  "id": "alrabat-accountant",
+  "title": "Accountant",
+  "title_ar": "محاسب عام",
+  "company": "Al Rabat",
+  "city": "القاهرة الجديدة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/rveo7mhwt9uu-accountant-al-rabat-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "قيود يومية وحسابات مدينة ودائنة وتقارير."
+ },
+ {
+  "id": "lenyes-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام",
+  "company": "Lenyes",
+  "city": "مدينة نصر",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٣–٥ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/s7osyzhlld8g-general-accountant-lenyes-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "قيود ودفتر أستاذ عام."
+ },
+ {
+  "id": "wconsultancy-bookkeeping",
+  "title": "Accountant – Bookkeeping",
+  "title_ar": "محاسب مسك دفاتر",
+  "company": "W.Consultancy",
+  "city": "المعادي",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "سنتان+",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/h7ogkttc7gln-accountant-bookkeeping-w-consultancy-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "مسك دفاتر وحسابات دائنة ومدينة ومخزون وتكويد أصول."
+ },
+ {
+  "id": "technobit-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام (بيئة تصنيع)",
+  "company": "TechnoBit Group",
+  "city": "شبرا",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٣–٤ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/4skxtx11id9s-general-accountant-technobit-group-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "استيراد وتصدير وعملات أجنبية وERP — ميزة لو اشتغلت على نظام محاسبي."
+ },
+ {
+  "id": "elmostakbal-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام (مبتدئ)",
+  "company": "El Mostakbal Co.",
+  "city": "مدينة نصر",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٠–٢ سنة",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/8yagbag17sdw-general-accountant-el-mostakbal-co-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "مستوى مبتدئ — مناسب للخريج الجديد."
+ },
+ {
+  "id": "doctorm-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام",
+  "company": "Doctor M Pharmacies",
+  "city": "مدينة نصر",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٣–٥ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/ctwtqmhoizsm-general-accountant-doctor-m-pharmacies-sydlyat-dktor-am-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "سلسلة صيدليات — محاسبة تجارية سريعة الحركة."
+ },
+ {
+  "id": "basharsoft-senior-accountant",
+  "title": "Senior Accountant",
+  "title_ar": "محاسب أول",
+  "company": "BasharSoft",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "hybrid",
+  "salary": "",
+  "exp": "٤–٦ سنوات",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/cxjf7og8m8h4-senior-accountant-basharsoft-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "الشركة اللي ورا Wuzzuf وForasna — إقفال شهري والفاتورة الإلكترونية."
+ },
+ {
+  "id": "ghalioungui-general-accountant",
+  "title": "General Accountant",
+  "title_ar": "محاسب عام (خريج جديد)",
+  "company": "Ghalioungui",
+  "city": "القاهرة",
+  "country": "EG",
+  "workplace": "on-site",
+  "salary": "",
+  "exp": "٠–٢ سنة",
+  "posted": "2026-12-21",
+  "deadline": "",
+  "source": "Wuzzuf",
+  "apply_url": "https://wuzzuf.net/jobs/p/rpgnimnbtlke-general-accountant-ghalioungui-cairo-egypt",
+  "verified": "2026-12-21",
+  "status": "active",
+  "note": "الخريجين الجدد مرحّب بيهم — SAP ميزة، وإنجليزي مطلوب."
+ }
 ];
 function getJobs(){
   const raw=localStorage.getItem(JKEY);
@@ -737,27 +900,65 @@ function getJobs(){
   try{return JSON.parse(raw)||[];}catch(e){return[];}
 }
 function jobHTML(j){
-  let digits=String(j.wa||'').replace(/\D/g,'');
-  if(digits.startsWith('0'))digits='2'+digits;
-  const wa=digits?`https://wa.me/${digits}`:'';
+  const wp={'on-site':'من المكتب','hybrid':'هايبرد','remote':'عن بُعد'}[j.workplace]||(j.type||'وظيفة');
+  const title=j.title_ar||j.title||'وظيفة';
+  let digits=String(j.wa||'').replace(/\D/g,''); if(digits.indexOf('0')===0)digits='2'+digits;
+  const link=j.apply_url||j.contact||(digits?'https://wa.me/'+digits:'#');
+  const org=j.company||j.inst||'';
   return `<article class="jcard">
-    <img src="${j.img}" alt="${j.title}">
     <div class="jbody">
-      <div class="jmeta"><span class="jt">${j.type||''}</span><span>📍 ${j.loc||''}</span></div>
-      <h3>${j.title}</h3>
-      <div class="jsalary">💰 ${j.salary||'حسب الخبرة'}</div>
-      <div class="jbtns">
-        ${wa?`<a class="jwa" href="${wa}" target="_blank" rel="noopener">🟢 واتساب</a>`:''}
-        ${j.contact?`<a class="jcontact" href="${j.contact}" target="_blank" rel="noopener">تواصل وقدّم ←</a>`:''}
-      </div>
+      <div class="jmeta"><span class="jt">${wp}</span><span>📍 ${j.city||j.loc||''}</span></div>
+      <h3>${title}</h3>
+      <div class="jco">${org}${j.title&&j.title!==title?` · <span class="jen">${j.title}</span>`:''}</div>
+      <div class="jsalary">${j.salary?'💰 '+j.salary:(j.exp?'💼 خبرة '+j.exp:'فرصة متاحة دلوقتي')}</div>
+      <div class="jbtns"><a class="jcontact" href="${link}" target="_blank" rel="noopener">قدّم ←</a></div>
     </div></article>`;
 }
+let SHEET_JOBS=null;
+function jobList(){
+  const sheet=SHEET_JOBS||[];
+  const loc=getJobs().filter(j=>j&&(/^https?:\/\//.test(j.apply_url||'')||j.contact||j.wa));
+  const seen={},out=[];
+  sheet.concat(loc).forEach(j=>{const k=j.apply_url||j.contact||('wa:'+j.wa);if(k&&!seen[k]){seen[k]=1;out.push(j);}});
+  if(out.length)return out.sort((a,b)=>(b.posted||'').localeCompare(a.posted||'')).slice(0,8);
+  return DEFAULT_JOBS;
+}
 function renderJobs(){
-  const list=getJobs();
-  $('#jobsTrack').innerHTML=list.length ? list.map(jobHTML).join('') : '<article class="jcard" style="width:auto;padding:30px">مفيش وظائف معروضة حاليًا — الإدارة تضيفها من لوحة التحكم.</article>';
+  const list=jobList();
+  $('#jobsTrack').innerHTML=list.length ? list.map(jobHTML).join('') : '<article class="jcard" style="width:auto;padding:30px">مفيش وظائف معروضة حاليًا — القايمة بتتحدث يوميًا.</article>';
   if(list.length) $('#jobsTrack').innerHTML += $('#jobsTrack').innerHTML; /* نسخ للشريط المتحرك */
 }
 renderJobs();
+/* القايمة الحقيقية بتتقرأ من شيت بيتحدث كل يوم — من غير ما حد يرفع ملفات */
+(function loadJobsFromSheet(){
+  const SID='1Qg593LNUrQAjkIALeiYhJRESOhoDDtI65jp3DL0xOwU';
+  if(!SID||SID.indexOf('__')===0)return;
+  const COLS=['id','title','title_ar','company','city','country','workplace','salary','exp','posted','deadline','source','apply_url','verified','status','note'];
+  fetch('https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:json&sheet=Jobs&_='+Date.now(),{cache:'no-store'})
+    .then(r=>{ if(!r.ok) throw new Error('http '+r.status); return r.text(); })
+    .then(t=>{
+      const a=t.indexOf('{'),b=t.lastIndexOf('}');
+      const obj=JSON.parse(t.slice(a,b+1));
+      const rows=(obj.table.rows||[]).map(r=>{
+        const cells=(r.c||[]).map(c=>{
+          if(!c)return '';
+          if(typeof c.v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(c.v))return c.v;
+          if(c.f!=null)return String(c.f);
+          return c.v==null?'':String(c.v);
+        });
+        const o={};COLS.forEach((k,i)=>o[k]=cells[i]||'');return o;
+      }).filter(o=>/^https?:\/\//.test(o.apply_url)&&String(o.status||'').toLowerCase()!=='closed');
+      if(!rows.length)return;
+      SHEET_JOBS=rows.sort((x,y)=>(y.posted||'').localeCompare(x.posted||'')).slice(0,8);
+      renderJobs();
+      const u=document.getElementById('jobsUpd');
+      if(u){
+        const v=rows.map(j=>j.verified).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)).sort().pop();
+        u.textContent=v?('آخر مراجعة للوظايف: '+new Date(v+'T00:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'})+' — القايمة كاملة على صفحة الوظايف'):'';
+      }
+    })
+    .catch(()=>{});
+})();
 /* ---------- ربط أيقونات السوشيال ---------- */
 (function(){
   let s={};try{s=JSON.parse(localStorage.getItem('meezan_social_v1')||'{}');}catch(e){}

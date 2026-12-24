@@ -114,6 +114,7 @@ if(window.mzSync){window.mzSync(function(changed){
 <script>
 'use strict';
 var fmt=function(n){return n.toLocaleString('ar-EG');};
+function lessonCount(c){var L=c&&c.lessons;if(Object.prototype.toString.call(L)==='[object Array]')return L.length;var n=+L;return isFinite(n)?n:0;}
 function decLink(s){ if(!s)return s; if(String(s).indexOf('b64:')===0){ try{return decodeURIComponent(escape(atob(String(s).slice(4))));}catch(e){return '';} } return s; }
 function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.getElementById('toasts').appendChild(t);setTimeout(function(){t.remove();},3200);}
 var KEY='meezan_courses_v2';
@@ -133,7 +134,7 @@ if(!c){
     '<div>'+
       '<div class="cmeta">'+c.cat+' — المستوى: '+c.lvl+'</div>'+
       '<h1>'+c.title+'</h1>'+
-      '<div class="cinfo"><span>⏱ '+fmt(c.hours)+' ساعة</span><span>✎ '+fmt(c.lessons)+' درسًا</span><span>◉ '+fmt(c.students||0)+' متدرب</span></div>'+
+      '<div class="cinfo"><span>⏱ '+fmt(c.hours)+' ساعة</span><span>✎ '+fmt(lessonCount(c))+' درسًا</span><span>◉ '+fmt(c.students||0)+' متدرب</span></div>'+
       (c.reviews>0?'<div class="crate">★★★★★ <b>'+c.rating+'</b> ('+fmt(c.reviews)+' تقييم)</div>':'<div class="crate" style="color:var(--green)">✦ كورس جديد</div>')+
       '<div class="cprice">'+(+c.price>0?fmt(c.price)+' ج.م':'مجاني ✦')+(c.old?' <s>'+fmt(c.old)+' ج.م</s>':'')+'</div>'+
       '<div class="cta-row">'+
