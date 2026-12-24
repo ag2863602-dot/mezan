@@ -49,6 +49,8 @@ img{display:block}
 .lnav:hover{transform:translateX(-3px)}
 .lnav.on{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--gold)}
 .lnav.on .mono{color:var(--gold)}
+.lnav.locked{opacity:.55}
+.lnav .lk{font-size:12px;margin-inline-start:4px}
 .cur-lesson{font-size:18px;margin-bottom:10px;color:var(--red)}
 .lesson-cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 .interview-btn{border-color:var(--gold);color:#8a6d10;box-shadow:4px 4px 0 rgba(201,162,39,.4)}
@@ -66,6 +68,45 @@ html.dark .vlock{background:#1B2C23;color:var(--ink2)}
 html.dark .lnav{background:#1B2C23}
 html.dark .interview-btn{color:var(--gold)}
 html.dark .resources-btn{color:#64B5F6;border-color:#64B5F6}
+/* ===== كويز الحصة ===== */
+.quiz-btn{border-color:var(--green);color:var(--green);box-shadow:4px 4px 0 rgba(30,122,80,.32)}
+.quiz-btn:hover{box-shadow:7px 7px 0 rgba(30,122,80,.32)}
+.q-chip{font-family:'IBM Plex Mono';font-size:11.5px;border:1px solid var(--green);border-radius:99px;padding:1px 8px;color:var(--green);margin-inline-start:4px}
+html.dark .quiz-btn{color:#6FD3A3;border-color:#6FD3A3;box-shadow:4px 4px 0 rgba(111,211,163,.28)}
+html.dark .quiz-btn:hover{box-shadow:7px 7px 0 rgba(111,211,163,.28)}
+html.dark .q-chip{color:#6FD3A3;border-color:#6FD3A3}
+.quiz-box{display:none;margin-top:16px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;padding:18px 16px}
+.quiz-box.on{display:block}
+html.dark .quiz-box{background:#1B2C23}
+.quiz-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-head h4{font-family:'Changa';font-size:17px;color:var(--green)}
+.quiz-badge{font-family:'IBM Plex Mono';font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--ink2)}
+.quiz-hint{font-size:13px;color:var(--ink2);margin-bottom:12px}
+.q-item{border-top:1px dashed var(--line);padding:14px 0}
+.q-item:first-of-type{border-top:0;padding-top:4px}
+.q-txt{font-weight:700;font-size:15.5px;margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
+.q-num{font-family:'IBM Plex Mono';color:var(--red);flex:none}
+.q-opts{display:grid;gap:8px}
+.q-opt{text-align:right;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:14.5px;line-height:1.65;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;background:#FFFDF6;color:var(--ink);cursor:pointer;display:flex;gap:9px;align-items:flex-start;transition:.15s;width:100%}
+html.dark .q-opt{background:#15221B}
+.q-opt:hover:not(:disabled){border-color:var(--ink);transform:translateX(-2px)}
+.q-opt:disabled{cursor:default;opacity:1}
+.q-opt .k{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2);flex:none;padding-top:3px}
+.q-opt.ok{border-color:var(--green);border-width:2px;background:rgba(30,122,80,.17)}
+.q-opt.ok .k{color:var(--green)}
+.q-opt.bad{border-color:var(--red);border-width:2px;background:rgba(198,64,46,.14)}
+.q-opt.bad .k{color:var(--red)}
+html.dark .q-opt.ok{background:rgba(30,122,80,.28)}
+html.dark .q-opt.bad{background:rgba(198,64,46,.24)}
+.q-exp{display:none;margin-top:10px;font-size:13.5px;color:var(--ink2);border-right:3px solid var(--gold);padding-right:10px;line-height:1.65}
+.q-exp.on{display:block}
+.q-res{display:none;margin-top:16px;padding:14px;border:2px solid var(--ink);border-radius:6px;text-align:center;font-family:'Changa';font-weight:700;font-size:17px}
+.q-res.on{display:block}
+.q-res .sc{display:block;font-size:27px;margin-bottom:2px;font-family:'Changa'}
+.q-res.pass{background:rgba(30,122,80,.10);border-color:var(--green);color:var(--green)}
+.q-res.fail{background:rgba(198,64,46,.08);border-color:var(--red);color:var(--red)}
+.q-res .q-note{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400;font-size:13.5px;color:var(--ink2);margin-top:6px}
+.quiz-retry{margin-top:12px;font-size:14px;padding:8px 18px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.lessons-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -87,7 +128,9 @@ html.dark .resources-btn{color:#64B5F6;border-color:#64B5F6}
           <button type="button" class="btn ghost" id="lessonPrac">التطبيق العملي ✎</button>
           <button type="button" class="btn ghost interview-btn" id="lessonInterview">🎤 مقابلة عمل</button>
           <button type="button" class="btn ghost resources-btn" id="lessonResources">📥 تنزيل البيانات</button>
+          <button type="button" class="btn ghost quiz-btn" id="lessonQuiz">🧠 كويز الحصة<span class="q-chip" id="quizChip" style="display:none"></span></button>
         </div>
+        <div class="quiz-box" id="quizBox"></div>
       </div>
     </div>
   </section>
@@ -136,19 +179,248 @@ if(!c){
       '<h1>'+c.title+'</h1>'+
       '<div class="cinfo"><span>⏱ '+fmt(c.hours)+' ساعة</span><span>✎ '+fmt(lessonCount(c))+' درسًا</span><span>◉ '+fmt(c.students||0)+' متدرب</span></div>'+
       (c.reviews>0?'<div class="crate">★★★★★ <b>'+c.rating+'</b> ('+fmt(c.reviews)+' تقييم)</div>':'<div class="crate" style="color:var(--green)">✦ كورس جديد</div>')+
-      '<div class="cprice">'+'مجاني ✦'+(c.old?' <s>'+fmt(c.old)+' ج.م</s>':'')+'</div>'+
+      '<div class="cprice">'+(+c.price>0?fmt(c.price)+' ج.م':'مجاني ✦')+(c.old?' <s>'+fmt(c.old)+' ج.م</s>':'')+'</div>'+
       '<div class="cta-row">'+
+        '<button class="btn" id="subBtn">اشتراك ←</button>'+
         '<a class="btn ghost" id="pracBtn">التطبيق العملي ✎</a>'+
       '</div>'+
       '<div class="cinst">المدرّب: '+c.inst+'</div>'+
     '</div>';
 
+  /* زر الاشتراك */
+  document.getElementById('subBtn').onclick=function(){
+    if(+c.price===0){document.querySelector('.video-panel').scrollIntoView({behavior:'smooth'});return;}
+    var user=window.MZ_AUTH?MZ_AUTH.currentUser:null;
+    if(!user){
+      sessionStorage.setItem('mz_pending',JSON.stringify({type:'pay',id:c.id}));
+      toast('سجّل الدخول أولًا ✎');
+      setTimeout(function(){location.href='login.html';},600);
+      return;
+    }
+    location.href='pay.html?id='+c.id;
+  };
 
   /* زر التطبيق في الهيدر */
   var pb=document.getElementById('pracBtn');
   pb.removeAttribute('href');
   if(c.practical){ pb.onclick=function(){window.open(decLink(c.practical),'_blank');}; }
   else{ pb.onclick=function(){toast('لينك التطبيق هيُضاف من لوحة الإدارة ✎');}; }
+
+  /* ===== كويز الحصة ===== */
+  /* قرار المستر (٢٤ ديسمبر ٢٠٢٦): الحصة اللي بعدها تفتح لما يعدّي ٢ من ٣.
+     المحاولات مفتوحة من غير حد، ومفيش أي قفل على الفيديو نفسه — الفيديو والإعادة
+     متاحين في أي وقت، والقفل على فتح الحصة اللي بعدها بس.
+     عايز ترجّعها تدريب حر؟ خليها false وبس. */
+  var QUIZ_UNLOCK_NEXT = true;
+
+  var QUIZ_PASS = function(total){ return Math.max(1, Math.ceil(total*2/3)); };
+
+  /* أسئلة كل حصة: q = الموقف، o = الاختيارات، a = رقم الاختيار الصح (من الصفر)، e = سطر الشرح */
+  var QUIZZES = {
+    '1795696600709': { /* كورس محاسب الخزنة */
+      1: [
+        { q:'أول يوم ليك محاسب خزنة، المدير سلّمك العهدة النقدية. أول حاجة تعملها إيه؟',
+          o:['تحطها في درج مكتبك وتصرف منها مصاريف الشركة',
+             'تستلمها بسند استلام موقّع، وتسجل رصيدها في حساب الخزينة',
+             'تسجلها إيراد في قائمة الدخل',
+             'تحوّلها على البنك من غير ما تسأل حد'],
+          a:1,
+          e:'العهدة أمانة مش إيراد: بتتسجل في الخزينة بسند استلام، والمصروف اللي بيطلع منها بيتسجل بسند صرف.' },
+        { q:'قبل ما تسجل أول عملية في البرنامج، إيه اللي لازم يكون متظبط؟',
+          o:['كلمة سر الأدمن بس',
+             'بيانات الشركة وشجرة الحسابات',
+             'صورة اللوجو على الصفحة',
+             'مفيش حاجة — ابدأ سجّل وبعدين ظبّط'],
+          a:1,
+          e:'لو شجرة الحسابات مش متظبطة، كل قيد هيتسجل في حساب غلط من أول يوم، وتصحيحه بعدين بيتعب.' },
+        { q:'زميلك في المبيعات طلب منك تفتح له صلاحية تعديل قيود الخزينة. تعمل إيه؟',
+          o:['تفتحها له على طول عشان الشغل يمشي',
+             'ترفض لحد ما المدير يوافق كتابةً',
+             'تفتحها له وتشيل صلاحيتك انت',
+             'تفتحها له وتقول له يستخدمها بحرص'],
+          a:1,
+          e:'الخزينة نقد الشركة: أي حد بيعدّل قيودها لازم يكون بموافقة مكتوبة، وإلا مفيش حد مسؤول.' }
+      ],
+      2: [
+        { q:'عميل دفع ٥٠٠٠ جنيه نقدًا على حسابه. إيه القيد الصح؟',
+          o:['من ح/ الخزينة إلى ح/ العملاء',
+             'من ح/ العملاء إلى ح/ الخزينة',
+             'من ح/ الخزينة إلى ح/ المبيعات',
+             'من ح/ المبيعات إلى ح/ العملاء'],
+          a:0,
+          e:'التحصيل بيزوّد النقد (مدين الخزينة) وبيقلل مديونية العميل (دائن العملاء).' },
+        { q:'موظف أخد سلفة ٢٠٠٠ من الخزينة. تسجلها إزاي؟',
+          o:['مصروف رواتب',
+             'من ح/ سلف الموظفين إلى ح/ الخزينة',
+             'من ح/ الخزينة إلى ح/ الموردين',
+             'مش بتتسجل — هترجع لوحدها'],
+          a:1,
+          e:'السلفة أصل على الموظف مش مصروف؛ بتتخصم من مرتبه بعدين. لو سجلتها مصروف هتزوّد المصروفات بغير حق.' },
+        { q:'لاحظت إن مصروف ١٢٠٠ اتسجل على حساب ٥٤٠٢ وهو المفروض على ٥٤٠١. تعمل إيه؟',
+          o:['تمسح القيد الأصلي وتعيده من جديد',
+             'تعمل قيد تصحيحي: من ح/ ٥٤٠١ إلى ح/ ٥٤٠٢ بـ ١٢٠٠',
+             'تسيبه لحد قفل الشهر',
+             'تضيف ١٢٠٠ على ٥٤٠٢ كمان'],
+          a:1,
+          e:'القيد التصحيحي بيمنع تكرار المصروف وبيحفظ أثر العملية؛ المسح بيمسح تاريخ القيد.' }
+      ],
+      3: [
+        { q:'عميل سلّمك شيك وسجلته على حسابه. إمتى يظهر تحت «شيكات تحت التحصيل»؟',
+          o:['بمجرد ما تسجله',
+             'بعد ما تبعته للمقاصة من شاشة الأوراق',
+             'بعد ما البنك يحصّله',
+             'مش بيظهر خالص'],
+          a:1,
+          e:'الشيك بيفضل في الأوراق لحد خطوة الإرسال للمقاصة، وبعدها بس يدخل محفظة الشيكات تحت التحصيل.' },
+        { q:'البنك حصّل الشيك وظهر المبلغ في كشف الحساب. إيه القيد؟',
+          o:['من ح/ البنك إلى ح/ شيكات تحت التحصيل',
+             'من ح/ الخزينة إلى ح/ العملاء',
+             'من ح/ شيكات تحت التحصيل إلى ح/ البنك',
+             'مفيش قيد — الشيك اتسجل من الأول'],
+          a:0,
+          e:'التحصيل بينقل المبلغ من «شيكات تحت التحصيل» لحساب البنك، والعميل خلاص سدّد.' },
+        { q:'شيك رجع من البنك لعدم كفاية الرصيد. تعمل إيه؟',
+          o:['تسجله مصروف على الشركة',
+             'تعكس القيد وترجّع المديونية على العميل',
+             'تمسحه من الدفتر',
+             'تستنى الشهر الجاي وتشوف'],
+          a:1,
+          e:'المرتجع بيلغي أثر التحصيل: العميل رجع مدين، والشيك يتحوّل لمتابعة معاه.' }
+      ],
+      4: [
+        { q:'في جرد الخزينة، النقد الفعلي أقل من رصيد الدفتر بـ ٢٠٠. إيه الصح؟',
+          o:['تعدّل رصيد الدفتر على الفعلي من غير مستند',
+             'تسجل الفرق عجز في محضر الجرد بقيد، وتوضح السبب',
+             'تزوّد ٢٠٠ من جيبك وتقفل',
+             'تتجاهله لحد آخر السنة'],
+          a:1,
+          e:'الجرد بيثبت الفرق في محضر؛ الفرق بيتسجل عجز أو زيادة، والدفتر مش بيتظبط بالكلام.' },
+        { q:'موظف أخد سلفة، والبرنامج خصمها تلقائي من مرتبه، وهو بيقولك متخصمهاش. تعمل إيه؟',
+          o:['تشيل الخصم وتصرفه كامل',
+             'تسيبه مخصوم زي ما البرنامج عمل',
+             'تحوّل السلفة مكافأة',
+             'تخصم نصها بس'],
+          a:1,
+          e:'السلفة بتتخصم من المرتب؛ لو شيلت الخصم يبقى انت حوّلتها لمكافأة من غير موافقة.' },
+        { q:'رصيد كشف البنك ٥٠٠٠٠ ورصيد الدفتر ٥٢٠٠٠، والفرق شيك لسه ما اتحصّلش. تعمل إيه؟',
+          o:['تعدّل الدفتر ليطابق البنك',
+             'تعمل مذكرة تسوية توضح الشيك المعلّق وتسيب الدفتر زي ما هو',
+             'تلغي الشيك',
+             'تسجل ٢٠٠٠ مصروف'],
+          a:1,
+          e:'التسوية بتفسّر الفرق (شيكات معلّقة وإيداعات في الطريق)، ومش بتعدّل الدفتر.' }
+      ]
+    }
+  };
+
+  var QKEY='mz_quiz_v1';
+  var QLETTERS=['أ','ب','ج','د'];
+  function qAll(){try{return JSON.parse(localStorage.getItem(QKEY)||'{}')||{};}catch(e){return{};}}
+  function qK(cid,ln){return String(cid)+':'+ln;}
+  function qRec(cid,ln){return qAll()[qK(cid,ln)]||null;}
+  function qPassed(cid,ln){var r=qRec(cid,ln);return !!(r&&r.passed);}
+  function qSave(cid,ln,score,total){
+    var all=qAll(),k=qK(cid,ln),prev=all[k]||{best:0};
+    var best=Math.max(prev.best||0,score);
+    all[k]={last:score,best:best,total:total,passed:best>=QUIZ_PASS(total),at:new Date().toISOString()};
+    try{localStorage.setItem(QKEY,JSON.stringify(all));}catch(e){}
+    return all[k];
+  }
+  function quizOf(cid,ln){var q=QUIZZES[String(cid)];return (q&&q[ln])||null;}
+  /* القفل بيتفعّل بس لو QUIZ_UNLOCK_NEXT = true */
+  function quizLocked(cid,idx){
+    if(!QUIZ_UNLOCK_NEXT||idx<=0)return false;
+    return !qPassed(cid,idx); /* لازم تنجح في كويز الحصة اللي قبلها (رقمها idx) */
+  }
+  function quizChip(cid,ln){
+    var chip=document.getElementById('quizChip');if(!chip)return;
+    var r=qRec(cid,ln);
+    if(r){chip.style.display='';chip.textContent=(r.passed?'✓ ':'')+fmt(r.best)+'/'+fmt(r.total);}
+    else{chip.style.display='none';chip.textContent='';}
+  }
+  function quizRender(cid,ln){
+    var box=document.getElementById('quizBox');
+    var list=quizOf(cid,ln);
+    if(!list){box.innerHTML='';return;}
+    var rec=qRec(cid,ln),pass=QUIZ_PASS(list.length);
+    var html='<div class="quiz-head"><h4>🧠 كويز الحصة '+fmt(ln)+'</h4>'+
+      '<span class="quiz-badge">'+fmt(list.length)+' أسئلة · النجاح '+fmt(pass)+'</span>'+
+      (rec?'<span class="quiz-badge">أفضل نتيجة: '+fmt(rec.best)+'/'+fmt(rec.total)+(rec.passed?' ✓':'')+'</span>':'')+'</div>'+
+      '<div class="quiz-hint">'+(QUIZ_UNLOCK_NEXT
+        ? 'النجاح '+fmt(pass)+' من '+fmt(list.length)+' بيفتح الحصة اللي بعدها. المحاولات مفتوحة — شوف الفيديو تاني وجرّب على طول.'
+        : 'أسئلة على مواقف من الحصة — النتيجة بتتحفظ، والكويز مش شرط لفتح الحصة اللي بعدها.')+'</div>';
+    list.forEach(function(q,qi){
+      html+='<div class="q-item" data-q="'+qi+'">'+
+        '<div class="q-txt"><span class="q-num">'+fmt(qi+1)+'.</span><span>'+q.q+'</span></div>'+
+        '<div class="q-opts">'+q.o.map(function(o,oi){
+          return '<button type="button" class="q-opt" data-o="'+oi+'"><span class="k">'+QLETTERS[oi]+'</span><span>'+o+'</span></button>';
+        }).join('')+'</div>'+
+        '<div class="q-exp">'+q.e+'</div></div>';
+    });
+    html+='<div class="q-res"></div><button type="button" class="btn ghost quiz-retry" id="quizRetry" style="display:none">أعد الكويز ↺</button>';
+    box.innerHTML=html;
+    quizChip(cid,ln);
+    var answered=0,score=0;
+    function finish(){
+      var saved=qSave(cid,ln,score,list.length),ok=score>=pass;
+      var res=box.querySelector('.q-res');
+      res.className='q-res on '+(ok?'pass':'fail');
+      res.innerHTML='<span class="sc">'+fmt(score)+' / '+fmt(list.length)+'</span>'+
+        (ok?'نجحت ✓':'محتاج '+fmt(pass)+' من '+fmt(list.length)+' — جرّب تاني')+
+        '<div class="q-note">أفضل نتيجة ليك: '+fmt(saved.best)+'/'+fmt(saved.total)+(saved.passed?' ✓ محفوظة':'')+
+          (QUIZ_UNLOCK_NEXT&&ok&&ln<((c.lessons&&c.lessons.length)||0)?' · الحصة '+fmt(ln+1)+' اتفتحت ✓':'')+'</div>';
+      if(ok)quizRefreshLocks();
+      var rt=box.querySelector('#quizRetry');
+      rt.style.display='';rt.onclick=function(){quizRender(cid,ln);};
+      quizChip(cid,ln);
+      toast(ok?'✓ نجحت في كويز الحصة '+fmt(ln):'الكويز خلص — جرّب تاني');
+    }
+    box.querySelectorAll('.q-item').forEach(function(item){
+      var qi=+item.dataset.q,q=list[qi];
+      item.querySelectorAll('.q-opt').forEach(function(btn){
+        btn.onclick=function(){
+          if(item.dataset.done)return;
+          item.dataset.done='1';
+          var pick=+btn.dataset.o,right=(pick===q.a);
+          if(right)score++;
+          item.querySelectorAll('.q-opt').forEach(function(b){
+            var bi=+b.dataset.o,kk=b.querySelector('.k');
+            if(bi===q.a){b.classList.add('ok');if(kk)kk.textContent=QLETTERS[bi]+' ✓';}
+            else if(bi===pick){b.classList.add('bad');if(kk)kk.textContent=QLETTERS[bi]+' ✕';}
+            b.disabled=true;
+          });
+          item.querySelector('.q-exp').classList.add('on');
+          answered++;
+          if(answered===list.length)finish();
+        };
+      });
+    });
+  }
+  /* بعد النجاح بنفتح الحصص المقفولة على طول من غير ما نعيد رسم الصفحة */
+  function quizRefreshLocks(){
+    if(!QUIZ_UNLOCK_NEXT)return;
+    var nav=document.getElementById('lessonsNav');if(!nav)return;
+    nav.querySelectorAll('.lnav').forEach(function(b){
+      var i=+b.dataset.l,lk=quizLocked(c.id,i);
+      b.classList.toggle('locked',lk);
+      var sp=b.querySelector('.lk');if(sp)sp.textContent=lk?'🔒':'';
+    });
+  }
+  function quizLesson(idx){
+    var btn=document.getElementById('lessonQuiz'),box=document.getElementById('quizBox');
+    if(!btn||!box)return;
+    var list=quizOf(c.id,idx+1);
+    box.classList.remove('on');
+    if(!list){btn.style.display='none';box.innerHTML='';return;}
+    btn.style.display='';
+    quizChip(c.id,idx+1);
+    btn.onclick=function(){
+      if(box.classList.contains('on')){box.classList.remove('on');return;}
+      quizRender(c.id,idx+1);
+      box.classList.add('on');
+      try{box.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+    };
+  }
 
   /* ===== الحصص + القفل ===== */
   var panel=document.querySelector('.video-panel');
@@ -189,21 +461,51 @@ if(!c){
       nav.innerHTML='<div class="vlock" style="aspect-ratio:auto;padding:22px">لسه مفيش حصص — بتتضاف من لوحة الإدارة ✎</div>';
       vb.innerHTML='<div class="vlock">اختار حصة من القائمة لتشغيل الفيديو</div>';
       lp.style.display='none';
+      document.getElementById('lessonQuiz').style.display='none';
     }else{
-      nav.innerHTML=lessons.map(function(l,i){return '<button class="lnav'+(i===0?' on':'')+'" data-l="'+i+'"><span class="mono">'+fmt(i+1)+'</span> '+l.title+'</button>';}).join('');
+      nav.innerHTML=lessons.map(function(l,i){var lk=quizLocked(c.id,i);return '<button class="lnav'+(i===0?' on':'')+(lk?' locked':'')+'" data-l="'+i+'"><span class="mono">'+fmt(i+1)+'</span> '+l.title+'<span class="lk">'+(lk?'🔒':'')+'</span></button>';}).join('');
       var pick=function(i){
         var l=lessons[i];
+        if(quizLocked(c.id,i)){toast('🔒 عدّي كويز الحصة '+fmt(i)+' (٢ من ٣) الأول — تقدر تشوف الفيديو وتحاول تاني في أي وقت');return;}
         lt.textContent='▚ '+l.title;
         vb.innerHTML=embed(l.video);
         if(l.practical){lp.style.display='';lp.onclick=function(){window.open(decLink(l.practical),'_blank');};}
         else{lp.style.display='none';}
+        quizLesson(i);
         nav.querySelectorAll('.lnav').forEach(function(b){b.classList.toggle('on',+b.dataset.l===i);});
       };
       nav.addEventListener('click',function(e){var b=e.target.closest('.lnav');if(b)pick(+b.dataset.l);});
       pick(0);
     }
   }
-  showLessons();
+  function lockBox(msg){
+    panel.innerHTML='<h2>🎬 حصص الكورس</h2><div class="vlock" style="aspect-ratio:auto;padding:36px">🔒 '+msg+'<br><br><button class="btn" id="unlockSub">اشترك / فعّل الاشتراك ←</button></div>';
+    document.getElementById('unlockSub').onclick=function(){
+      if(!window.MZ_AUTH||!MZ_AUTH.currentUser){
+        sessionStorage.setItem('mz_pending',JSON.stringify({type:'pay',id:c.id}));
+        toast('سجّل الدخول أولًا ✎');location.href='login.html';return;
+      }
+      location.href='pay.html?id='+c.id;
+    };
+  }
+  if(+c.price===0){
+    showLessons();
+  }else if(!window.MZ_AUTH){
+    lockBox('المحتوى مقفول — سجّل الدخول وفعّل اشتراكك عشان تفتح الحصص.');
+  }else{
+    MZ_AUTH.onAuthStateChanged(function(u){
+      if(!u){ lockBox('المحتوى مقفول — سجّل الدخول وفعّل اشتراكك عشان تفتح الحصص.'); return; }
+      if(u.email.toLowerCase()===window.ADMIN_EMAIL){ showLessons(); return; }
+      mzCheckDevice(u,function(ds){
+        if(ds==='blocked'){ lockBox('الحساب ده مربوط بجهاز تاني — مش بيفتح على جهازين في نفس الوقت. تواصل مع الإدارة لفك الربط.'); return; }
+        accessStatus(u.email,c.id,function(st){
+          if(st==='active'){ showLessons(); }
+          else if(st==='pending'){ lockBox('طلبك لسه قيد المراجعة ⏳ — أول ما الإدارة تفعّل الاشتراك هيتفتح المحتوى تلقائيًا.'); }
+          else{ lockBox('المحتوى مقفول — اشترك في الكورس أو في باقة مجمعة شامله عشان تفتح الحصص.'); }
+        });
+      });
+    });
+  }
 }
 
 /* ===== حماية المحتوى من النسخ ===== */
