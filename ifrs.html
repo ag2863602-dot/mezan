@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسار IFRS — مِيزَان</title>
+<meta name="description" content="مسار IFRS على منصة مِيزَان: أربعة وعشرين معيار، كل معيار شرح مختصر وتمرين عملي على برنامج المحاسبة وكويز تلات أسئلة موقفية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F0E4; --card:#FFFDF6; --ink:#16352A; --ink2:#4A6157;
+  --red:#C6402E; --green:#1E7A50; --gold:#C9A227; --dark:#0E2A21;
+  --line:rgba(22,53,42,.16); --shadow:8px 8px 0 rgba(22,53,42,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--ink);background:var(--paper);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(22,53,42,.065) 34px 35px);
+  line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4,.display{font-family:'Changa',sans-serif;line-height:1.25}
+.mono{font-family:'IBM Plex Mono',monospace;font-feature-settings:'tnum'}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--gold);color:var(--dark)}
+.wrap{max-width:1150px;margin-inline:auto;padding-inline:22px}
+html.dark{--paper:#0F1713;--card:#15221B;--ink:#EAE5D7;--ink2:#9FB0A5;--line:rgba(234,229,215,.16);--shadow:8px 8px 0 rgba(0,0,0,.4)}
+html.dark body{background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(234,229,215,.05) 34px 35px)}
+.site-head{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+.head-in{display:flex;align-items:center;gap:24px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Changa';font-weight:800;font-size:25px}
+.logo svg{width:32px;height:32px;color:var(--ink)}
+.logo small{display:block;font-family:'IBM Plex Mono';font-size:10px;color:var(--red);margin-top:-6px}
+.main-nav{margin-inline-start:auto}
+.main-nav ul{display:flex;gap:22px;list-style:none}
+.main-nav a{font-weight:500;font-size:15px;position:relative;padding:4px 0}
+.main-nav a::after{content:'';position:absolute;bottom:-2px;right:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .3s}
+.main-nav a:hover::after,.main-nav a.on::after{transform:scaleX(1)}
+.main-nav a.on{color:var(--red);font-weight:700}
+.theme-btn{position:fixed;bottom:20px;left:20px;z-index:110;width:48px;height:48px;border-radius:99px;border:2px solid var(--ink);background:var(--card);font-size:20px;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Changa';font-weight:700;font-size:16px;
+  padding:10px 24px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--red);
+  transition:transform .2s,box-shadow .2s;border-radius:4px;text-align:center}
+.btn:hover{transform:translate(-2px,-3px);box-shadow:7px 7px 0 var(--red)}
+.btn.sm{padding:8px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 rgba(22,53,42,.25)}
+.btn.ghost:hover{box-shadow:7px 7px 0 rgba(22,53,42,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.hero{padding:40px 0 22px;border-bottom:2px dashed var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono';font-size:12.5px;color:var(--red);border:1.5px solid var(--red);border-radius:99px;padding:3px 14px;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:800;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.lead{max-width:680px;color:var(--ink2);font-size:16.5px}
+.statline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px;font-family:'IBM Plex Mono';font-size:13px;color:var(--ink2)}
+.statline b{color:var(--ink);font-size:15px}
+.dot{width:8px;height:8px;border-radius:99px;background:var(--green);display:inline-block;margin-inline-end:6px;box-shadow:0 0 0 4px rgba(30,122,80,.15)}
+.sec{padding:34px 0 10px}
+.sec-head{margin-bottom:18px}
+.sec-num{font-family:'IBM Plex Mono';font-size:12px;color:var(--red);letter-spacing:.4px;margin-bottom:6px}
+.sec-head h2{font-size:clamp(22px,3.4vw,30px);font-weight:800}
+.sec-head .sub{color:var(--ink2);font-size:15px;margin-top:6px;max-width:720px}
+.prog-card{display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:20px}
+.prog-card .bar{flex:1;min-width:180px;height:12px;border:1.5px solid var(--ink);border-radius:99px;background:var(--paper);overflow:hidden}
+.prog-card .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .5s}
+.prog-card b{font-family:'Changa';font-size:17px}
+.prog-card .meta{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--ink2)}
+.lvl{margin-bottom:24px}
+.lvl-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lvl-head h3{font-size:19px}
+.lvl-head span{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:14px 15px;display:flex;flex-direction:column;gap:7px;transition:.2s}
+.card:hover{border-color:var(--ink);box-shadow:5px 5px 0 rgba(22,53,42,.12);transform:translate(-1px,-2px)}
+.card .top{display:flex;align-items:center;gap:9px}
+.card .num{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.card .code{font-family:'Changa';font-weight:700;font-size:16px;color:var(--green)}
+.card h4{font-size:15.5px;font-weight:700}
+.card p{font-size:13.5px;color:var(--ink2);line-height:1.6}
+.card .foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tag{font-family:'IBM Plex Mono';font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--ink2)}
+.tag.ready{background:rgba(30,122,80,.12);border-color:var(--green);color:var(--green)}
+.tag.soon{background:rgba(201,162,39,.14);border-color:var(--gold);color:#8a6f10}
+html.dark .tag.soon{color:var(--gold)}
+.card .go{margin-inline-start:auto;font-family:'Changa';font-weight:700;font-size:13.5px;color:var(--red)}
+.lesson-sec{padding-top:26px}
+.lnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.lnav button{display:flex;align-items:center;gap:7px;font-family:'Changa';font-weight:700;font-size:14px;padding:7px 14px;border:1.5px solid var(--ink);border-radius:99px;background:var(--card);color:var(--ink)}
+.lnav button.on{background:var(--ink);color:var(--paper)}
+.lnav button.locked{opacity:.55}
+.lesson{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:18px 16px;box-shadow:var(--shadow)}
+.l-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.l-head h3{font-size:21px}
+.l-meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.video-slot{height:230px;border:2px dashed var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink2);background:rgba(22,53,42,.03);font-size:13.5px;text-align:center;padding:14px}
+.video-slot b{font-family:'Changa';color:var(--ink);font-size:16px}
+.l-block{margin-top:18px}
+.l-block h4{font-size:16.5px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.steps-list{list-style:none;display:grid;gap:7px}
+.steps-list li{display:flex;gap:9px;font-size:14px;line-height:1.65}
+.steps-list li .n{font-family:'IBM Plex Mono';font-size:12px;color:var(--red);flex:none;padding-top:3px}
+.tbl-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+th{background:rgba(22,53,42,.05);font-family:'Changa';font-weight:700;font-size:13px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-family:'IBM Plex Mono';font-size:12.5px;white-space:nowrap}
+.note{font-size:13px;color:var(--ink2);border-right:3px solid var(--gold);padding-right:10px;margin-top:10px}
+.l-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.quiz-btn{border-color:var(--green);color:var(--green);box-shadow:4px 4px 0 rgba(30,122,80,.32)}
+.quiz-btn:hover{box-shadow:7px 7px 0 rgba(30,122,80,.32)}
+html.dark .quiz-btn{color:#6FD3A3;border-color:#6FD3A3}
+.q-chip{font-family:'IBM Plex Mono';font-size:11px;background:rgba(30,122,80,.15);border-radius:99px;padding:1px 7px;margin-inline-start:4px}
+.quiz-box{display:none;margin-top:14px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;padding:16px 14px}
+.quiz-box.on{display:block}
+html.dark .quiz-box{background:#1B2C23}
+.quiz-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-head h4{font-family:'Changa';font-size:17px;color:var(--green)}
+.quiz-badge{font-family:'IBM Plex Mono';font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--ink2)}
+.quiz-hint{font-size:13px;color:var(--ink2);margin-bottom:12px}
+.q-item{border-top:1px dashed var(--line);padding:12px 0}
+.q-txt{font-size:14.5px;font-weight:500;margin-bottom:9px;display:flex;gap:6px}
+.q-num{font-family:'IBM Plex Mono';color:var(--red);font-size:12.5px;padding-top:3px}
+.q-opts{display:grid;gap:8px}
+.q-opt{text-align:right;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:14px;line-height:1.65;padding:10px 13px;border:1.5px solid var(--line);border-radius:6px;background:#FFFDF6;color:var(--ink);display:flex;gap:9px;align-items:flex-start;transition:.15s;width:100%}
+html.dark .q-opt{background:#15221B}
+.q-opt:hover:not(:disabled){border-color:var(--ink)}
+.q-opt:disabled{cursor:default;opacity:1}
+.q-opt .k{font-family:'IBM Plex Mono';font-size:12px;color:var(--ink2);flex:none;padding-top:3px}
+.q-opt.ok{border-color:var(--green);border-width:2px;background:rgba(30,122,80,.17)}
+.q-opt.bad{border-color:var(--red);border-width:2px;background:rgba(198,64,46,.14)}
+.q-exp{display:none;margin-top:9px;font-size:13.5px;color:var(--ink2);border-right:3px solid var(--gold);padding-right:10px;line-height:1.65}
+.q-exp.on{display:block}
+.q-res{display:none;margin-top:14px;padding:13px;border:2px solid var(--ink);border-radius:6px;text-align:center;font-family:'Changa';font-weight:700;font-size:17px}
+.q-res.on{display:block}
+.q-res .sc{display:block;font-size:26px;margin-bottom:2px}
+.q-res.pass{background:rgba(30,122,80,.10);border-color:var(--green);color:var(--green)}
+.q-res.fail{background:rgba(198,64,46,.08);border-color:var(--red);color:var(--red)}
+.q-res .q-note{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:400;font-size:13px;color:var(--ink2);margin-top:6px}
+.quiz-retry{margin-top:12px;font-size:14px;padding:8px 18px}
+.site-foot{border-top:2px solid var(--ink);background:var(--dark);color:#EFE7D3;padding:22px 0;margin-top:26px}
+.foot-in{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13.5px}
+.site-foot a{color:var(--gold)}
+.toasts{position:fixed;bottom:18px;right:18px;z-index:120;display:grid;gap:8px}
+.toast{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:6px;font-size:13.5px;box-shadow:4px 4px 0 rgba(0,0,0,.25);animation:tin .2s}
+@keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:760px){
+  .main-nav{display:none}
+  .head-in{gap:10px}
+  .head-in>.btn{width:auto;padding:6px 12px;font-size:13px}
+  .hero{padding-top:26px}
+  .cards{grid-template-columns:1fr}
+  .lesson{padding:15px 13px}
+  .prog-card{padding:12px 13px;gap:10px;flex-direction:column;align-items:stretch}
+  .prog-card .bar{min-width:0;width:100%}
+  .prog-card>.btn{width:100%;text-align:center}
+  .l-cta .btn{flex:1 1 auto}
+}
+</style>
+</head>
+<body>
+<script>if(localStorage.getItem('mz_theme')==='dark')document.documentElement.classList.add('dark');</script>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a href="index.html" class="logo" aria-label="ميزان">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#16352A" stroke-width="2.4" stroke-linecap="round"><path d="M20 5v28M8 12h24M20 5c-2 0-3-1.5 0-3M8 12l-4 9a4.5 4.5 0 0 0 8 0l-4-9ZM32 12l-4 9a4.5 4.5 0 0 0 8 0l-4-9ZM12 33h16"/></svg>
+      <span>مِيزَان<small>أكاديمية المحاسبة</small></span>
+    </a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="index.html#courses">الكورسات</a></li>
+        <li><a href="ifrs.html" class="on">مسار IFRS</a></li>
+        <li><a href="jobs.html">الوظايف</a></li>
+        <li><a href="interview.html">مقابلة مجانية</a></li>
+        <li><a href="profile.html">حسابي</a></li>
+      </ul>
+    </nav>
+    <a href="index.html" class="btn sm" style="margin-inline-start:auto">↩ المنصة</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="kicker">مسار مستقل · معايير التقارير الدولية</span>
+      <h1>مسار <em>IFRS</em> بالعربي، من أول معيار لحد المقابلة</h1>
+      <p class="lead">أربعة وعشرين معيار في خمس مستويات. كل معيار فيه شرح مختصر بلغة الشغل، وتمرين عملي على برنامج Mr.Accountant بأرقام حقيقية، وكويز تلات أسئلة موقفية. الحصة اللي بعدها بتفتح لما تعدّي اتنين من تلاتة.</p>
+      <div class="statline">
+        <span><span class="dot"></span><b>أربعة وعشرين</b> معيار</span>
+        <span><b>خمس</b> مستويات</span>
+        <span><b>تلات</b> حصص جاهزة دلوقتي</span>
+        <span><b>تلات</b> أسئلة لكل حصة</span>
+        <span>تمرين على <b>Mr.Accountant</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="track">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">بند ٠١ — خريطة المسار</div>
+        <h2>المعايير بترتيب التعلم</h2>
+        <p class="sub">من الأساسيات (القوائم والمخزون والتدفقات) للأصول، بعدها الالتزامات والتقديرات، بعدها الإيراد والأدوات المالية، وفي الآخر التجميع والإفصاح المتقدم. IAS 36 و37 في مكانهم الطبيعي لأنهم بيتسألوا في المقابلات.</p>
+      </div>
+      <div class="prog-card" id="progCard">
+        <div>
+          <b id="progTitle">تقدمك في المسار</b>
+          <div class="meta" id="progMeta">ابدأ بالحصة الأولى</div>
+        </div>
+        <div class="bar"><i id="progBar"></i></div>
+        <a href="#lessons" class="btn sm ghost">افتح الحصص</a>
+      </div>
+      <div id="levels"></div>
+    </div>
+  </section>
+
+  <section class="sec lesson-sec" id="lessons">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-num">بند ٠٢ — الحصص الجاهزة</div>
+        <h2>الحصص التلاتة الأولى</h2>
+        <p class="sub">الفيديو لسه بيتسجل. الشرح والتمرين والكويز شغالين من دلوقتي، والفيديو هيتضاف في نفس المكان أول ما يعتمد.</p>
+      </div>
+      <div class="lnav" id="lessonNav"></div>
+      <article class="lesson" id="lessonBody"></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>© ٢٠٢٦ منصة مِيزَان</span>
+    <span><a href="index.html">الرئيسية</a> · <a href="index.html#courses">الكورسات</a> · <a href="jobs.html">الوظايف</a> · <a href="interview.html">مقابلة مجانية</a></span>
+  </div>
+</footer>
+
+<button class="theme-btn" id="themeBtn" aria-label="الوضع الليلي">☾</button>
+<div class="toasts" id="toasts"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="mz-progress.js"></script>
+<script>
+'use strict';
+/* ============ بيانات المسار ============ */
+var STANDARDS = [
+  {n:1, lvl:1, code:'IAS 1', name:'عرض القوائم المالية', goal:'تطلع القوائم الخمسة، وتصنّف المتداول وغير المتداول، وتطلع رأس المال العامل.', pre:'بداية المسار', st:'ready', reel:'ريل ٤٩'},
+  {n:2, lvl:1, code:'IAS 2', name:'المخزون', goal:'تحسب تكلفة المخزون وتكلفة المبيعات بـFIFO والمتوسط المرجح، وتهبط المخزون لصافي القيمة القابلة للتحقق.', pre:'IAS 1', st:'ready', reel:'ريل ٥٢'},
+  {n:3, lvl:1, code:'IAS 7', name:'قائمة التدفقات النقدية', goal:'تبني القائمة بالطريقة غير المباشرة من الربح، وتطابق رصيد آخر المدة مع البرنامج.', pre:'IAS 1', st:'ready', reel:'ريل ٥٥'},
+  {n:4, lvl:1, code:'IAS 8', name:'السياسات والتقديرات والأخطاء', goal:'تفرّق بين تغيير سياسة (أثر رجعي) وتغيير تقدير (أثر مستقبلي) وتصحيح خطأ.', pre:'IAS 1', st:'soon', reel:'لا'},
+  {n:5, lvl:2, code:'IAS 16', name:'الأصول الثابتة', goal:'تحدد التكلفة، وتحسب الإهلاك، وتعالج إعادة التقييم والاستبعاد.', pre:'IAS 1، IAS 2', st:'soon', reel:'ريل ٦١'},
+  {n:6, lvl:2, code:'IAS 23', name:'تكاليف الاقتراض', goal:'تفرّق بين الفايدة اللي تترسمل على أصل مؤهل والفايدة اللي تتحمل مصروف.', pre:'IAS 16', st:'soon', reel:'ريل ٦٤'},
+  {n:7, lvl:2, code:'IAS 36', name:'انخفاض القيمة', goal:'تعمل اختبار الانخفاض، وتحسب المبلغ القابل للاسترداد، وتعكس الخسارة في الحدود المسموحة.', pre:'IAS 16', st:'soon', reel:'ريل ٤٨ (مقابلة)'},
+  {n:8, lvl:2, code:'IAS 38', name:'الأصول غير الملموسة', goal:'تفرّق بين الملموس المشترى والمولّد داخليًا، وتحسب الإطفاء.', pre:'IAS 16، IAS 36', st:'soon', reel:'ريل ٣٨ (اتصلح)'},
+  {n:9, lvl:2, code:'IFRS 5', name:'أصول محتفظ بها للبيع', goal:'تصنّف الأصل للبيع، وتقيسه بالأقل بين الدفترية والقيمة العادلة ناقص تكاليف البيع.', pre:'IAS 16، IAS 36', st:'soon', reel:'ريل ٧٦'},
+  {n:10, lvl:3, code:'IAS 37', name:'المخصصات والالتزامات المحتملة', goal:'تفرّق بين المخصص (اعتراف) والالتزام المحتمل (إفصاح بس)، وتقيس المخصص.', pre:'IAS 1', st:'soon', reel:'ريل ٤٦'},
+  {n:11, lvl:3, code:'IAS 10', name:'أحداث بعد نهاية الفترة', goal:'تفرّق بين الحدث المعدّل وغير المعدّل، وتعرف إمتى تعدّل الأرقام وإمتى تفصح بس.', pre:'IAS 37', st:'soon', reel:'ريل ٧٣'},
+  {n:12, lvl:3, code:'IFRS 16', name:'الإيجارات', goal:'تسجّل حق استخدام والتزام، وتحسب الفايدة والإهلاك بدل الإيجار.', pre:'IAS 1', st:'soon', reel:'ريل ٧٠'},
+  {n:13, lvl:3, code:'IAS 19', name:'منافع الموظفين', goal:'تفرّق بين المنافع قصيرة الأجل ومكافأة نهاية الخدمة، وتعالج الالتزام المكتسب.', pre:'IAS 1', st:'soon', reel:'لا'},
+  {n:14, lvl:3, code:'IAS 12', name:'ضرائب الدخل', goal:'تحسب الضريبة المؤجلة من الفروق المؤقتة، وتفرّق بين الأصل والالتزام الضريبي.', pre:'IAS 1، IAS 16', st:'soon', reel:'ريل ٦٧'},
+  {n:15, lvl:3, code:'IAS 21', name:'فروق العملة', goal:'تحوّل معاملات العملة الأجنبية والفروع، وتعالج فرق الترجمة.', pre:'IAS 1', st:'soon', reel:'ريل ٦٠ (مقابلة)'},
+  {n:16, lvl:4, code:'IFRS 15', name:'الإيراد', goal:'تطبّق الخطوات الخمس، وتوزّع سعر المعاملة، وتحدد لحظة تحقق الإيراد.', pre:'IAS 1، IAS 2', st:'soon', reel:'ريل ٥٨'},
+  {n:17, lvl:4, code:'IFRS 13', name:'القيمة العادلة', goal:'تختار مدخلات التقييم وتصنّفها في المستويات التلاتة، وتفصح عن المستوى ٣.', pre:'IAS 1', st:'soon', reel:'ريل ٧٩'},
+  {n:18, lvl:4, code:'IFRS 9', name:'الأدوات المالية', goal:'تصنّف الأصل المالي، وتحسب خسائر الائتمان المتوقعة، وتعالج الإطفاء.', pre:'IFRS 13', st:'soon', reel:'لا'},
+  {n:19, lvl:4, code:'IAS 40', name:'العقارات الاستثمارية', goal:'تفرّق بين العقار الاستثماري والمستخدم في النشاط، وتختار نموذج التكلفة أو القيمة العادلة.', pre:'IAS 16، IFRS 13', st:'soon', reel:'لا'},
+  {n:20, lvl:5, code:'IFRS 3', name:'تجميع الأعمال', goal:'تحسب الشهرة (المقابل ناقص صافي الأصول العادلة) وتعالج حصة الأقلية.', pre:'IFRS 13، IAS 38', st:'soon', reel:'لا'},
+  {n:21, lvl:5, code:'IFRS 10', name:'القوائم المجمعة', goal:'تحدد السيطرة، وتجمّع القوائم، وتستبعد المعاملات الداخلية.', pre:'IFRS 3', st:'soon', reel:'لا'},
+  {n:22, lvl:5, code:'IAS 28', name:'الشركات الزميلة', goal:'تطبّق طريقة حقوق الملكية، وتعالج خسائر الزميلة وتوزيعاتها.', pre:'IFRS 10', st:'soon', reel:'ريل ٧٢ (مقابلة)'},
+  {n:23, lvl:5, code:'IFRS 8', name:'القطاعات التشغيلية', goal:'تحدد القطاع التشغيلي، وتطبّق حد ١٠٪ وتغطية ٧٥٪ من الإيراد الخارجي.', pre:'IAS 1', st:'soon', reel:'ريل ٨٢'},
+  {n:24, lvl:5, code:'IFRS 18', name:'العرض والإفصاح (من 2027)', goal:'تعرض ربح التشغيل والمجموع قبل التمويل والضريبة، وتفصح عن مقاييس الإدارة.', pre:'IAS 1، IAS 7', st:'soon', reel:'لا'}
+];
+var LEVELS = [
+  {n:1, title:'المستوى ١: الأساسيات'},
+  {n:2, title:'المستوى ٢: الأصول'},
+  {n:3, title:'المستوى ٣: الالتزامات والتقديرات'},
+  {n:4, title:'المستوى ٤: الإيراد والأدوات المالية'},
+  {n:5, title:'المستوى ٥: التجميع والتقارير المتقدمة'}
+];
+
+var AR_D='٠١٢٣٤٥٦٧٨٩';
+function fmt(n){ return String(n).replace(/[0-9]/g,function(c){return AR_D.charAt(+c);}); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function toast(m){ var t=document.createElement('div'); t.className='toast'; t.textContent=m; document.getElementById('toasts').appendChild(t); setTimeout(function(){t.remove();},3200); }
+document.getElementById('themeBtn').onclick=function(){
+  var d=document.documentElement.classList.toggle('dark');
+  localStorage.setItem('mz_theme', d?'dark':'light');
+  this.textContent = d?'☀':'☾';
+};
+
+/* ============ رسم الخريطة ============ */
+function renderLevels(){
+  var box=document.getElementById('levels'), html='';
+  LEVELS.forEach(function(L){
+    var items=STANDARDS.filter(function(s){return s.lvl===L.n;});
+    html+='<div class="lvl"><div class="lvl-head"><h3>'+L.title+'</h3><span>'+fmt(items.length)+' حصص</span></div><div class="cards">';
+    items.forEach(function(s){
+      var ready=(s.st==='ready');
+      html+='<div class="card" id="std-'+s.n+'">'+
+        '<div class="top"><span class="num">'+fmt(s.n)+'</span><span class="code">'+s.code+'</span></div>'+
+        '<h4>'+s.name+'</h4>'+
+        '<p>'+s.goal+'</p>'+
+        '<div class="foot"><span class="tag">السابق: '+s.pre+'</span>'+
+          (s.reel!=='لا'?'<span class="tag">'+s.reel+'</span>':'')+
+          (ready?'<span class="tag ready">جاهزة</span><a class="go" href="#lessons" data-open="'+s.n+'">افتح الحصة ←</a>'
+                :'<span class="tag soon" style="margin-inline-start:auto">قيد الإعداد</span>')+
+        '</div></div>';
+    });
+    html+='</div></div>';
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('[data-open]').forEach(function(a){
+    a.onclick=function(e){ e.preventDefault(); openLesson(+a.dataset.open); };
+  });
+}
+
+/* ============ التقدم ============ */
+function updateProgress(){
+  var st={watched:0,passed:0};
+  try{
+    if(window.MZP){
+      var s=MZP.courseStats('ifrs', LESSONS.length, 'مسار IFRS');
+      st.watched=s.watched; st.passed=s.passed;
+    }
+  }catch(e){}
+  var pct=LESSONS.length?Math.round(st.watched/LESSONS.length*100):0;
+  var bar=document.getElementById('progBar'); if(bar) bar.style.width=pct+'%';
+  var meta=document.getElementById('progMeta');
+  if(meta) meta.textContent = (st.watched||st.passed)
+    ? ('خلصت '+fmt(st.watched)+' من '+fmt(LESSONS.length)+' حصص متاحة · كويزات ناجحة '+fmt(st.passed))
+    : 'ابدأ بالحصة الأولى، والكويز بيفتح اللي بعدها';
+  document.querySelectorAll('.lnav button').forEach(function(b){ refreshLock(b); });
+}
+</script>
+<script>
+'use strict';
+var APP_URL='https://ag2863602-dot.github.io/Mr.Accountant/';
+var LESSONS = [
+{
+  id:1, code:'IAS 1', name:'عرض القوائم المالية', dur:'2:45', pre:'بداية المسار', reel:'ريل ٤٩',
+  intro:[
+    'القوائم المالية مش كشف واحد، دي خمسة مع بعض: المركز المالي، الأرباح والخسائر، التغيرات في حقوق الملكية، التدفقات النقدية، والإيضاحات.',
+    'الخمسة مجموعة كاملة ولازم تتعرض، ومفيش استثناء بحجم الشركة. التغيرات في حقوق الملكية قائمة مش إيضاح.',
+    'قبل الأرقام فيه قواعد: العرض العادل، فرض الاستمرارية (١٢ شهر على الأقل)، أساس الاستحقاق، الأهمية النسبية، وأرقام سنة المقارنة.',
+    'الأصل متداول لو هيتحقق في دورة التشغيل العادية، أو ماسكه للتداول، أو خلال ١٢ شهر. الالتزام نفس الكلام.',
+    'لو دورة التشغيل ١٨ شهر، المخزون والعملاء يفضلوا متداولين حتى لو الاستحقاق بعد سنة.',
+    'القرض البنكي غير متداول لو حق التأجيل موجود في نهاية الفترة، والتعهدات اللي بتتحقق بعد نهاية الفترة مش بتغيّر التصنيف لكن بتتفصح (تعديل ٢٠٢٢، ساري من ٢٠٢٤).',
+    'IAS 1 شغال للفترات اللي بتبدأ قبل ١ يناير ٢٠٢٧. من ١ يناير ٢٠٢٧ بيحل محله IFRS 18 بمجموعين إلزاميين: ربح التشغيل، والربح قبل التمويل والضريبة.'
+  ],
+  ex:{
+    title:'تطبيق عملي: تقفل سنة ٢٠٢٦ لشركة النيل للتوريدات',
+    steps:[
+      'افتح البرنامج، وفي الإعدادات اكتب اسم الشركة «شركة النيل للتوريدات» والعملة جنيه مصري.',
+      'من شجرة الحسابات أضف اللي مش موجود: 1310 الآلات، 1319 مجمع إهلاك الآلات، 2130 مصروفات مستحقة، 2210 قروض طويلة الأجل، 3300 توزيعات أرباح، 5100 تكلفة المبيعات، 5200 مصروفات عمومية، 5300 مصروف الإهلاك.',
+      'من القيود اليومية سجّل القيود العشرة اللي تحت.',
+      'افتح التقارير ← ميزان المراجعة من 01/01/2026 لـ31/12/2026، وتأكد إن إجمالي المدين = إجمالي الدائن.',
+      'افتح قائمة الدخل لنفس الفترة، وصافي الربح لازم يطلع 120,000.',
+      'افتح المركز المالي في 31/12/2026، وتأكد إن الحالة «متوازن» وإن الأصول المتداولة 330,000 وغير المتداولة 260,000.',
+      'احسب بنفسك رأس المال العامل ونسبة التداول، وقارنهم باللي في صفحة الحصة.'
+    ],
+    entries:{
+      head:['#','التاريخ','البيان','مدين','دائن'],
+      rows:[
+        ['1','01/01','تأسيس الشركة','1120 البنوك 200,000','3100 رأس المال 200,000'],
+        ['2','15/01','شراء آلات (100 من البنك والباقي قرض)','1310 الآلات 300,000','1120 البنوك 100,000 / 2210 قروض طويلة الأجل 200,000'],
+        ['3','20/01','شراء مخزون بالأجل','1200 المخزون 690,000','2120 الموردون 690,000'],
+        ['4','خلال السنة','مبيعات (30 صندوق + 720 بنك + 150 آجل)','1110 الصندوق 30,000 / 1120 البنوك 720,000 / 1140 العملاء 150,000','4100 إيرادات المبيعات 900,000'],
+        ['5','31/12','تكلفة المبيعات','5100 تكلفة المبيعات 600,000','1200 المخزون 600,000'],
+        ['6','خلال السنة','مصروفات مدفوعة من البنك','5200 مصروفات عمومية 120,000','1120 البنوك 120,000'],
+        ['7','31/12','مصروفات مستحقة','5200 مصروفات عمومية 20,000','2130 مصروفات مستحقة 20,000'],
+        ['8','31/12','إهلاك الآلات','5300 مصروف الإهلاك 40,000','1319 مجمع إهلاك الآلات 40,000'],
+        ['9','خلال السنة','سداد موردين','2120 الموردون 580,000','1120 البنوك 580,000'],
+        ['10','31/12','توزيعات أرباح','3300 توزيعات أرباح 60,000','1120 البنوك 60,000']
+      ]
+    },
+    results:{
+      head:['المؤشر','القيمة','التحقق'],
+      rows:[
+        ['إجمالي الأصول','590,000','أصول متداولة 330,000 + غير متداولة 260,000'],
+        ['الالتزامات','330,000','متداولة 130,000 + غير متداولة 200,000'],
+        ['حقوق الملكية + النتيجة','260,000','رأس المال 200,000 + ربح 120,000 − توزيعات 60,000'],
+        ['صافي الربح','120,000','900,000 − 600,000 − 140,000 − 40,000'],
+        ['رأس المال العامل','200,000','330,000 − 130,000'],
+        ['نسبة التداول','2.54','330,000 ÷ 130,000']
+      ]
+    },
+    note:'البرنامج بيصنّف الأصل المتداول من كود الحساب: 11 و12 متداول، و13 وأعلى غير متداول، عشان كده الآلات 1310 مش 1210. وحقوق الملكية في المركز المالي = أرصدة حقوق الملكية + ربح السنة، فالتوزيعات بتتحط في 3300 ومش بتتخصم من 3200.'
+  },
+  quiz:[
+    {q:'شركة عندها قرض بنكي بيتسدد بعد ٣ سنين، وفيه تعهد (covenant) لازم الشركة تحققه في يونيو ٢٠٢٧، يعني بعد نهاية السنة. في ٣١ ديسمبر ٢٠٢٦ البنك لسه مطلبش السداد. تصنّف القرض إزاي؟',
+     o:['التزام متداول، لأن التعهد ممكن يتكسر','التزام غير متداول، مع الإفصاح عن التعهد','متداول لو النسبة قريبة من الحد'], a:1,
+     e:'حق التأجيل موجود في نهاية الفترة، والتعهدات اللي بتتحقق بعد نهاية الفترة مش بتأثر على التصنيف، لكن لازم تفصح عنها (تعديل IAS 1 لسنة ٢٠٢٢، ساري من ٢٠٢٤).'},
+    {q:'شركة دورة التشغيل عندها ١٨ شهر. عميل مدين بمبلغ بيستحق بعد ١٤ شهر. يتصنّف إزاي في قائمة المركز المالي؟',
+     o:['متداول، لأنه داخل دورة التشغيل العادية','غير متداول، لأن الاستحقاق بعد ١٢ شهر','حسب سياسة الشركة'], a:0,
+     e:'دورة التشغيل بتغلب شرط الـ١٢ شهر، والمدينين جزء من الدورة.'},
+    {q:'المدير المالي بيقول: «قائمة التغيرات في حقوق الملكية تفاصيلها تتحط في الإيضاحات، مش محتاجينها كقائمة». الرد الصح؟',
+     o:['صح، لو الشركة صغيرة','صح، لو مفيش توزيعات في السنة','غلط، القوائم الخمسة مجموعة كاملة ولازم تتعرض'], a:2,
+     e:'IAS 1 بيعتبر القوائم الخمسة + الإيضاحات مجموعة كاملة، ومفيش استثناء بحجم الشركة.'}
+  ]
+},
+{
+  id:2, code:'IAS 2', name:'المخزون', dur:'2:30', pre:'IAS 1', reel:'ريل ٥٢',
+  intro:[
+    'المخزون بيتقاس بالتكلفة أو بصافي القيمة القابلة للتحقق، الأقل.',
+    'التكلفة = سعر الشراء + جمارك ونقل ومناولة − الخصومات، وفي الصناعة بنضيف تكاليف التحويل (عمالة مباشرة ومصروفات صناعية).',
+    'ميدخلش في التكلفة: الهدر غير العادي، ومصاريف التخزين إلا لو التخزين مرحلة إنتاج، والمصاريف الإدارية، ومصاريف البيع.',
+    'نقل البضاعة للعميل مصروف بيع، مش تكلفة مخزون. نقل الشراء هو اللي على المخزون.',
+    'طرق التكلفة المسموحة: FIFO أو المتوسط المرجح. LIFO ممنوع.',
+    'الهبوط لصافي القيمة القابلة للتحقق مصروف في قائمة الأرباح، والعكس مسموح لحد التكلفة الأصلية بس.',
+    'الإفصاح: سياسة التقييم، وإجمالي القيمة الدفترية، وتكلفة المخزون المسجلة كمصروف، والهبوط وعكسه.'
+  ],
+  ex:{
+    title:'تطبيق عملي: تقييم المخزون بطريقتين وقياس الهبوط',
+    steps:[
+      'من إدارة المخزون أضف صنف A100 «بضاعة A»، السعر الافتراضي 100.',
+      'من إنشاء فاتورة شراء سجّل إضافة ١٠٠ وحدة بسعر ١٠٠ وبدون ضريبة، وبعدها ١٠٠ وحدة بسعر ١٢٠ وبدون ضريبة.',
+      'افتح ميزان المراجعة وتأكد إن رصيد 1200 المخزون = 22,000. لو سيبت ضريبة ١٤٪ على البنود، الرصيد هيطلع أعلى والمخزون يبقى شامل ضريبة مش من حقه.',
+      'من إنشاء فاتورة مبيعات: عميل «عميل تجريبي»، ١٢٠ وحدة بسعر ٢٠٠، بدون ضريبة، آجل. الإجمالي 24,000.',
+      'من أذون الصرف نفّذ صرف ١٢٠ وحدة، وتأكد إن الرصيد المتاح بقى ٨٠ وحدة من تقارير الأصناف.',
+      'احسب بإيدك: FIFO تكلفة مبيعات 12,400 والمتبقي 9,600، والمتوسط المرجح 13,200 والمتبقي 8,800.',
+      'سجّل قيد تكلفة المبيعات بالطريقة اللي تختارها: من ح/5100 إلى ح/1200.',
+      'الهبوط: سعر البيع ١٠٢ وتكاليف البيع ٤، يعني صافي القيمة ٩٨. المتبقي ٨٠ وحدة × ٩٨ = 7,840. أضف حساب 5401 وسجّل: من ح/5401 خسارة هبوط مخزون 960 إلى ح/1200.',
+      'افتح قائمة الدخل والمركز المالي، وقارن الربح وقيمة المخزون بالطريقتين.'
+    ],
+    entries:{
+      head:['#','الحركة','مدين','دائن'],
+      rows:[
+        ['1','شراء ١٠٠ وحدة بسعر ١٠٠ (بدون ضريبة)','1200 المخزون 10,000','2120 الموردون 10,000'],
+        ['2','شراء ١٠٠ وحدة بسعر ١٢٠ (بدون ضريبة)','1200 المخزون 12,000','2120 الموردون 12,000'],
+        ['3','بيع ١٢٠ وحدة بسعر ٢٠٠ آجل','1140 العملاء 24,000','4100 إيرادات المبيعات 24,000'],
+        ['4','تكلفة المبيعات (FIFO)','5100 تكلفة المبيعات 12,400','1200 المخزون 12,400'],
+        ['5','تكلفة المبيعات (المتوسط المرجح)','5100 تكلفة المبيعات 13,200','1200 المخزون 13,200'],
+        ['6','هبوط المخزون لصافي القيمة','5401 خسارة هبوط مخزون 960','1200 المخزون 960']
+      ]
+    },
+    results:{
+      head:['الطريقة','تكلفة المبيعات','المخزون المتبقي','الربح قبل المصروفات'],
+      rows:[
+        ['FIFO','12,400','9,600','11,600'],
+        ['المتوسط المرجح','13,200','8,800','10,800'],
+        ['بعد الهبوط (المتوسط)','13,200','7,840','10,640']
+      ]
+    },
+    note:'البرنامج بيسجل الأحداث بأسعارها؛ إنت اللي تختار طريقة التكلفة وتلتزم بيها، والبرنامج مش بيحسب صافي القيمة القابلة للتحقق ولا يعكس الهبوط لوحده، فالقيد بيتسجل بإيدك.'
+  },
+  quiz:[
+    {q:'شركة دفعت 10,000 نقل بضاعة من المورد للمخزن، و8,000 نقل بضاعة للعميل. تعالجهم إزاي؟',
+     o:['الاتنين على تكلفة المخزون','الاتنين مصروفات بيع','نقل الشراء على تكلفة المخزون، ونقل البيع مصروف بيع'], a:2,
+     e:'تكلفة الشراء بتشمل النقل لحد ما البضاعة توصل للمكان والحالة، وتكاليف البيع مستبعدة لأنها بتخص صافي القيمة القابلة للتحقق.'},
+    {q:'عندك ٤٠ وحدة تكلفتها ١٠٠ للوحدة. سعر البيع المتوقع ٩٥، وتكاليف البيع ٥ للوحدة. القيمة الدفترية؟',
+     o:['3,600','4,000','3,800'], a:0,
+     e:'صافي القيمة ٩٥ ناقص ٥ = ٩٠، والقيمة ٤٠ × ٩٠ = 3,600، والهبوط ٤٠٠ مصروف.'},
+    {q:'شركة بتستخدم المتوسط المرجح، والسعر السوقي نزل فهبطت المخزون، وبعدها السعر رجع تاني. تعمل إيه؟',
+     o:['تعكس الهبوط بالكامل مهما كان','مفيش عكس مسموح خالص','تعكس الهبوط لحد التكلفة الأصلية بس'], a:2,
+     e:'IAS 2 بيسمح بالعكس لحد التكلفة، لأن القيمة الدفترية مبتزيدش عن التكلفة.'}
+  ]
+},
+{
+  id:3, code:'IAS 7', name:'قائمة التدفقات النقدية', dur:'2:50', pre:'IAS 1', reel:'ريل ٥٥',
+  intro:[
+    'الشركة الرابحة ممكن تقع لو الكاش مش موجود، والقائمة دي بتجاوب: الكاش دخل وخرج من فين.',
+    'النقدية وما يعادلها = الكاش في الصندوق والبنك + الودائع قصيرة الأجل (٣ شهور أو أقل) عالية السيولة. الشيكات المؤجلة وأوراق القبض مش نقدية.',
+    'تلات أنشطة: تشغيل (بيع وشراء ومرتبات ومصروفات)، استثمار (شراء وبيع أصول واستثمارات)، تمويل (قروض وسدادها ورأس المال والتوزيعات).',
+    'الطريقة غير المباشرة بتبدأ من الربح وتعدّل عليه: + الإهلاك، − ربح بيع الأصل، − زيادة العملاء، + نقص المخزون، + زيادة الموردين.',
+    'لازم سياسة ثابتة في تصنيف الفايدة والتوزيعات من سنة لسنة.',
+    'المعاملات غير النقدية (زي شراء أصل بقرض مباشر من المورد) مبتتعرضش في القائمة وبتتفصح في الإيضاحات.',
+    'من ٢٠٢٧ تعديلات IFRS 18 التبعية بتشيل خيار تصنيف الفوايد والتوزيعات لأغلب الشركات، والطريقة غير المباشرة بتبدأ من ربح التشغيل.'
+  ],
+  ex:{
+    title:'تطبيق عملي: ١٢ حركة وبناء القائمة ومطابقة الرصيد',
+    steps:[
+      'سجّل القيد الافتتاحي بتاريخ 01/01، وبعده الحركات اللي في الجدول.',
+      'من ميزان المراجعة: 1110 الصندوق = 25,000، و1120 البنوك = 325,000، يعني إجمالي الكاش 350,000.',
+      'صنّف الـ١٢ حركة في جدول: تشغيل / استثمار / تمويل / غير نقدية.',
+      'ابنِ القائمة غير المباشرة: الربح 300,000 + إهلاك 40,000 − ربح بيع 20,000 − زيادة عملاء 50,000 + نقص مخزون 30,000 + زيادة موردين 25,000 = 325,000.',
+      'الاستثمار: دفع 150,000 وقبض 60,000، الصافي (90,000). التمويل: قرض 100,000 وتوزيعات 30,000، الصافي 70,000.',
+      'الصافي 305,000، ورصيد أول المدة 45,000، يبقى آخر المدة 350,000، وطابقهم مع البرنامج.',
+      'افتح التقارير ← قائمة التدفقات النقدية، وقارن تصنيف البرنامج بتصنيفك، وفسّر أي فرق.'
+    ],
+    entries:{
+      head:['#','الحركة','مدين','دائن'],
+      rows:[
+        ['1','قيد افتتاحي','1110 الصندوق 25,000 / 1120 البنوك 20,000 / 1200 المخزون 130,000','3100 رأس المال 175,000'],
+        ['2','مبيعات نقدية (إيداع)','1120 البنوك 400,000','4100 إيرادات المبيعات 400,000'],
+        ['3','مبيعات آجلة','1140 العملاء 740,000','4100 إيرادات المبيعات 740,000'],
+        ['4','تحصيل من عملاء','1120 البنوك 690,000','1140 العملاء 690,000'],
+        ['5','شراء مخزون بالأجل','1200 المخزون 670,000','2120 الموردون 670,000'],
+        ['6','سداد موردين','2120 الموردون 645,000','1120 البنوك 645,000'],
+        ['7','مصروفات مدفوعة','5200 مصروفات عمومية 120,000','1120 البنوك 120,000'],
+        ['8','شراء آلة','1310 الآلات 150,000','1120 البنوك 150,000'],
+        ['9','بيع آلة دفترية 40,000 بـ60,000','1120 البنوك 60,000','1310 الآلات 40,000 / 4200 ربح بيع أصل 20,000'],
+        ['10','قرض بنكي','1120 البنوك 100,000','2210 قروض طويلة الأجل 100,000'],
+        ['11','توزيعات مدفوعة','3300 توزيعات أرباح 30,000','1120 البنوك 30,000'],
+        ['12','تكلفة المبيعات','5100 تكلفة المبيعات 700,000','1200 المخزون 700,000'],
+        ['13','إهلاك','5300 مصروف الإهلاك 40,000','1319 مجمع إهلاك الآلات 40,000']
+      ]
+    },
+    results:{
+      head:['البند','القيمة','ملاحظة'],
+      rows:[
+        ['التشغيل','325,000','الربح 300,000 معدّل عليه'],
+        ['الاستثمار','(90,000)','−150,000 شراء +60,000 بيع'],
+        ['التمويل','70,000','+100,000 قرض −30,000 توزيعات'],
+        ['صافي التغير','305,000','325 − 90 + 70'],
+        ['رصيد أول المدة','45,000','صندوق 25,000 + بنك 20,000'],
+        ['رصيد آخر المدة','350,000','لازم يطابق البرنامج']
+      ]
+    },
+    note:'البرنامج بيصنّف التدفقات من كود الحساب، فهتلاقيه بيعرض التشغيل 345,000 والاستثمار (110,000) بدل 325,000 و(90,000). السبب إن ربح بيع الأصل 20,000 اتصنّف تشغيل، والصح إن حصيلة البيع 60,000 كلها استثمار والربح يتشال من التشغيل. ده فرق تصنيف مش فرق صافي.'
+  },
+  quiz:[
+    {q:'في الطريقة غير المباشرة، الموردين زادوا 20,000 جنيه. تعمل إيه؟',
+     o:['تخصمها، لأنها التزام','تضيفها، لأن الشراء الآجل مش دفع نقدي','تحولها لنشاط استثماري'], a:1,
+     e:'زيادة الالتزام معناها شراء أو مصروف اتسجل من غير خروج كاش، فبتتضاف للربح.'},
+    {q:'عندك شيكات تحت التحصيل بـ50,000 في ٣١ ديسمبر. تظهر فين؟',
+     o:['ضمن النقدية وما يعادلها','مش نقدية، وبتظهر كتغير في رأس المال العامل لحد ما تتحصل','في نشاط تمويلي'], a:1,
+     e:'النقدية وما يعادلها = كاش + ودائع ٣ شهور أو أقل عالية السيولة، والشيك مش نقد قبل التحصيل.'},
+    {q:'شركة اشترت آلة بـ200,000 بتمويل مباشر من المورد، من غير ما يخرج كاش. تعرضها في القائمة إزاي؟',
+     o:['استثمار 200,000 وتمويل 200,000','تشغيل 200,000','متعرضهاش في القائمة، وتفصح عنها في الإيضاحات'], a:2,
+     e:'دي معاملة غير نقدية، والقائمة بتعرض حركة الكاش بس.'}
+  ]
+}
+];
+</script>
+<script>
+'use strict';
+/* ============ كويز الحصة: نفس ميكانيكا كورسات المنصة (mz_quiz_v1 + MZP) ============ */
+var CID='ifrs';
+var QKEY='mz_quiz_v1';
+var QLETTERS=['أ','ب','ج','د'];
+var QUIZ_UNLOCK_NEXT=true;
+function QUIZ_PASS(total){ return Math.max(1, Math.ceil(total*2/3)); }
+function qAll(){ try{ return JSON.parse(localStorage.getItem(QKEY)||'{}')||{}; }catch(e){ return {}; } }
+function qK(ln){ return CID+':'+ln; }
+function qRec(ln){
+  /* الأولوية لسجل المنصة (MZP) عشان النتيجة تفضل مع المستخدم على أي جهاز، وبعدها النسخة المحلية */
+  try{ if(window.MZP&&MZP.quizRec){ var m=MZP.quizRec(CID,ln); if(m&&m.total){ return {last:m.best||0,best:m.best||0,total:m.total,passed:!!m.passed,at:m.at}; } } }catch(e){}
+  return qAll()[qK(ln)]||null;
+}
+function qPassed(ln){ var r=qRec(ln); return !!(r&&r.passed); }
+function qSave(ln,score,total){
+  var all=qAll(),k=qK(ln),prev=all[k]||{best:0};
+  var best=Math.max(prev.best||0,score);
+  all[k]={last:score,best:best,total:total,passed:best>=QUIZ_PASS(total),at:new Date().toISOString()};
+  try{ localStorage.setItem(QKEY,JSON.stringify(all)); }catch(e){}
+  try{ if(window.MZP){ var L=lessonById(ln); MZP.saveQuiz(CID,ln,score,total,QUIZ_PASS(total),L?('مسار IFRS — '+L.code):'مسار IFRS'); } }catch(e){}
+  return all[k];
+}
+function lessonById(id){ for(var i=0;i<LESSONS.length;i++){ if(LESSONS[i].id===id) return LESSONS[i]; } return null; }
+function lessonLocked(id){ if(!QUIZ_UNLOCK_NEXT||id<=1) return false; return !qPassed(id-1); }
+
+var current=0;
+
+function renderNav(){
+  var nav=document.getElementById('lessonNav');
+  nav.innerHTML=LESSONS.map(function(L){
+    var lk=lessonLocked(L.id), r=qRec(L.id);
+    return '<button type="button" data-l="'+L.id+'" class="'+(L.id===current?'on ':'')+(lk?'locked':'')+'">'+
+      (lk?'':'')+'الحصة '+fmt(L.id)+' · '+L.code+(lk?' <span class="q-chip">مقفولة</span>':'')+
+      (r?' <span class="q-chip">'+fmt(r.best)+'/'+fmt(r.total)+(r.passed?' ✓':'')+'</span>':'')+
+      '</button>';
+  }).join('');
+  nav.querySelectorAll('button').forEach(function(b){
+    b.onclick=function(){ openLesson(+b.dataset.l); };
+  });
+}
+function refreshLock(btn){
+  var id=+btn.dataset.l, lk=lessonLocked(id);
+  btn.classList.toggle('locked',lk);
+  var txt=btn.textContent.replace('🔒 ','');
+  btn.textContent=txt;
+}
+function tableHTML(t){
+  return '<div class="tbl-wrap"><table><thead><tr>'+t.head.map(function(h){return '<th>'+h+'</th>';}).join('')+
+    '</tr></thead><tbody>'+t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+
+    '</tbody></table></div>';
+}
+function openLesson(id,noScroll){
+  var L=lessonById(id);
+  if(!L) return;
+  if(lessonLocked(id)){
+    toast('عدّي كويز الحصة '+fmt(id-1)+' (٢ من ٣) الأول، وتقدر ترجع تحاول في أي وقت');
+    return;
+  }
+  current=id;
+  var r=qRec(id);
+  var body=document.getElementById('lessonBody');
+  body.innerHTML=
+    '<div class="l-head"><h3>الحصة '+fmt(L.id)+' · '+L.code+': '+L.name+'</h3></div>'+
+    '<div class="l-meta"><span class="tag">الفيديو قريبًا</span><span class="tag">السابق: '+L.pre+'</span><span class="tag">'+L.reel+'</span>'+
+      (r?'<span class="tag ready">كويزك: '+fmt(r.best)+' من '+fmt(r.total)+(r.passed?' ✓':'')+'</span>':'')+'</div>'+
+    '<div class="video-slot"><b>فيديو الحصة</b><span>بيتسجل بعد اعتماد السكربت، وهيتحط في نفس المكان ده.</span><span class="mono" style="font-size:11.5px">الشرح والتمرين والكويز شغالين من دلوقتي</span></div>'+
+    '<div class="l-block"><h4>الشرح في خطوات</h4><ol class="steps-list">'+
+      L.intro.map(function(s,i){return '<li><span class="n">'+fmt(i+1)+'</span><span>'+s+'</span></li>';}).join('')+
+    '</ol></div>'+
+    '<div class="l-block"><h4>✎ '+L.ex.title+'</h4><ol class="steps-list">'+
+      L.ex.steps.map(function(s,i){return '<li><span class="n">'+fmt(i+1)+'</span><span>'+s+'</span></li>';}).join('')+
+    '</ol>'+tableHTML(L.ex.entries)+
+    '<h4 style="margin-top:14px">النتيجة المتوقعة</h4>'+tableHTML(L.ex.results)+
+    '<div class="note">'+L.ex.note+'</div></div>'+
+    '<div class="l-cta">'+
+      '<a class="btn ghost" href="'+APP_URL+'" target="_blank" rel="noopener">التطبيق العملي ✎</a>'+
+      '<button type="button" class="btn ghost quiz-btn" id="lessonQuiz">كويز الحصة</button>'+
+      '<button type="button" class="btn ghost" id="lessonDone">✓ خلصت الحصة</button>'+
+    '</div>'+
+    '<div class="quiz-box" id="quizBox"></div>';
+  document.getElementById('lessonQuiz').onclick=function(){
+    var box=document.getElementById('quizBox');
+    if(box.classList.contains('on')){ box.classList.remove('on'); return; }
+    quizRender(id); box.classList.add('on');
+    try{ box.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){}
+  };
+  document.getElementById('lessonDone').onclick=function(){
+    var added=false;
+    try{ if(window.MZP) added=MZP.markWatched(CID,id,'مسار IFRS',LESSONS.length); }catch(e){}
+    toast(added?'✓ الحصة '+fmt(id)+' اتسجلت في حسابك':'الحصة '+fmt(id)+' متسجلة عندك خلاص');
+    updateProgress(); renderNav();
+  };
+  renderNav();
+  if(!noScroll){ try{ document.getElementById('lessons').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+}
+
+/* ============ الكويز ============ */
+function quizRender(id){
+  var L=lessonById(id), list=L.quiz, box=document.getElementById('quizBox');
+  var rec=qRec(id), pass=QUIZ_PASS(list.length);
+  var html='<div class="quiz-head"><h4>كويز الحصة '+fmt(id)+'</h4>'+
+    '<span class="quiz-badge">'+fmt(list.length)+' أسئلة · النجاح '+fmt(pass)+'</span>'+
+    (rec?'<span class="quiz-badge">أفضل نتيجة: '+fmt(rec.best)+' من '+fmt(rec.total)+(rec.passed?' ✓':'')+'</span>':'')+'</div>'+
+    '<div class="quiz-hint">النجاح '+fmt(pass)+' من '+fmt(list.length)+' بيفتح الحصة اللي بعدها. المحاولات مفتوحة، والنتيجة بتتحفظ في حسابك.</div>';
+  list.forEach(function(q,qi){
+    html+='<div class="q-item" data-q="'+qi+'"><div class="q-txt"><span class="q-num">'+fmt(qi+1)+'.</span><span>'+q.q+'</span></div>'+
+      '<div class="q-opts">'+q.o.map(function(o,oi){
+        return '<button type="button" class="q-opt" data-o="'+oi+'"><span class="k">'+QLETTERS[oi]+'</span><span>'+o+'</span></button>';
+      }).join('')+'</div><div class="q-exp">'+q.e+'</div></div>';
+  });
+  html+='<div class="q-res"></div><button type="button" class="btn ghost quiz-retry" id="quizRetry" style="display:none">أعد الكويز ↺</button>';
+  box.innerHTML=html;
+  var answered=0,score=0;
+  function finish(){
+    var saved=qSave(id,score,list.length), ok=score>=pass;
+    var res=box.querySelector('.q-res');
+    res.className='q-res on '+(ok?'pass':'fail');
+    res.innerHTML='<span class="sc">'+fmt(score)+' من '+fmt(list.length)+'</span>'+
+      (ok?'نجحت ✓':'محتاج '+fmt(pass)+' من '+fmt(list.length)+'، جرّب تاني')+
+      '<div class="q-note">أفضل نتيجة ليك: '+fmt(saved.best)+' من '+fmt(saved.total)+(saved.passed?' ✓ محفوظة':'')+
+      (ok&&id<LESSONS.length?' · الحصة '+fmt(id+1)+' اتفتحت ✓':'')+'</div>';
+    var rt=box.querySelector('#quizRetry');
+    rt.style.display=''; rt.onclick=function(){ quizRender(id); };
+    updateProgress(); renderNav();
+    toast(ok?'✓ نجحت في كويز الحصة '+fmt(id):'الكويز خلص، جرّب تاني');
+  }
+  box.querySelectorAll('.q-item').forEach(function(item){
+    var qi=+item.dataset.q, q=list[qi];
+    item.querySelectorAll('.q-opt').forEach(function(btn){
+      btn.onclick=function(){
+        if(item.dataset.done) return;
+        item.dataset.done='1';
+        var pick=+btn.dataset.o, right=(pick===q.a);
+        if(right) score++;
+        item.querySelectorAll('.q-opt').forEach(function(b){
+          var bi=+b.dataset.o, kk=b.querySelector('.k');
+          if(bi===q.a){ b.classList.add('ok'); if(kk) kk.textContent=QLETTERS[bi]+' ✓'; }
+          else if(bi===pick){ b.classList.add('bad'); if(kk) kk.textContent=QLETTERS[bi]+' ✕'; }
+          b.disabled=true;
+        });
+        item.querySelector('.q-exp').classList.add('on');
+        answered++;
+        if(answered===list.length) finish();
+      };
+    });
+  });
+}
+
+/* ============ التشغيل ============ */
+renderLevels();
+document.getElementById('themeBtn').textContent = document.documentElement.classList.contains('dark')?'☀':'☾';
+var hash=location.hash.match(/^#(lesson|quiz)-(\d+)$/);
+if(hash){
+  openLesson(+hash[2], true);
+  if(hash[1]==='quiz'){
+    var qb=document.getElementById('lessonQuiz'); if(qb) qb.click();
+    setTimeout(function(){ var bx=document.getElementById('quizBox'); if(bx) bx.scrollIntoView({block:'start'}); },150);
+  }else{
+    setTimeout(function(){ var ls=document.getElementById('lessons'); if(ls) ls.scrollIntoView({block:'start'}); },150);
+  }
+}else{ openLesson(1, true); }
+updateProgress();
+try{
+  if(window.MZP){
+    MZP.onProgress(function(){ updateProgress(); });
+    MZP.ready(function(){ updateProgress(); });
+  }
+}catch(e){}
+</script>
+</body>
+</html>
