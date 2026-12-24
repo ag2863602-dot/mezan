@@ -179,26 +179,13 @@ if(!c){
       '<h1>'+c.title+'</h1>'+
       '<div class="cinfo"><span>⏱ '+fmt(c.hours)+' ساعة</span><span>✎ '+fmt(lessonCount(c))+' درسًا</span><span>◉ '+fmt(c.students||0)+' متدرب</span></div>'+
       (c.reviews>0?'<div class="crate">★★★★★ <b>'+c.rating+'</b> ('+fmt(c.reviews)+' تقييم)</div>':'<div class="crate" style="color:var(--green)">✦ كورس جديد</div>')+
-      '<div class="cprice">'+(+c.price>0?fmt(c.price)+' ج.م':'مجاني ✦')+(c.old?' <s>'+fmt(c.old)+' ج.م</s>':'')+'</div>'+
+      '<div class="cprice">'+'مجاني ✦'+(c.old?' <s>'+fmt(c.old)+' ج.م</s>':'')+'</div>'+
       '<div class="cta-row">'+
-        '<button class="btn" id="subBtn">اشتراك ←</button>'+
         '<a class="btn ghost" id="pracBtn">التطبيق العملي ✎</a>'+
       '</div>'+
       '<div class="cinst">المدرّب: '+c.inst+'</div>'+
     '</div>';
 
-  /* زر الاشتراك */
-  document.getElementById('subBtn').onclick=function(){
-    if(+c.price===0){document.querySelector('.video-panel').scrollIntoView({behavior:'smooth'});return;}
-    var user=window.MZ_AUTH?MZ_AUTH.currentUser:null;
-    if(!user){
-      sessionStorage.setItem('mz_pending',JSON.stringify({type:'pay',id:c.id}));
-      toast('سجّل الدخول أولًا ✎');
-      setTimeout(function(){location.href='login.html';},600);
-      return;
-    }
-    location.href='pay.html?id='+c.id;
-  };
 
   /* زر التطبيق في الهيدر */
   var pb=document.getElementById('pracBtn');
@@ -329,8 +316,8 @@ if(!c){
   function quizOf(cid,ln){var q=QUIZZES[String(cid)];return (q&&q[ln])||null;}
   /* القفل بيتفعّل بس لو QUIZ_UNLOCK_NEXT = true */
   function quizLocked(cid,idx){
-    if(!QUIZ_UNLOCK_NEXT||idx<=0)return false;
-    return !qPassed(cid,idx); /* لازم تنجح في كويز الحصة اللي قبلها (رقمها idx) */
+    if(!QUIZ_UNLOCK_NEXT||idx<=0||!quizOf(cid,idx))return false;
+    return !qPassed(cid,idx); /* لا يقفل الدرس إلا إذا كان للحصة السابقة كويز */
   }
   function quizChip(cid,ln){
     var chip=document.getElementById('quizChip');if(!chip)return;
@@ -465,8 +452,8 @@ if(!c){
     }else{
       nav.innerHTML=lessons.map(function(l,i){var lk=quizLocked(c.id,i);return '<button class="lnav'+(i===0?' on':'')+(lk?' locked':'')+'" data-l="'+i+'"><span class="mono">'+fmt(i+1)+'</span> '+l.title+'<span class="lk">'+(lk?'🔒':'')+'</span></button>';}).join('');
       var pick=function(i){
-        var l=lessons[i];
         if(quizLocked(c.id,i)){toast('🔒 عدّي كويز الحصة '+fmt(i)+' (٢ من ٣) الأول — تقدر تشوف الفيديو وتحاول تاني في أي وقت');return;}
+        var l=lessons[i];
         lt.textContent='▚ '+l.title;
         vb.innerHTML=embed(l.video);
         if(l.practical){lp.style.display='';lp.onclick=function(){window.open(decLink(l.practical),'_blank');};}
@@ -478,34 +465,7 @@ if(!c){
       pick(0);
     }
   }
-  function lockBox(msg){
-    panel.innerHTML='<h2>🎬 حصص الكورس</h2><div class="vlock" style="aspect-ratio:auto;padding:36px">🔒 '+msg+'<br><br><button class="btn" id="unlockSub">اشترك / فعّل الاشتراك ←</button></div>';
-    document.getElementById('unlockSub').onclick=function(){
-      if(!window.MZ_AUTH||!MZ_AUTH.currentUser){
-        sessionStorage.setItem('mz_pending',JSON.stringify({type:'pay',id:c.id}));
-        toast('سجّل الدخول أولًا ✎');location.href='login.html';return;
-      }
-      location.href='pay.html?id='+c.id;
-    };
-  }
-  if(+c.price===0){
-    showLessons();
-  }else if(!window.MZ_AUTH){
-    lockBox('المحتوى مقفول — سجّل الدخول وفعّل اشتراكك عشان تفتح الحصص.');
-  }else{
-    MZ_AUTH.onAuthStateChanged(function(u){
-      if(!u){ lockBox('المحتوى مقفول — سجّل الدخول وفعّل اشتراكك عشان تفتح الحصص.'); return; }
-      if(u.email.toLowerCase()===window.ADMIN_EMAIL){ showLessons(); return; }
-      mzCheckDevice(u,function(ds){
-        if(ds==='blocked'){ lockBox('الحساب ده مربوط بجهاز تاني — مش بيفتح على جهازين في نفس الوقت. تواصل مع الإدارة لفك الربط.'); return; }
-        accessStatus(u.email,c.id,function(st){
-          if(st==='active'){ showLessons(); }
-          else if(st==='pending'){ lockBox('طلبك لسه قيد المراجعة ⏳ — أول ما الإدارة تفعّل الاشتراك هيتفتح المحتوى تلقائيًا.'); }
-          else{ lockBox('المحتوى مقفول — اشترك في الكورس أو في باقة مجمعة شامله عشان تفتح الحصص.'); }
-        });
-      });
-    });
-  }
+  showLessons();
 }
 
 /* ===== حماية المحتوى من النسخ ===== */
