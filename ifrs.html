@@ -94,6 +94,8 @@ html.dark .tag.soon{color:var(--gold)}
 .l-meta{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
 .video-slot{height:230px;border:2px dashed var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--ink2);background:rgba(22,53,42,.03);font-size:13.5px;text-align:center;padding:14px}
 .video-slot b{font-family:'Changa';color:var(--ink);font-size:16px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .l-block{margin-top:18px}
 .l-block h4{font-size:16.5px;margin-bottom:8px;display:flex;align-items:center;gap:7px}
 .steps-list{list-style:none;display:grid;gap:7px}
@@ -339,7 +341,7 @@ function updateProgress(){
 var APP_URL='https://ag2863602-dot.github.io/Mr.Accountant/';
 var LESSONS = [
 {
-  id:1, code:'IAS 1', name:'عرض القوائم المالية', dur:'2:45', pre:'بداية المسار', reel:'ريل ٤٩',
+  id:1, code:'IAS 1', name:'عرض القوائم المالية', dur:'2:45', pre:'بداية المسار', reel:'ريل ٤٩', vid:'FULS9KLjzUM',
   intro:[
     'القوائم المالية مش كشف واحد، دي خمسة مع بعض: المركز المالي، الأرباح والخسائر، التغيرات في حقوق الملكية، التدفقات النقدية، والإيضاحات.',
     'الخمسة مجموعة كاملة ولازم تتعرض، ومفيش استثناء بحجم الشركة. التغيرات في حقوق الملكية قائمة مش إيضاح.',
@@ -401,7 +403,7 @@ var LESSONS = [
   ]
 },
 {
-  id:2, code:'IAS 2', name:'المخزون', dur:'2:30', pre:'IAS 1', reel:'ريل ٥٢',
+  id:2, code:'IAS 2', name:'المخزون', dur:'2:30', pre:'IAS 1', reel:'ريل ٥٢', vid:'YFiNoAb8lpY',
   intro:[
     'المخزون بيتقاس بالتكلفة أو بصافي القيمة القابلة للتحقق، الأقل.',
     'التكلفة = سعر الشراء + جمارك ونقل ومناولة − الخصومات، وفي الصناعة بنضيف تكاليف التحويل (عمالة مباشرة ومصروفات صناعية).',
@@ -458,7 +460,7 @@ var LESSONS = [
   ]
 },
 {
-  id:3, code:'IAS 7', name:'قائمة التدفقات النقدية', dur:'2:50', pre:'IAS 1', reel:'ريل ٥٥',
+  id:3, code:'IAS 7', name:'قائمة التدفقات النقدية', dur:'2:50', pre:'IAS 1', reel:'ريل ٥٥', vid:'OGFdmOSfnhg',
   intro:[
     'الشركة الرابحة ممكن تقع لو الكاش مش موجود، والقائمة دي بتجاوب: الكاش دخل وخرج من فين.',
     'النقدية وما يعادلها = الكاش في الصندوق والبنك + الودائع قصيرة الأجل (٣ شهور أو أقل) عالية السيولة. الشيكات المؤجلة وأوراق القبض مش نقدية.',
@@ -476,6 +478,7 @@ var LESSONS = [
       'صنّف الـ١٢ حركة في جدول: تشغيل / استثمار / تمويل / غير نقدية.',
       'ابنِ القائمة غير المباشرة: الربح 300,000 + إهلاك 40,000 − ربح بيع 20,000 − زيادة عملاء 50,000 + نقص مخزون 30,000 + زيادة موردين 25,000 = 325,000.',
       'الاستثمار: دفع 150,000 وقبض 60,000، الصافي (90,000). التمويل: قرض 100,000 وتوزيعات 30,000، الصافي 70,000.',
+      'قبل ما تفتح التقارير: شاشة قائمة الدخل في البرنامج بتعرض إجمالي الإيرادات 1,160,000 — 1,140,000 مبيعات (400,000 نقدي + 740,000 آجل) زائد 20,000 ربح بيع الأصل. الربح نفسه 300,000 زي ما حسبته، بس سطر الإيراد شامل ربح البيع.',
       'الصافي 305,000، ورصيد أول المدة 45,000، يبقى آخر المدة 350,000، وطابقهم مع البرنامج.',
       'افتح التقارير ← قائمة التدفقات النقدية، وقارن تصنيف البرنامج بتصنيفك، وفسّر أي فرق.'
     ],
@@ -591,7 +594,9 @@ function openLesson(id,noScroll){
     '<div class="l-head"><h3>الحصة '+fmt(L.id)+' · '+L.code+': '+L.name+'</h3></div>'+
     '<div class="l-meta"><span class="tag">الفيديو قريبًا</span><span class="tag">السابق: '+L.pre+'</span><span class="tag">'+L.reel+'</span>'+
       (r?'<span class="tag ready">كويزك: '+fmt(r.best)+' من '+fmt(r.total)+(r.passed?' ✓':'')+'</span>':'')+'</div>'+
-    '<div class="video-slot"><b>فيديو الحصة</b><span>بيتسجل بعد اعتماد السكربت، وهيتحط في نفس المكان ده.</span><span class="mono" style="font-size:11.5px">الشرح والتمرين والكويز شغالين من دلوقتي</span></div>'+
+    (L.vid
+      ? '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+L.vid+'?rel=0" title="فيديو الحصة '+fmt(L.id)+' — '+L.code+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'
+      : '<div class="video-slot"><b>فيديو الحصة</b><span>بيتسجل بعد اعتماد السكربت، وهيتحط في نفس المكان ده.</span><span class="mono" style="font-size:11.5px">الشرح والتمرين والكويز شغالين من دلوقتي</span></div>')+
     '<div class="l-block"><h4>الشرح في خطوات</h4><ol class="steps-list">'+
       L.intro.map(function(s,i){return '<li><span class="n">'+fmt(i+1)+'</span><span>'+s+'</span></li>';}).join('')+
     '</ol></div>'+
