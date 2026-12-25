@@ -357,6 +357,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
         <li><a href="#jobs">الوظائف</a></li>
         <li><a href="interview.html">مقابلة مجانية</a></li>
         <li><a href="admin.html" class="admin-link">⚙ لوحة الإدارة</a></li>
+        <li><a href="dashboard.html" class="admin-link">📊 لوحة الطلاب</a></li>
         <li class="js-account" style="display:none"><a href="profile.html">حسابي</a></li>
         <li class="js-login"><a href="login.html">تسجيل الدخول</a></li>
       </ul>
@@ -505,7 +506,7 @@ html.dark .cimg img{filter:sepia(.12) brightness(.85)}
     </div>
     <div class="foot-col"><h5>المنصة</h5><ul><li><a href="#courses">جميع الكورسات</a></li><li><a href="#mentors">المدرّبون</a></li></ul></div>
     <div class="foot-col"><h5>الدعم</h5><ul><li><a href="#">سياسة الاسترداد</a></li><li><a href="#">الشروط والأحكام</a></li><li><a href="#">اتصل بنا</a></li></ul></div>
-    <div class="foot-col"><h5>تواصل مباشر</h5><ul class="mono" style="font-size:13px"><li>✉ ag2863602@gmail.com</li><li>☏ 01093660701</li><li>واتساب: متاح يوميًا ٩ص – ١١م</li><li><a href="admin.html" style="color:var(--gold)">⚙ لوحة الإدارة</a></li></ul></div>
+    <div class="foot-col"><h5>تواصل مباشر</h5><ul class="mono" style="font-size:13px"><li>✉ ag2863602@gmail.com</li><li>☏ 01093660701</li><li>واتساب: متاح يوميًا ٩ص – ١١م</li><li><a href="admin.html" style="color:var(--gold)">⚙ لوحة الإدارة</a></li><li><a href="dashboard.html" style="color:var(--gold)">📊 لوحة الطلاب</a></li></ul></div>
   </div>
   <div class="foot-bottom"><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%"><span>© ٢٠٢٦ منصة مِيزان — جميع الحقوق محفوظة</span><span>صُنع بحُب… ودقّة محاسبية ✓</span></div></div>
 </footer>
@@ -940,7 +941,7 @@ document.querySelectorAll('.main-nav a').forEach(a=>a.onclick=()=>$('#mainNav').
     if (chip) chip.style.display = logged ? 'inline-flex' : 'none';
     if (logged) document.getElementById('userEmail').textContent = user.email;
     var isAdmin = logged && user.email.toLowerCase() === window.ADMIN_EMAIL;
-    document.querySelectorAll('a[href="admin.html"]').forEach(function(a){
+    document.querySelectorAll('a[href="admin.html"], a[href="dashboard.html"]').forEach(function(a){
       if (a.parentElement) a.parentElement.style.display = isAdmin ? '' : 'none';
     });
     if (logged && !isAdmin){
