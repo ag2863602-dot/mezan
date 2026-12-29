@@ -38,6 +38,15 @@ window.mzCheckDevice = function(user, cb){
     cb('blocked');
   }).catch(function(){ cb('ok'); });
 };
+/* ===== نقل الحساب لجهاز تاني (بيتم من الطالب نفسه بعد تأكيد) ===== */
+window.mzBindDevice = function(user, cb){
+  if(!window.MZ_DB || !user) return cb('no-db');
+  var ref = MZ_DB.collection('users').doc(user.uid);
+  ref.set({deviceId: window.MZ_DEVICE, deviceSetAt: Date.now()}, {merge:true}).then(function(){
+    try{ localStorage.setItem('mz_device', window.MZ_DEVICE); }catch(e){}
+    cb(null);
+  }).catch(function(e){ cb(e && (e.code || e.message) || 'write-failed'); });
+};
 /* ===== مزامنة المحتوى بين الأدمن والزوار ===== */
 window.mzPublish=function(){
   if(!window.MZ_DB)return;

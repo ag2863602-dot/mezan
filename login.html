@@ -46,6 +46,15 @@ h1{font-size:28px;font-weight:800;border-bottom:4px double var(--ink);padding-bo
 .toggle:hover{text-decoration:underline;background:rgba(30,122,80,.08)}
 .toggle:focus-visible{outline:3px solid rgba(201,162,39,.55);outline-offset:2px}
 .back{display:inline-block;margin-top:16px;font-size:13px;color:var(--ink2)}
+/* ===== شاشة قفل الجهاز ===== */
+.lock{text-align:center}
+.lock .ico{font-size:34px;line-height:1;margin-bottom:6px}
+.lock h2{font-family:'Changa';font-size:20px;margin:0 0 8px}
+.lock p{font-size:14px;line-height:1.9;color:var(--ink2);margin:0 0 16px}
+.lock .btn{margin-top:2px}
+.lock-alt{display:inline-block;margin-top:14px;padding:6px 10px;font-size:13px;color:var(--ink2);text-decoration:underline;border-radius:5px}
+.lock-alt:hover{color:var(--ink)}
+.lock-alt:focus-visible{outline:3px solid rgba(201,162,39,.55);outline-offset:2px}
 /* ===== الدارك مود ===== */
 html.dark{--paper:#0F1713;--card:#15221B;--ink:#EAE5D7;--ink2:#9FB0A5;--line:rgba(234,229,215,.16)}
 html.dark body{background-image:repeating-linear-gradient(to bottom,transparent 0 34px,rgba(234,229,215,.05) 34px 35px)}
@@ -76,6 +85,13 @@ html.dark .lstamp{background:rgba(21,34,27,.85)}
     <button class="btn" id="submitBtn" type="submit">تسجيل الدخول ←</button>
     <button type="button" class="toggle" id="toggleLink">مش معانا؟ أنشئ حساب جديد</button>
     <a class="back" href="index.html">↩ العودة للمنصة</a>
+    <div class="lock" id="lockPanel" style="display:none">
+      <div class="ico">🔒</div>
+      <h2>الحساب ده مربوط بجهاز تاني</h2>
+      <p>جهاز واحد بس بيفضل نشط في نفس الوقت.<br>لو ده جهازك، اربطه من هنا — هيتفك من الجهاز القديم ومش هتحتاج تكلم حد.</p>
+      <button type="button" class="btn" id="bindBtn">اربط الجهاز ده بحسابي</button>
+      <a class="lock-alt" href="mailto:ag2863602@gmail.com">تواصل مع الإدارة</a>
+    </div>
   </form>
 </div>
 
@@ -117,34 +133,60 @@ html.dark .lstamp{background:rgba(21,34,27,.85)}
     }).catch(function(e){console.warn(e);});
   }
 
+  /* الوجهة بعد الدخول */
+  function route(){
+    var next=null;try{next=sessionStorage.getItem('mz_next');}catch(e){}
+    if(next){sessionStorage.removeItem('mz_next');location.replace(next);return;}
+    var pend=null;try{pend=JSON.parse(sessionStorage.getItem('mz_pending')||'null');}catch(e){}
+    if(pend&&(pend.type==='pay'||pend.type==='bundle')){
+      sessionStorage.removeItem('mz_pending');
+      location.replace(pend.type==='bundle'?'pay.html?type=bundle&id='+pend.id:'pay.html?id='+pend.id);
+      return;
+    }
+    location.replace('index.html');
+  }
+  function routeByRole(user){
+    if(window.MZ_DB){
+      MZ_DB.collection('teachers').where('email','==',user.email.toLowerCase()).get()
+        .then(function(s){if(!s.empty){location.replace('teacher.html');}else{route();}})
+        .catch(route);
+    }else route();
+  }
+
+  /* شاشة القفل: الجهاز ده مش مربوط بالحساب — الطالب ينقله بنفسه */
+  function showLock(user){
+    var form=document.getElementById('loginForm');
+    Array.prototype.forEach.call(form.children,function(el){
+      if(el.id!=='lockPanel' && el.id!=='err') el.style.display='none';
+    });
+    var panel=document.getElementById('lockPanel');
+    panel.style.display='';
+    document.title='الجهاز مربوط بحساب تاني — مِيزان';
+    var bindBtn=document.getElementById('bindBtn');
+    bindBtn.onclick=function(){
+      if(!confirm('هيتقفل على الجهاز التاني، متأكد؟')) return;
+      bindBtn.disabled=true;
+      bindBtn.textContent='بتربط…';
+      mzBindDevice(user,function(err){
+        if(err){
+          bindBtn.disabled=false;
+          bindBtn.textContent='اربط الجهاز ده بحسابي';
+          showErr('مش قادر أربط الجهاز دلوقتي — جرّب تاني أو كلّم الإدارة');
+          return;
+        }
+        routeByRole(user);
+      });
+    };
+    try{bindBtn.focus();}catch(e){}
+  }
+
   MZ_AUTH.onAuthStateChanged(function(user){
     if(!user) return;
     saveProfile(user).then(function(){
       if(user.email.toLowerCase()===window.ADMIN_EMAIL){ location.replace('admin.html'); return; }
       mzCheckDevice(user, function(st){
-        if(st==='blocked'){
-          showErr('الحساب ده مربوط بجهاز تاني — مش ممكن تستخدمه على جهازين في نفس الوقت. تواصل مع الإدارة لفك الربط.');
-          MZ_AUTH.signOut();
-          return;
-        }
-        var pend=null; try{ pend=JSON.parse(sessionStorage.getItem('mz_pending')||'null'); }catch(e){}
-           /* تحديد الوجهة حسب الدور */
-           function route(){
-        var next=null;try{next=sessionStorage.getItem('mz_next');}catch(e){}
-        if(next){sessionStorage.removeItem('mz_next');location.replace(next);return;}
-        var pend=null;try{pend=JSON.parse(sessionStorage.getItem('mz_pending')||'null');}catch(e){}
-        if(pend&&(pend.type==='pay'||pend.type==='bundle')){
-          sessionStorage.removeItem('mz_pending');
-          location.replace(pend.type==='bundle'?'pay.html?type=bundle&id='+pend.id:'pay.html?id='+pend.id);
-          return;
-        }
-        location.replace('index.html');
-      }
-      if(window.MZ_DB){
-        MZ_DB.collection('teachers').where('email','==',user.email.toLowerCase()).get()
-          .then(function(s){if(!s.empty){location.replace('teacher.html');}else{route();}})
-          .catch(route);
-      }else route();
+        if(st==='blocked'){ showLock(user); return; }
+        routeByRole(user);
       });
     });
   });
