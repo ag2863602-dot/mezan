@@ -42,8 +42,9 @@ h1{font-size:28px;font-weight:800;border-bottom:4px double var(--ink);padding-bo
  border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:5px;box-shadow:4px 4px 0 var(--red);cursor:pointer;transition:.2s}
 .btn:hover{transform:translate(-2px,-3px);box-shadow:7px 7px 0 var(--red)}
 .btn:disabled{opacity:.6;transform:none}
-.toggle{display:block;text-align:center;margin-top:14px;font-size:14px;color:var(--green);font-weight:700;cursor:pointer}
-.toggle:hover{text-decoration:underline}
+.toggle{display:block;width:100%;border:0;background:none;font-family:inherit;text-align:center;margin-top:12px;padding:11px 14px;border-radius:6px;font-size:14.5px;color:var(--green);font-weight:700;cursor:pointer;transition:.18s}
+.toggle:hover{text-decoration:underline;background:rgba(30,122,80,.08)}
+.toggle:focus-visible{outline:3px solid rgba(201,162,39,.55);outline-offset:2px}
 .back{display:inline-block;margin-top:16px;font-size:13px;color:var(--ink2)}
 /* ===== الدارك مود ===== */
 html.dark{--paper:#0F1713;--card:#15221B;--ink:#EAE5D7;--ink2:#9FB0A5;--line:rgba(234,229,215,.16)}
@@ -60,7 +61,7 @@ html.dark .lstamp{background:rgba(21,34,27,.85)}
 <div class="login-wrap">
   <form class="login-card" id="loginForm">
     <div class="lstamp">دفتر جديد ✦</div>
-    <h1>تسجيل الدخول ⚖</h1>
+    <h1 id="pageTitle">تسجيل الدخول ⚖</h1>
     <p class="sub">ادخل بحساب Google الحقيقي أو أنشئ حساب ببريدك — بياناتك بتتحفظ تلقائيًا في سجلك.</p>
     <button type="button" class="gbtn" id="googleBtn">
       <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.5 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
@@ -73,7 +74,7 @@ html.dark .lstamp{background:rgba(21,34,27,.85)}
       <div class="pw-wrap"><input type="password" id="pass" required minlength="6" placeholder="••••••••"><button type="button" id="eye" aria-label="إظهار">👁</button></div>
     </div>
     <button class="btn" id="submitBtn" type="submit">تسجيل الدخول ←</button>
-    <span class="toggle" id="toggleLink">مش معانا؟ أنشئ حساب جديد</span>
+    <button type="button" class="toggle" id="toggleLink">مش معانا؟ أنشئ حساب جديد</button>
     <a class="back" href="index.html">↩ العودة للمنصة</a>
   </form>
 </div>
@@ -168,9 +169,12 @@ html.dark .lstamp{background:rgba(21,34,27,.85)}
     });
   });
 
-  document.getElementById('toggleLink').onclick=function(){
+  var toggleBtn=document.getElementById('toggleLink'), pageTitle=document.getElementById('pageTitle');
+  toggleBtn.onclick=function(){
     reg=!reg;
-    this.textContent = reg ? 'عندك حساب؟ سجّل دخول' : 'مش معانا؟ أنشئ حساب جديد';
+    toggleBtn.textContent = reg ? 'عندك حساب؟ سجّل دخول' : 'مش معانا؟ أنشئ حساب جديد';
+    pageTitle.textContent = reg ? 'إنشاء حساب ⚖' : 'تسجيل الدخول ⚖';
+    document.title = (reg ? 'إنشاء حساب' : 'تسجيل الدخول') + ' — مِيزان';
     document.getElementById('submitBtn').textContent = reg ? 'إنشاء الحساب ←' : 'تسجيل الدخول ←';
     err.classList.remove('show');
   };
